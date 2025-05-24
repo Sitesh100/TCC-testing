@@ -1,5 +1,8 @@
 import Approach from "@/components/modules/Home/Approach";
 import Banner from "@/components/modules/Home/Banner/Banner";
+
+// import NavBar from "@/components/shareds/NavBar/NavBar";
+
 import Compassion from "@/components/modules/Home/Banner/Compassion/Compassion";
 import MobileBanner from "@/components/modules/Home/Banner/MobileBanner";
 import BookASection from "@/components/modules/Home/BookASection";
@@ -8,9 +11,14 @@ import Founder from "@/components/modules/Home/Founders";
 import OrganizationalServices from "@/components/modules/Home/OrganizationalServices";
 import OurService from "@/components/modules/Home/OurService";
 
+
 const HomePage = () => {
     return (
         <div className="">
+
+<!--             <NavBar /> -->
+<!--             <Banner /> -->
+
             <div className="hidden md:block">
                 <Banner />
             </div>
@@ -24,6 +32,7 @@ const HomePage = () => {
             <OrganizationalServices />
             <Founder />
             <BookASection />
+
 
         </div>
     );

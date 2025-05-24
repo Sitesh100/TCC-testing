@@ -1,0 +1,98 @@
+'use client';
+
+import React, { useState } from 'react'
+
+const page = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    mobile: '',
+    problem: ''
+  });
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = () => {
+    console.log('Form submitted:', formData);
+    // Handle form submission here
+  };
+
+  return (
+    <div>
+         <div className="support-groups w-full bg-[#E5EEFF] px-[8vw] pt-[20vh] flex flex-col items-center gap-8 h-[56vh]">
+        <h2 className="md:text-[54px] text-[30px] font-bold mt-8">Need Help Choosing?</h2>
+        <p className='md:text-[22px] text-[14px] text-gray-600 font-semibold -mt-8 text-center'>
+         Uncertain About the Right Consultation?<br /> We’ll Guide You!
+        </p>
+      </div>
+       {/* Form Container */}
+        <div className="bg-white rounded-lg shadow-sm border border-gray-900 p-24 w-full max-w-4xl mx-auto mt-12 mb-20">
+          <h3 className="text-[34px] font-semibold text-center mb-6">Fill up the information</h3>
+          
+          <div className="space-y-6">
+            {/* Name Field */}
+            <div>
+              <label className="block text-xl font-semibold text-gray-700 mb-2 uppercase">
+                WRITE YOUR NAME
+              </label>
+              <input
+                type="text"
+                name="name"
+                placeholder="NAME"
+                value={formData.name}
+                onChange={handleInputChange}
+                className="w-full px-3 py-2 border border-gray-800 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400"
+              />
+            </div>
+
+            {/* Mobile Field */}
+            <div>
+              <label className="block text-xl font-semibold text-gray-700 mb-2 uppercase">
+                YOUR PHONE NUMBER
+              </label>
+              <input
+                type="tel"
+                name="mobile"
+                placeholder="MOBILE"
+                value={formData.mobile}
+                onChange={handleInputChange}
+                className="w-full px-3 py-2 border border-gray-800 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400"
+              />
+            </div>
+
+            {/* Problem Field */}
+            <div>
+              <label className="block text-xl font-semibold text-gray-700 mb-2 uppercase">
+                YOUR PROBLEM
+              </label>
+              <textarea
+                name="problem"
+                placeholder="DESCRIBE YOUR ISSUE"
+                value={formData.problem}
+                onChange={handleInputChange}
+                rows={4}
+                className="w-full px-3 py-2 border border-gray-800 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 resize-none"
+              />
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="button"
+              onClick={handleSubmit}
+              className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3 px-6 rounded-md transition duration-200 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2 uppercase"
+            >
+              SUBMIT QUERY
+            </button>
+          </div>
+        </div>
+      </div>
+    
+  )
+}
+
+export default page
