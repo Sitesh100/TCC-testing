@@ -15,9 +15,9 @@ import OurService from "@/components/modules/Home/OurService";
 const HomePage = () => {
     return (
         <div className="">
-
+            {/* 
 <!--             <NavBar /> -->
-<!--             <Banner /> -->
+<!--             <Banner /> --> */}
 
             <div className="hidden md:block">
                 <Banner />
