@@ -38,7 +38,7 @@ const NavBar = () => {
             onMouseEnter={() => setIsDropdownOpen(true)}
             onMouseLeave={() => setIsDropdownOpen(false)}
           >
-            <button className="flex items-center gap-1">
+            <button className="flex items-center gap-1 text-xl">
               Our Services <ChevronDown size={16} />
             </button>
             {isDropdownOpen && (
