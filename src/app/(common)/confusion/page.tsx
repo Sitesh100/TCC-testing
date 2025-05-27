@@ -1,15 +1,15 @@
 'use client';
 
-import React, { useState } from 'react'
+import React, { useState } from 'react';
 
-const page = () => {
+const Confusion = () => {
   const [formData, setFormData] = useState({
     name: '',
     mobile: '',
     problem: ''
   });
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
@@ -17,23 +17,24 @@ const page = () => {
     }));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     console.log('Form submitted:', formData);
     // Handle form submission here
   };
 
   return (
     <div>
-         <div className="support-groups w-full bg-[#E5EEFF] px-[8vw] pt-[20vh] flex flex-col items-center gap-8 h-[56vh]">
+      <div className="support-groups w-full bg-[#E5EEFF] px-[8vw] pt-[20vh] flex flex-col items-center gap-8 h-[56vh]">
         <h2 className="md:text-[54px] text-[30px] font-bold mt-8">Need Help Choosing?</h2>
-        <p className='md:text-[22px] text-[14px] text-gray-600 font-semibold -mt-8 text-center'>
-         Uncertain About the Right Consultation?<br /> We’ll Guide You!
+        <p className="md:text-[22px] text-[14px] text-gray-600 font-semibold -mt-8 text-center">
+          Uncertain About the Right Consultation?<br /> We’ll Guide You!
         </p>
       </div>
-       {/* Form Container */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-900 p-24 w-full max-w-4xl mx-auto mt-12 mb-20">
-          <h3 className="text-[34px] font-semibold text-center mb-6">Fill up the information</h3>
-          
+      {/* Form Container */}
+      <div className="bg-white rounded-lg shadow-sm border border-gray-900 p-24 w-full max-w-4xl mx-auto mt-12 mb-20">
+        <h3 className="text-[34px] font-semibold text-center mb-6">Fill up the information</h3>
+        <form onSubmit={handleSubmit}>
           <div className="space-y-6">
             {/* Name Field */}
             <div>
@@ -82,17 +83,16 @@ const page = () => {
 
             {/* Submit Button */}
             <button
-              type="button"
-              onClick={handleSubmit}
+              type="submit"
               className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3 px-6 rounded-md transition duration-200 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2 uppercase"
             >
               SUBMIT QUERY
             </button>
           </div>
-        </div>
+        </form>
       </div>
-    
-  )
-}
+    </div>
+  );
+};
 
-export default page
+export default Confusion;
