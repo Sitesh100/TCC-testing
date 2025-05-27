@@ -9,7 +9,7 @@ const Footer = () => {
             {/* Desktop Footer */}
             <div className="bg-[#FFD400]  md:block hidden pt-20 pb-28 ">
                 <div className=" max-w-full w-[1260px]  mx-auto  gap-[100px]  grid grid-cols-4  ">
-                    <div className="col-span-2">
+                    <div className="col-span-1">
                         <Image src={logoImage} alt="" className="w-[220px] " />
                         <p className="mt-8 text-sm font-normal text-[#231F20]">
                             At TCC, your mental well-being comes <br /> first—whether you seek
@@ -28,6 +28,29 @@ const Footer = () => {
                                 <span className="font-semibold">Email</span> : info@tccbd.org
                             </p>
                             <p>House B/162, Road 23, Mohakhali DOHS, Dhaka</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 className="text-[20px] font-bold ">Policies</h1>
+                        <div className="mt-[17px] text-base font-normal space-y-2 text-[16px]">
+                            <ul>
+                                <li>
+                                    <Link href="/terms-and-conditions">
+                                        Privacy Policy
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link href="/terms-and-conditions">
+                                        Terms & Conditions
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link href="/terms-and-conditions">
+                                        Refund Policy
+                                    </Link>
+                                </li>
+                            </ul>
+
                         </div>
                     </div>
 
