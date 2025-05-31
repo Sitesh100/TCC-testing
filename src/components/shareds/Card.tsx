@@ -25,7 +25,7 @@ export const Card: React.FC<CardProps> = ({ text, bgColor, index }) => {
       <div className="flex justify-center">
         <button className="relative text-sm font-bold text-gray-700 hover:text-gray-900 transition-all duration-300 group-hover:scale-110 overflow-hidden">
           <span className="relative z-10">View More</span>
-          <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-pink-600 group-hover:w-full transition-all duration-500"></div>
+          {/* <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-pink-600 group-hover:w-full transition-all duration-500"></div> */}
           <div className="absolute -right-2 top-1/2 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">
             →
           </div>

@@ -69,19 +69,14 @@ const BookSession = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <div className="support-groups w-full bg-[#FFD2BB] px-4 md:px-[8vw] pt-[15vh] md:pt-[20vh] flex flex-col items-center gap-8 min-h-[50vh] md:h-[56vh] relative overflow-hidden">
-        {/* Animated background elements */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-10 w-20 h-20 bg-white rounded-full animate-pulse"></div>
-          <div className="absolute top-32 right-20 w-16 h-16 bg-white rounded-full animate-bounce" style={{animationDelay: '0.5s'}}></div>
-          <div className="absolute bottom-20 left-1/4 w-12 h-12 bg-white rounded-full animate-pulse" style={{animationDelay: '1s'}}></div>
-        </div>
+      <div className="support-groups w-full bg-[#FFD2BB] px-4 md:px-[8vw] pt-20 md:pt-32 flex flex-col items-center gap-8 min-h-[50vh] md:h-[56vh] relative overflow-hidden">
+        
         
         <div className="relative z-10 text-center">
           <h2 className="md:text-[54px] text-[32px] font-bold mt-8 text-gray-800 animate-fade-in-up">
             Book a Session
           </h2>
-          <p className='md:text-[22px] text-[16px] text-gray-700 mt-6 font-semibold text-center max-w-2xl mx-auto leading-relaxed animate-fade-in-up' style={{animationDelay: '0.6s'}}>
+          <p className='md:text-[24px] text-[16px] text-gray-700 font-semibold text-center max-w-2xl mx-auto leading-tight animate-fade-in-up' style={{animationDelay: '0.6s'}}>
             Book a virtual session with any therapist from anywhere, or visit us in person.
           </p>
         </div>
