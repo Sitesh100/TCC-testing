@@ -146,35 +146,17 @@ const Therapist = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Enhanced Header with Gradient */}
-      <div className="relative w-full bg-gradient-to-br from-[#E5EEFF] via-[#E5EEFF] to-[#D0E2FF] px-4 sm:px-8 lg:px-[8vw] py-16 lg:py-24 flex flex-col items-center text-center overflow-hidden">
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-10 left-10 w-32 h-32 bg-blue-400 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 right-10 w-40 h-40 bg-blue-300 rounded-full blur-3xl"></div>
-          <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-blue-500 rounded-full blur-2xl"></div>
-        </div>
+      <div className="relative w-full bg-[#E5EEFF] px-4 sm:px-8 lg:px-[8vw] py-16 lg:pt-44 flex flex-col items-center text-center overflow-hidden">
+        
 
-        <div className="relative z-10 max-w-4xl mx-auto mt-10">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-            Choose Your
-            <span className="block bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">Perfect Therapist</span>
+        <div className="relative z-10 max-w-4xl mx-auto">
+          <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-gray-900 mb-2 leading-tight">
+            Choose a Therapist
           </h1>
-          <p className="text-lg sm:text-xl lg:text-2xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
-            Connect with qualified mental health professionals from the comfort of your home, or schedule an in-person consultation at our clinics.
+          <p className="text-lg sm:text-xl lg:text-2xl text-gray-900 max-w-[600px] mx-auto leading-tight">
+            Book a virtual session with any therapist from anywhere, or visit us in person.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4 text-sm text-gray-600">
-            <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm rounded-full px-4 py-2">
-              <Clock className="w-4 h-4" />
-              <span>Flexible Scheduling</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm rounded-full px-4 py-2">
-              <User className="w-4 h-4" />
-              <span>Licensed Professionals</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm rounded-full px-4 py-2">
-              <MapPin className="w-4 h-4" />
-              <span>Virtual & In-Person</span>
-            </div>
-          </div>
+         
         </div>
       </div>
 

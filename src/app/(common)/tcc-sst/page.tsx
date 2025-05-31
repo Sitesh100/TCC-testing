@@ -39,7 +39,7 @@ const page = () => {
   return (
     <>
       {/* Hero section */}
-      <div className="hero w-full h-[100vh] bg-gradient-to-br from-[#fff8db] to-[#fff0b3] px-[8vw] text-center pt-32 relative ">
+      <div className="hero w-full h-[100vh] bg-[#FFF9DA] px-[8vw] text-center pt-40 relative ">
         {/* Background decorations */}
         <div className="absolute top-20 left-10 w-64 h-64 bg-yellow-200/30 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 right-10 w-80 h-80 bg-orange-200/20 rounded-full blur-3xl"></div>
@@ -47,11 +47,11 @@ const page = () => {
         <div className="relative z-10">
           <h2 className="text-[36px] md:text-[54px] font-bold leading-tight mb-6 text-gray-800">
             You&apos;re never <br /> 
-            <span className="bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
+            <span>
               alone with us.
             </span>
           </h2>
-          <p className="text-[18px] md:text-[22px] text-gray-700 max-w-2xl mx-auto mb-12 leading-relaxed">
+          <p className="text-[18px] md:text-[20px] text-[#393939] max-w-3xl mx-auto mb-12 leading-[1.5vw]">
             At TCC, your mental well-being comes first—whether you seek personal healing, 
             professional growth, or a healthier workplace.
           </p>
@@ -59,8 +59,8 @@ const page = () => {
             <div className="bg-white/90 rounded-2xl shadow-xl overflow-hidden">
               <Image
                 src={alone}
-                width={800}
-                height={600}
+                width={700}
+                height={500}
                 alt="You're never alone with us"
                 
               />
@@ -74,7 +74,7 @@ const page = () => {
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
           <div className="lg:w-1/2 order-2 lg:order-1">
             <h2 className="text-[36px] md:text-[54px] leading-tight font-bold mb-8 text-gray-800">
-              Single Session Therapy (SST)
+              Single Session <br /> Therapy (SST)
             </h2>
             <div className="space-y-6 text-[18px] text-gray-700 leading-relaxed">
               <p>
@@ -104,23 +104,23 @@ const page = () => {
       </div>
 
       {/* Key Features Section */}
-      <section className="bg-gradient-to-br from-[#fdd8f7] to-[#f9b5ed] py-10 px-[8vw] text-center">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-[#FFD8F4] py-10 px-[184px] text-center">
+        <div className="max-w-8xl mx-auto">
 
-          <h2 className="text-[32px] md:text-[48px] font-bold bg-gradient-to-r from-blue-500 to-pink-700 bg-clip-text text-transparent mb-12">
+          <h2 className="text-[32px] md:text-[48px] font-bold mb-12">
             Key Features of SST
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {features.map((feature, index) => (
               <div
                 key={index}
-                className="group bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg hover:shadow-xl border border-white hover:border-purple-200 transition-all duration-300 hover:-translate-y-2"
+                className="group bg-white/80 w-[540px] h-[178px] backdrop-blur-sm px-[32px] py-[28px] rounded-2xl shadow-lg hover:shadow-xl border border-white  transition-all duration-300 hover:-translate-y-2"
               >
                 
-                <h3 className="text-2xl font-semibold mb-3 text-gray-800 group-hover:text-purple-600 transition-colors">
+                <h3 className="text-2xl font-semibold mb-3 text-gray-800 transition-colors">
                   {feature.title}
                 </h3>
-                <p className="text-lg text-gray-700">{feature.description}</p>
+                <p className="text-[20px] text-gray-700">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -128,24 +128,24 @@ const page = () => {
       </section>
 
       {/* Why Choose SST Section */}
-      <section className="w-full py-20 px-[8vw] bg-white">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+      <section className="w-full py-20 px-[12vw] bg-white">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-start gap-16">
           <div className="lg:w-1/2">
-            <h2 className="text-[36px] md:text-[54px] font-bold text-black leading-tight mb-4">
+            <h2 className="text-[36px] md:text-[64px] font-bold text-black leading-tight mb-4">
               Why Choose <br />
-              <span className="bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
-                Single Session Therapy?
+              <span >
+                SST?
               </span>
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-amber-400 to-orange-500 rounded-full mb-8"></div>
+            
           </div>
 
           <div className="lg:w-1/2">
             <ul className="space-y-6">
               {benefits.map((benefit, index) => (
                 <li key={index} className="flex items-start gap-4 group">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 flex-shrink-0 mt-1 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <CheckCircle2 className="text-white w-4 h-4" />
+                  <div className=" rounded-full bg-green-600 flex-shrink-0 mt-1 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <CheckCircle2 className="text-white w-8 h-8"  />
                   </div>
                   <span className="text-[18px] md:text-[20px] text-gray-700 group-hover:text-gray-900 transition-colors">
                     {benefit}
@@ -173,7 +173,7 @@ const page = () => {
           <p className="text-[22px] md:text-[28px] font-semibold leading-relaxed text-black mb-4">
             &quot;Experience the transformative power of focused mental health care with SST — a first in Bangladesh, brought to you by The Compassion Collaborative.&quot;
           </p>
-          <div className="w-24 h-1 bg-black mx-auto rounded-full"></div>
+        
         </div>
       </section>
 
