@@ -10,16 +10,12 @@ export const HowToContact: React.FC<HowToContactProps> = ({ bgColor }) => {
   return (
     <div className="w-full py-20 px-[8vw] relative overflow-hidden" style={{ backgroundColor: bgColor }}>
       {/* Background decoration */}
-      <div className="absolute top-0 left-0 w-full h-full opacity-5">
-        <div className="absolute top-10 left-20 w-32 h-32 rounded-full bg-gray-400"></div>
-        <div className="absolute bottom-20 right-10 w-24 h-24 rounded-full bg-gray-400"></div>
-        <div className="absolute top-1/2 right-1/4 w-16 h-16 rounded-full bg-gray-400"></div>
-      </div>
+      
 
       <div className="relative z-10">
         <div className="text-center mb-20">
           <h2 className="text-[42px] md:text-[54px] font-bold mb-2 leading-tight">
-            How to <span className=" bg-gradient-to-r from-blue-500 to-blue-800 bg-clip-text text-transparent">Contact</span>?
+            How to Contact?
           </h2>
           <p className="text-[18px] md:text-[20px] text-gray-700 max-w-3xl mx-auto leading-relaxed">
             Have questions or ready to book? We&apos;re here for you. No commitments, no pressure—just support when you need it. 

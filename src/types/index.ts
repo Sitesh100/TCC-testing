@@ -12,3 +12,8 @@ export type TApproach = {
   title: string;
   desc: string;
 };
+
+export type IMenulist = {
+  name: string;
+  href: string;
+};

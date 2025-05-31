@@ -25,24 +25,18 @@ const PsychologicalAssessment = () => {
   return (
     <div className="overflow-hidden">
       {/* Hero section */}
-      <div className="hero w-full min-h-screen bg-gradient-to-br from-[#fabebe] via-[#f5b8b8] to-[#f0b0b0] px-4 md:px-[8vw] pt-[10vh] relative">
-        {/* Background decoration */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-20 left-10 w-32 h-32 bg-white rounded-full blur-2xl animate-pulse"></div>
-          <div className="absolute bottom-40 right-20 w-48 h-48 bg-white rounded-full blur-3xl animate-pulse delay-1000"></div>
-        </div>
+      <div className="hero w-full min-h-screen bg-[#FFD2EE] px-4 md:px-[8vw]  relative">
+       
         
-        <div className='w-full flex flex-col lg:flex-row items-center justify-between relative z-10'>
+        <div className='flex justify-between items-center  max-w-full w-[1260px]  mx-auto pt-[106px]'>
           <div className="left w-full lg:w-[600px] pt-8 lg:pt-[15vh] animate-fade-in-up">
             <div className="overflow-hidden">
-              <h2 className='text-4xl md:text-5xl lg:text-[64px] font-bold leading-tight lg:leading-[8vh] text-gray-900 animate-slide-in-left'>
-                Psychological 
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-pink-600">
-                  Assessments
-                </span>
+              <h2 className='text-4xl lg:text-[54px] font-bold leading-tight lg:leading-[8vh] text-gray-900 animate-slide-in-left'>
+                Psychological  Assessments
+             
               </h2>
             </div>
-            <p className='text-lg md:text-xl lg:text-[22px] mt-6 lg:mt-8 text-gray-700 leading-relaxed animate-fade-in-up delay-300 max-w-2xl'>
+            <p className='text-lg md:text-xl lg:text-[20px] mt-6 lg:mt-8 text-gray-700 leading-relaxed animate-fade-in-up delay-300 max-w-2xl'>
               We provide psychological assessments for children and adults to offer objective insights into cognitive abilities, intelligence, emotions, and behaviors. Using reliable psychometric tools, we create precise formulations to guide personalized support and interventions, addressing neurodevelopmental concerns, intelligence testing, educational needs, or personal growth with a compassionate, professional approach.
             </p>
             
@@ -62,15 +56,13 @@ const PsychologicalAssessment = () => {
       </div>
 
       {/* Cards Section */}
-      <div className='w-full min-h-screen bg-gradient-to-b from-gray-50 to-white pt-20 px-4 md:px-[8vw] mb-[10vh]'>
-        <div className="text-center mb-16 animate-fade-in-up">
-          <h2 className='text-3xl md:text-4xl lg:text-[48px] font-bold mb-6 text-gray-900'>
-            Psychological & 
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-pink-600">
-              Behavioral Assessments
-            </span>
+      <div className='w-full min-h-screen bg-gradient-to-b from-gray-50 to-white py-[64px] px-4 md:px-[8vw] mb-[200px]'>
+        <div className="flex items-center text-center justify-center mb-16 animate-fade-in-up">
+          <h2 className='text-3xl md:text-4xl lg:text-[54px] w-[600px] font-bold text-gray-900'>
+            Psychological & Behavioral Assessments
+            
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-pink-400 to-pink-700 mx-auto rounded-full"></div>
+     
         </div>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8 justify-items-center max-w-7xl mx-auto">
@@ -81,7 +73,7 @@ const PsychologicalAssessment = () => {
       </div>
 
       {/* How to Contact Section */}
-      <HowToContact bgColor="#eeffe8" />
+      <HowToContact bgColor="#EEFFE8" />
     </div>
   );
 };
