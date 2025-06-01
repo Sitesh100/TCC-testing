@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Star, Clock, DollarSign, Filter, ChevronDown, User, MapPin } from 'lucide-react';
+import { Filter, ChevronDown, User } from 'lucide-react';
 import TherapistPopup from '@/components/shareds/TherapistPopup';
 
 // Define the Therapist interface
 interface Therapist {
+  title?: string;
   id: number;
   name: string;
   specialty: string;
@@ -43,7 +44,7 @@ const Therapist = () => {
     {
       id: 2,
       name: 'Tabassum Inshira',
-      
+
       specialty: 'And Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -57,7 +58,7 @@ const Therapist = () => {
     {
       id: 3,
       name: 'Yasmin Rahman Nira',
-    
+
       specialty: 'And Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -146,7 +147,7 @@ const Therapist = () => {
     <div className="min-h-screen bg-gray-50">
       {/* Enhanced Header with Gradient */}
       <div className="relative w-full bg-[#E5EEFF] px-4 sm:px-8 lg:px-[8vw] py-16 pt-32 md:pt-0 lg:py-44 flex flex-col items-center text-center overflow-hidden">
-        
+
 
         <div className="relative z-10 max-w-4xl mx-auto ">
           <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-gray-900 mb-2 leading-tight">
@@ -155,7 +156,7 @@ const Therapist = () => {
           <p className="text-lg sm:text-xl lg:text-2xl text-gray-900 max-w-[600px] mx-auto leading-tight">
             Book a virtual session with any therapist from anywhere, or visit us in person.
           </p>
-         
+
         </div>
       </div>
 
@@ -193,11 +194,10 @@ const Therapist = () => {
                           setSelectedFilter(option);
                           setIsDropdownOpen(false);
                         }}
-                        className={`w-full text-left px-6 py-3 hover:bg-blue-50 transition-colors ${
-                          selectedFilter === option
-                            ? 'bg-blue-100 text-blue-700 font-medium border-r-4 border-blue-500'
-                            : 'text-gray-700'
-                        } ${index !== filterOptions.length - 1 ? 'border-b border-gray-100' : ''}`}
+                        className={`w-full text-left px-6 py-3 hover:bg-blue-50 transition-colors ${selectedFilter === option
+                          ? 'bg-blue-100 text-blue-700 font-medium border-r-4 border-blue-500'
+                          : 'text-gray-700'
+                          } ${index !== filterOptions.length - 1 ? 'border-b border-gray-100' : ''}`}
                       >
                         {option}
                       </button>
@@ -239,12 +239,12 @@ const Therapist = () => {
 
                 {/* Rating and Location */}
                 {/* <div className="flex items-center justify-between mb-4"> */}
-                  {/* <div className="flex items-center gap-1">
+                {/* <div className="flex items-center gap-1">
                     <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                     <span className="font-semibold text-gray-900">{therapist.reviews}</span>
                     <span className="text-gray-500 text-sm">({therapist.totalReviews})</span>
                   </div> */}
-                  {/* <div className="flex items-center gap-1 text-gray-500 text-sm">
+                {/* <div className="flex items-center gap-1 text-gray-500 text-sm">
                     <MapPin className="w-4 h-4" />
                     <span>{therapist.location}</span>
                   </div> */}

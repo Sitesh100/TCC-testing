@@ -4,14 +4,12 @@ import React from "react";
 import logoImage from "@/assets/logo/tcclogo.svg";
 import Image from "next/image";
 
-// Define the Therapist type
 interface Therapist {
   name: string;
   title: string;
   specialty: string;
 }
 
-// Define the props type for the component
 interface TherapistPopupProps {
   isOpen: boolean;
   onClose: () => void;

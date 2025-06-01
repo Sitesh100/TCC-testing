@@ -17,3 +17,8 @@ export type IMenulist = {
   name: string;
   href: string;
 };
+
+export type AssessmentItem = {
+  text: string;
+  bgColor: string;
+};
