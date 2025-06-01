@@ -8,7 +8,6 @@ import TherapistPopup from '@/components/shareds/TherapistPopup';
 interface Therapist {
   id: number;
   name: string;
-  title: string;
   specialty: string;
   image: string;
   price: string;
@@ -30,7 +29,7 @@ const Therapist = () => {
     {
       id: 1,
       name: 'Sabina Jahan',
-      title: 'PhD Fellow',
+      // title: 'PhD Fellow',
       specialty: 'Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -44,7 +43,7 @@ const Therapist = () => {
     {
       id: 2,
       name: 'Tabassum Inshira',
-      title: 'Tabassum Inshira',
+      
       specialty: 'And Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -57,8 +56,8 @@ const Therapist = () => {
     },
     {
       id: 3,
-      name: 'Yasmin Rahman',
-      title: 'Nira',
+      name: 'Yasmin Rahman Nira',
+    
       specialty: 'And Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -71,8 +70,8 @@ const Therapist = () => {
     },
     {
       id: 4,
-      name: 'Md Zaveed Bin',
-      title: 'Alam',
+      name: 'Md Zaveed Bin Alam',
+      // title: 'Alam',
       specialty: 'And Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -85,8 +84,8 @@ const Therapist = () => {
     },
     {
       id: 5,
-      name: 'Zahara',
-      title: 'Perveen',
+      name: 'Zahara Perveen',
+      // title: 'Perveen',
       specialty: 'Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -99,8 +98,8 @@ const Therapist = () => {
     },
     {
       id: 6,
-      name: 'Rubina',
-      title: 'Jahan',
+      name: 'Rubina Jahan',
+      // title: 'Jahan',
       specialty: 'Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -146,10 +145,10 @@ const Therapist = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Enhanced Header with Gradient */}
-      <div className="relative w-full bg-[#E5EEFF] px-4 sm:px-8 lg:px-[8vw] py-16 lg:pt-44 flex flex-col items-center text-center overflow-hidden">
+      <div className="relative w-full bg-[#E5EEFF] px-4 sm:px-8 lg:px-[8vw] py-16 pt-32 md:pt-0 lg:py-44 flex flex-col items-center text-center overflow-hidden">
         
 
-        <div className="relative z-10 max-w-4xl mx-auto">
+        <div className="relative z-10 max-w-4xl mx-auto ">
           <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-gray-900 mb-2 leading-tight">
             Choose a Therapist
           </h1>
@@ -164,7 +163,7 @@ const Therapist = () => {
         {/* Enhanced Filter Section */}
         <div className="mb-12">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
+            <div className='hidden md:block'>
               <h2 className="text-2xl font-bold text-gray-900 mb-2">Our Therapists</h2>
               <p className="text-gray-600">
                 Showing {filteredTherapists.length} of {therapists.length} available therapists
@@ -172,12 +171,12 @@ const Therapist = () => {
             </div>
 
             <div className="flex items-center gap-3">
-              <Filter className="w-5 h-5 text-gray-500" />
-              <span className="text-gray-700 font-medium">Filter by specialty:</span>
+              <Filter className="md:w-5 md:h-5 w-6 h-6 text-gray-500" />
+              <span className="text-gray-700 font-medium text-[20px] md:text-[24px]">Sort:</span>
               <div className="relative">
                 <button
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                  className="bg-white border-2 border-gray-200 rounded-xl px-6 py-3 text-gray-700 hover:border-blue-300 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent min-w-[220px] text-left flex items-center justify-between shadow-sm transition-all"
+                  className="bg-white border-2 border-gray-200 rounded-xl md:px-6 px-4 py-2 md:py-3 text-gray-700 hover:border-blue-300 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent min-w-[220px] text-left flex items-center justify-between shadow-sm transition-all"
                 >
                   <span className="font-medium">{selectedFilter}</span>
                   <ChevronDown
@@ -234,34 +233,34 @@ const Therapist = () => {
                   <h3 className="font-bold text-xl text-gray-900 mb-1 group-hover:text-blue-700 transition-colors">
                     {therapist.name}
                   </h3>
-                  <p className="font-semibold text-gray-700 mb-1">{therapist.title}</p>
+                  {/* <p className="font-semibold text-gray-700 mb-1">{therapist.title}</p> */}
                   <p className="text-gray-600 text-sm">{therapist.specialty}</p>
                 </div>
 
                 {/* Rating and Location */}
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-1">
+                {/* <div className="flex items-center justify-between mb-4"> */}
+                  {/* <div className="flex items-center gap-1">
                     <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                     <span className="font-semibold text-gray-900">{therapist.reviews}</span>
                     <span className="text-gray-500 text-sm">({therapist.totalReviews})</span>
-                  </div>
-                  <div className="flex items-center gap-1 text-gray-500 text-sm">
+                  </div> */}
+                  {/* <div className="flex items-center gap-1 text-gray-500 text-sm">
                     <MapPin className="w-4 h-4" />
                     <span>{therapist.location}</span>
-                  </div>
-                </div>
+                  </div> */}
+                {/* </div> */}
 
                 {/* Price and Duration */}
                 <div className="grid grid-cols-2 gap-4 mb-6">
-                  <div className="bg-gray-50 rounded-lg p-3 text-center">
-                    <DollarSign className="w-4 h-4 text-gray-600 mx-auto mb-1" />
+                  <div className="bg-[#D7F4FF] rounded-2xl p-1 text-center">
+                    {/* <DollarSign className="w-4 h-4 text-gray-600 mx-auto mb-1" /> */}
                     <p className="text-sm font-semibold text-gray-900">{therapist.price}</p>
-                    <p className="text-xs text-gray-500">Per Session</p>
+                    {/* <p className="text-xs text-gray-500">Per Session</p> */}
                   </div>
-                  <div className="bg-gray-50 rounded-lg p-3 text-center">
-                    <Clock className="w-4 h-4 text-gray-600 mx-auto mb-1" />
+                  <div className="bg-[#D7F4FF] rounded-2xl p-1 text-center">
+                    {/* <Clock className="w-4 h-4 text-gray-600 mx-auto mb-1" /> */}
                     <p className="text-sm font-semibold text-gray-900">{therapist.rating}</p>
-                    <p className="text-xs text-gray-500">Duration</p>
+                    {/* <p className="text-xs text-gray-500">Duration</p> */}
                   </div>
                 </div>
 

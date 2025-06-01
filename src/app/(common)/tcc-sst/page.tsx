@@ -39,19 +39,16 @@ const page = () => {
   return (
     <>
       {/* Hero section */}
-      <div className="hero w-full h-[100vh] bg-[#FFF9DA] px-[8vw] text-center pt-40 relative ">
-        {/* Background decorations */}
-        <div className="absolute top-20 left-10 w-64 h-64 bg-yellow-200/30 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-80 h-80 bg-orange-200/20 rounded-full blur-3xl"></div>
-        
+      <div className="hero w-full md:h-[100vh] h-[60vh] bg-[#FFF9DA] md:px-[8vw] px-[14px] text-center pt-32 md:pt-44 relative ">
+       
         <div className="relative z-10">
-          <h2 className="text-[36px] md:text-[54px] font-bold leading-tight mb-6 text-gray-800">
+          <h2 className="text-[44px] md:text-[54px] font-bold leading-tight mb-6 text-gray-800">
             You&apos;re never <br /> 
             <span>
               alone with us.
             </span>
           </h2>
-          <p className="text-[18px] md:text-[20px] text-[#393939] max-w-3xl mx-auto mb-12 leading-[1.5vw]">
+          <p className="text-[17px] md:text-[20px] text-[#393939] max-w-3xl mx-auto mb-12 leading-[2.2vh] md:leading-[1.5vw]">
             At TCC, your mental well-being comes first—whether you seek personal healing, 
             professional growth, or a healthier workplace.
           </p>
@@ -70,8 +67,8 @@ const page = () => {
       </div>
 
       {/* Single Session Therapy Section */}
-      <div className="bg-white w-full pt-60 pb-20 px-[8vw]">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+      <div className="bg-white w-full md:pt-60 pt-34 pb-20 px-[8vw] overflow-x-hidden">
+        <div className="max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-16">
           <div className="lg:w-1/2 order-2 lg:order-1">
             <h2 className="text-[36px] md:text-[54px] leading-tight font-bold mb-8 text-gray-800">
               Single Session <br /> Therapy (SST)
@@ -104,23 +101,23 @@ const page = () => {
       </div>
 
       {/* Key Features Section */}
-      <section className="bg-[#FFD8F4] py-10 px-[184px] text-center">
-        <div className="max-w-8xl mx-auto">
+      <section className="bg-[#FFD8F4] py-10   md:px-[184px] text-center overflow-x-hidden">
+        <div className="max-w-8xl mx-auto flex flex-col items-center">
 
-          <h2 className="text-[32px] md:text-[48px] font-bold mb-12">
+          <h2 className="text-[44px] md:text-[54px] px-[50px] leading-[5.5vh] font-bold mb-12">
             Key Features of SST
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-[2vw]">
             {features.map((feature, index) => (
               <div
                 key={index}
-                className="group bg-white/80 w-[540px] h-[178px] backdrop-blur-sm px-[32px] py-[28px] rounded-2xl shadow-lg hover:shadow-xl border border-white  transition-all duration-300 hover:-translate-y-2"
+                className="group bg-white/80 md:w-[540px] w-[360px] md:h-[178px] h-[128px] py-[12px] backdrop-blur-sm md:px-[32px] md:py-[28px] rounded-2xl shadow-lg hover:shadow-xl border border-white  transition-all duration-300 hover:-translate-y-2"
               >
                 
-                <h3 className="text-2xl font-semibold mb-3 text-gray-800 transition-colors">
+                <h3 className="md:text-2xl text-[24px] font-semibold md:mb-3 text-gray-800 transition-colors">
                   {feature.title}
                 </h3>
-                <p className="text-[20px] text-gray-700">{feature.description}</p>
+                <p className="md:text-[20px] text-[16px] text-gray-700">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -131,7 +128,7 @@ const page = () => {
       <section className="w-full py-20 px-[12vw] bg-white">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-start gap-16">
           <div className="lg:w-1/2">
-            <h2 className="text-[36px] md:text-[64px] font-bold text-black leading-tight mb-4">
+            <h2 className="text-[44px] md:text-[64px] font-bold text-black leading-tight mb-4">
               Why Choose <br />
               <span >
                 SST?
