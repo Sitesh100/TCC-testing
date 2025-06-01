@@ -6,8 +6,7 @@ import Link from "next/link";
 const Footer = () => {
     return (
         <>
-            {/* Desktop Footer */}
-            <div className="bg-[#FFD400]  md:block hidden pt-20 pb-28 ">
+            <div className="bg-[#FFD400]  lg:block hidden pt-20 pb-28 ">
                 <div className=" max-w-full w-[1260px]  mx-auto  gap-[100px]  grid grid-cols-4  ">
                     <div className="col-span-1">
                         <Image src={logoImage} alt="" className="w-[220px] " />
@@ -90,7 +89,7 @@ const Footer = () => {
             </div>
 
             {/* Mobile Footer */}
-            <div className=" md:hidden bg-[#FFD400] flex justify-center md:px-0 px-4  pt-[24px] pb-4 headingColor">
+            <div className=" lg:hidden bg-[#FFD400] flex justify-center md:px-0 px-4  pt-[24px] pb-4 headingColor">
                 <div className="flex flex-col items-center">
                     <Image src={logoImage} alt="" className="w-[220px] " />
                     <p className="mt-[11px]  text-[14px] text-center text-[#231F20] capitalize">

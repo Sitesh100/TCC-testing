@@ -21,6 +21,10 @@ const NavBar = () => {
   const handleDesktopDropdownClose = () => {
     setIsDesktopDropdownOpen(false)
   }
+  const handleManuClose = () => {
+    setIsMobileMenuOpen(false);
+    setIsMobileDropdownOpen(false);
+  }
 
   return (
     <>
@@ -37,7 +41,7 @@ const NavBar = () => {
 
 
 
-      <nav className="absolute top-0 left-0 right-0 z-50 w-full md:px-0 px-4 mx-auto pt-[34px] pb-[30px] md:pt-[64px] md:w-[1260px]">
+      <nav className="absolute top-0 left-0 right-0 z-50 w-full md:px-0 px-4 mx-auto pt-[34px] pb-[30px] md:pt-[64px] lg:max-w-[1260px]">
         <div className="flex items-center justify-between">
           <Image
             src={logoImage}
@@ -45,7 +49,7 @@ const NavBar = () => {
             className="w-[85.48px] h-[27px] flex-shrink-0 aspect-[85.48/27] md:w-[170px] md:h-[51px]"
           />
 
-          <ul className="hidden md:flex items-center uppercase gap-10 text-lg relative">
+          <ul className="hidden lg:flex items-center uppercase gap-10 text-lg relative">
             <li className="relative group"
               onMouseEnter={() => setIsDesktopDropdownOpen(true)}
               onMouseLeave={() => setIsDesktopDropdownOpen(false)}
@@ -90,9 +94,9 @@ const NavBar = () => {
                 Book a Session
               </Button>
             </a>
-            <div className="md:hidden">
+            <div className="lg:hidden">
               {isMobileMenuOpen ? (
-                <X size={30} onClick={() => setIsMobileMenuOpen(false)} />
+                <X size={30} onClick={handleManuClose} />
               ) : (
                 <AlignJustify size={30} onClick={() => setIsMobileMenuOpen(true)} />
               )}
@@ -111,7 +115,7 @@ const NavBar = () => {
                 <ChevronLeft />   <span className="shrink-0">Our Services</span>
               </button>
               {isMobileDropdownOpen && (
-                <ul className="mt-2 absolute text-left bg-white rounded-[8px] border border-black left-0 ml-2 w-[140px]">
+                <ul className=" absolute text-left bg-white rounded-[8px] border border-black right-[165px] ml-2 w-[140px]">
                   {menulist.map((item, idx) => (
                     <li key={idx} className="block p-3 text-sm font-semibold hover:underline border-b border-black last:border-0" >
                       <Link href={item.href} onClick={() => setIsMobileMenuOpen(false)}>
