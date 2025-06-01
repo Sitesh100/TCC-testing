@@ -26,9 +26,9 @@ export const HowToContact: React.FC<HowToContactProps> = ({ bgColor }) => {
         <div className="flex flex-col lg:flex-row justify-center items-center gap-8 lg:gap-12">
           {/* Step 1 */}
           <div className="group relative">
-            <div className="border-2 border-gray-200 hover:border-blue-300 rounded-2xl p-8 w-full max-w-[320px] h-[280px] text-center flex flex-col justify-center items-center shadow-lg hover:shadow-xl transition-all duration-300 bg-white/80 backdrop-blur-sm hover:-translate-y-2">
+            <div className="border-2 border-gray-200  rounded-xl p-8 w-full max-w-[320px] h-[280px] text-center flex flex-col justify-center items-center hover:shadow-lg transition-all duration-300 bg-white/80 backdrop-blur-sm hover:-translate-y-2">
               <div className="relative mb-6">
-                <div className="absolute inset-0 bg-blue-100 rounded-full scale-110 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                {/* <div className="absolute inset-0 bg-blue-100 rounded-full scale-110 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div> */}
                 <Image
                   src="/assets/world.png"
                   alt='world'
@@ -53,9 +53,9 @@ export const HowToContact: React.FC<HowToContactProps> = ({ bgColor }) => {
 
           {/* Step 2 */}
           <div className="group relative">
-            <div className="border-2 border-gray-200 hover:border-green-300 rounded-2xl p-8 w-full max-w-[320px] h-[280px] flex flex-col justify-center items-center text-center shadow-lg hover:shadow-xl transition-all duration-300 bg-white/80 backdrop-blur-sm hover:-translate-y-2">
+            <div className="border-2 border-gray-200  rounded-xl p-8 w-full max-w-[320px] h-[280px] flex flex-col justify-center items-center text-center shadow-lg hover:shadow-xl transition-all duration-300 bg-white/80 backdrop-blur-sm hover:-translate-y-2">
               <div className="relative mb-6">
-                <div className="absolute inset-0 bg-green-100 rounded-full scale-110 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                {/* <div className="absolute inset-0 bg-green-100 rounded-full scale-110 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div> */}
                 <Image
                   src="/assets/calender.png"
                   alt='calender'
@@ -80,9 +80,9 @@ export const HowToContact: React.FC<HowToContactProps> = ({ bgColor }) => {
 
           {/* Step 3 */}
           <div className="group relative">
-            <div className="border-2 border-gray-200 hover:border-yellow-300 rounded-2xl p-8 w-full max-w-[320px] h-[280px] flex flex-col justify-center items-center text-center shadow-lg hover:shadow-xl transition-all duration-300 bg-white/80 backdrop-blur-sm hover:-translate-y-2">
+            <div className="border-2 border-gray-200 rounded-xl p-8 w-full max-w-[320px] h-[280px] flex flex-col justify-center items-center text-center shadow-lg hover:shadow-xl transition-all duration-300 bg-white/80 backdrop-blur-sm hover:-translate-y-2">
               <div className="relative mb-6">
-                <div className="absolute inset-0 bg-yellow-100 rounded-full scale-110 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                {/* <div className="absolute inset-0 bg-yellow-100 rounded-full scale-110 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div> */}
                 <Image
                   src="/assets/payment.png"
                   alt='payment'

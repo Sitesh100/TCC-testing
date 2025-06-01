@@ -6,10 +6,10 @@ const page = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section with Gradient */}
-      <section className="specialized-care w-full bg-gradient-to-br from-[#FFE0E0] via-[#FFE8E8] to-[#FFD0D0] px-4 md:px-8 lg:px-[8vw] pt-20 md:pt-44 min-h-screen flex flex-col md:flex-row items-start  gap-8 lg:gap-16">
+      <section className="specialized-care w-full bg-[#FFE0E0] px-4 md:px-8 lg:px-[8vw] md:pb-0 pb-8 pt-28 md:pt-44 min-h-screen flex flex-col md:flex-row items-start  gap-8 lg:gap-16">
         {/* Left Section */}
-        <div className="left flex-1 text-center md:text-left max-w-2xl">
-          <h1 className="text-4xl md:text-2xl lg:text-[60px] max-w-lg leading-tight font-bold mb-6 text-gray-900">
+        <div className="left flex-1 text-left max-w-2xl">
+          <h1 className="text-[44px] lg:text-[60px] max-w-lg leading-tight font-bold mb-6 text-gray-900">
             Specialized Care Units
           </h1>
           <p className="text-lg md:text-[22px] text-gray-700 max-w-2xl mb-8 leading-relaxed">
@@ -17,7 +17,7 @@ const page = () => {
           </p>
           <div className="buttons flex flex-col sm:flex-row max-w-3xl flex-wrap gap-4 items-center justify-center md:justify-start">
             <div className="group cursor-pointer ">
-              <div className="border-2 border-gray-400 w-[240px] px-[44px] py-[16px] h-[64px] flex items-center justify-center bg-white/50 backdrop-blur-sm text-center text-gray-900 text-base md:text-lg rounded-xl hover:bg-gradient-to-r hover:from-white hover:to-gray-50 hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105 min-w-[250px]">
+              <div className="border-2 border-gray-400 w-[240px] px-[24px] md:px-[44px] py-[8px] md:py-[16px] h-[64px] flex items-center justify-center bg-white/50 backdrop-blur-sm text-center text-gray-900 text-base md:text-lg rounded-xl hover:bg-gradient-to-r hover:from-white hover:to-gray-50 hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105 min-w-[250px]">
                 Dementia Care Unit
               </div>
             </div>
