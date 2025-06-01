@@ -3,37 +3,36 @@ import { HowToContact } from "@/components/shareds/HowToContact";
 
 const page = () => {
   return (
-    <div className="min-h-screen">
+    <div>
       {/* Hero section */}
-      <section className="hero w-full bg-[#FEE9FF] px-4 md:px-8 lg:px-[8vw] pt-20 md:pt-44 min-h-screen flex flex-col md:flex-row items-start  gap-8 lg:gap-16">
-        <div className=" max-w-2xl text-center lg:text-left">
-          <h1 className="text-3xl md:text-4xl lg:text-[54px] font-bold leading-tight mb-6 max-w-xl text-gray-900">
-            Training Programs at The Compassion Collaborative
-          </h1>
-          <h2 className="text-xl md:text-2xl font-semibold mb-4 text-gray-800">
-            Mental Health Training and Capacity Building:
-          </h2>
-          <p className="text-base md:text-lg lg:text-xl leading-relaxed text-gray-700">
-            At TCC, we are committed to building mental health awareness and
-            capacity building in mental health care. Our training programs are
-            thoughtfully designed to benefit a wide range of individuals from
-            mental health professionals seeking to enhance their skills to
-            individuals who want to maintain their own well-being or support
-            others through difficult times.
-          </p>
-        </div>
-        <div className="flex-1 flex justify-center lg:justify-end">
-          <div className="relative">
-            <Image
-              src="/assets/training.svg"
-              width={480}
-              height={480}
-              alt="assessment"
-              
-            />
+      <div className="hero w-full bg-[#FEE9FF] px-4 md:px-[8vw] relative">
+        <div className='flex justify-between pt-28 md:pt-[220px] md:flex-row flex-col pb-20 max-w-full w-[1260px] mx-auto'>
+          <div className="left w-full lg:w-[550px] animate-fade-in-up">
+            <h2 className='text-4xl lg:text-[54px] font-bold leading-tight lg:leading-16 text-gray-900 animate-slide-in-left'>
+              Therapy Services at The Compassion Collaborative
+            </h2>
+            <p className='text-lg md:text-xl lg:text-[21px] mt-6 lg:mt-8 text-gray-700 leading-tight animate-fade-in-up delay-300 max-w-2xl'>
+              At The Compassion Collaborative, we believe that everyone deserves
+              access to quality mental health care tailored to their individual
+              needs. To provide clients with the right level of care, we offer a
+              range of therapy services designed to match expertise and
+              experience with an individual&apos;s mental health goals. Whether
+              you&apos;re seeking foundational support, specialized care, or expert
+              guidance, TCC has the right therapist for you.
+            </p>
+          </div>
+          <div className="flex-1 flex justify-center lg:justify-end">
+            <div className="relative md:w-[480px] w-[280px] mt-10 md:mt-0 animate-fade-in-right">
+              <Image
+                src="/assets/training.svg"
+                width={480}
+                height={480}
+                alt="assessment"
+              />
+            </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Professional Training Cards */}
       <section className="py-16 md:py-20 px-4 md:px-8 lg:px-16 bg-white">
@@ -60,7 +59,7 @@ const page = () => {
             {/* For Students, Volunteers, and Allied Professionals */}
             <div className="group">
               <div className="p-8 lg:p-10 bg-[#FFE3D4] rounded-2xl h-full flex flex-col justify-center text-center transition-transform duration-300 hover:scale-105 hover:shadow-lg">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl  font-bold mb-6 text-gray-900 leading-tight">
+                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-6 text-gray-900 leading-tight">
                   For Students, Volunteers, and Allied Professionals
                 </h3>
                 <p className="text-lg md:text-xl leading-relaxed text-gray-700">
@@ -204,7 +203,6 @@ const page = () => {
                 alt="training"
                 width={400}
                 height={450}
-               
               />
             </div>
             <div className="flex-1 text-center max-w-7xl lg:text-left">

@@ -25,37 +25,33 @@ const assessments: AssessmentItem[] = [
 const PsychologicalAssessment = () => {
   return (
     <div className="overflow-hidden">
-      <div className="hero w-full  bg-[#FFD2EE] px-4 md:px-[8vw]  relative">
-
-
-        <div className='flex justify-between pt-[220px] pb-20  max-w-full w-[1260px]  mx-auto '>
-          <div className="left  flex-1  animate-fade-in-up">
-            <div className="overflow-hidden">
-              <h2 className='text-4xl lg:text-[54px] font-bold leading-tight lg:leading-16 text-gray-900 animate-slide-in-left'>
-                Psychological  Assessments
-
-              </h2>
-            </div>
-            <p className='text-lg md:text-xl lg:text-[20px] mt-6 lg:mt-8 text-gray-700 leading-relaxed animate-fade-in-up delay-300 max-w-2xl'>
+      {/* Hero section */}
+      <div className="hero w-full bg-[#FFD2EE] px-4 md:px-[8vw] relative">
+        <div className='flex flex-col-reverse lg:flex-row justify-between pt-24 md:pt-[220px] pb-12 md:pb-20 max-w-full w-[1260px] mx-auto'>
+          <div className="left w-full lg:w-1/2 animate-fade-in-up order-2 lg:order-1 mt-8 lg:mt-0">
+            <h2 className='text-[44px] lg:text-[54px] font-bold leading-tight lg:leading-16 text-gray-900 animate-slide-in-left'>
+              Psychological Assessments
+            </h2>
+            <p className='text-base md:text-lg lg:text-[20px] mt-4 lg:mt-8 text-gray-700 leading-relaxed animate-fade-in-up delay-300 max-w-2xl'>
               We provide psychological assessments for children and adults to offer objective insights into cognitive abilities, intelligence, emotions, and behaviors. Using reliable psychometric tools, we create precise formulations to guide personalized support and interventions, addressing neurodevelopmental concerns, intelligence testing, educational needs, or personal growth with a compassionate, professional approach.
             </p>
-
           </div>
-          <div className="right  flex-1   animate-fade-in-right">
-            <Image
-              src={assessment}
-              className='ml-auto'
-              width={418}
-              height={446}
-              alt='assessment'
-              priority
-            />
+          <div className="right w-full lg:w-1/2 animate-fade-in-right order-1 lg:order-2">
+            <div className="relative w-full h-full">
+              <Image
+                src={assessment}
+                alt='assessment'
+                className='mx-auto lg:ml-auto w-full h-auto max-w-[418px]'
+                layout="responsive"
+                priority
+              />
+            </div>
           </div>
         </div>
       </div>
 
       {/* Cards Section */}
-      <div className='w-full min-h-screen bg-gradient-to-b from-gray-50 to-white py-[64px] px-4 md:px-[8vw] mb-[200px]'>
+      <div className='w-full  bg-gradient-to-b from-gray-50 to-white pt-[64px] px-4 md:px-[8vw] mb-[200px]'>
         <div className="flex items-center text-center justify-center mb-16 animate-fade-in-up">
           <h2 className='text-3xl md:text-4xl lg:text-[54px] w-[600px] font-bold text-gray-900'>
             Psychological & Behavioral Assessments

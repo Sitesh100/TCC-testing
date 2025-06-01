@@ -69,7 +69,7 @@ const BookSession = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <div className="support-groups w-full bg-[#FFD2BB] px-4 md:px-[8vw] pt-20 md:pt-32 flex flex-col items-center gap-8 min-h-[50vh] md:h-[56vh] relative overflow-hidden">
+      <div className="support-groups w-full bg-[#FFD2BB] px-4 md:px-[8vw] pt-20 md:pt-32 flex flex-col items-center gap-8 md:min-h-[50vh] md:h-[56vh] h-[30vh] relative overflow-hidden">
         
         
         <div className="relative z-10 text-center">
@@ -83,13 +83,12 @@ const BookSession = () => {
       </div>
 
       {/* Services Section */}
-      <div className="max-w-7xl mx-auto mt-16 px-4 md:px-8">
+      <div className="max-w-7xl mx-auto  mt-8 md:mt-16 px-4 md:px-8">
         {/* Header */}
-        <div className="text-center mb-16 animate-fade-in-up">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        <div className="text-center md:mb-16 mb-8 animate-fade-in-up">
+          <h1 className="text-xl md:text-4xl font-bold text-gray-900 mb-4">
             Select a service according to your need
           </h1>
-          <div className="w-24 h-1 bg-[#FFD400] mx-auto rounded-full"></div>
         </div>
 
         {/* Services Grid */}
@@ -97,7 +96,7 @@ const BookSession = () => {
           {services.map((service, index) => (
             <div
               key={index}
-              className={`${hoveredCard === index ? service.hoverBgColor : service.bgColor} ${service.borderColor} border-2 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer animate-fade-in-up relative overflow-hidden group`}
+              className={`${hoveredCard === index ? service.hoverBgColor : service.bgColor} ${service.borderColor} border-2 rounded-2xl md:p-8 p-4 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer animate-fade-in-up relative overflow-hidden group`}
               style={{animationDelay: `${index * 0.1}s`}}
               onMouseEnter={() => setHoveredCard(index)}
               onMouseLeave={() => setHoveredCard(null)}
@@ -105,10 +104,7 @@ const BookSession = () => {
               {/* Accent bar */}
               <div className={`absolute top-0 left-0 w-full h-1 ${service.accentColor} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300`}></div>
               
-              {/* Icon */}
-              <div className="text-4xl mb-4 transform group-hover:scale-110 transition-transform duration-300">
-                {service.icon}
-              </div>
+             
               
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 group-hover:text-gray-800 transition-colors duration-300">
                 {service.title}
@@ -120,32 +116,29 @@ const BookSession = () => {
 
               {/* Price and Duration Tags */}
               {(service.price || service.duration) && (
-                <div className="flex flex-wrap gap-3">
+                <div className="flex md:flex-wrap flex-row md:flex-col gap-3">
                   {service.price && (
                     <span className="inline-flex items-center px-4 py-2 rounded-xl text-base font-semibold bg-white bg-opacity-80 text-gray-800 border-2 border-gray-200 hover:bg-opacity-100 transition-all duration-300 transform hover:scale-105">
-                      💰 {service.price}
+                       {service.price}
                     </span>
                   )}
                   {service.duration && (
                     <span className="inline-flex items-center px-4 py-2 rounded-xl text-base font-semibold bg-white bg-opacity-80 text-gray-800 border-2 border-gray-200 hover:bg-opacity-100 transition-all duration-300 transform hover:scale-105">
-                      ⏱️ {service.duration}
+                       {service.duration}
                     </span>
                   )}
                 </div>
               )}
 
-              {/* Book Now Button */}
-              {/* <button className="mt-6 w-full bg-[#FFD400] hover:bg-[#FFD700] text-gray-800 font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg opacity-0 group-hover:opacity-100">
-                Book Now
-              </button> */}
+             
             </div>
           ))}
         </div>
       </div>
 
       {/* Consultation CTA */}
-      <div className="px-4 md:px-32 py-16 mb-16 mt-16">
-        <div className="border-2 border-gray-800 rounded-3xl w-full min-h-[25vh] p-8 md:p-12 text-center bg-gradient-to-br from-white to-gray-50 shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1 animate-fade-in-up">
+      <div className="px-4 md:px-32 py-16 mb-16">
+        <div className="border-2 border-gray-800 rounded-3xl w-full min-h-[25vh] p-4 md:p-12 text-center bg-gradient-to-br from-white to-gray-50 shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1 animate-fade-in-up">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
               Not Sure Which Consultation to Book?
