@@ -33,16 +33,16 @@ export const HowToContactSteps = [
 export const HowToContact: FC<HowToContactProps> = ({ bgColor }) => {
   return (
     <div style={{ backgroundColor: bgColor }}>
-      <div className=" py-12  max-w-full w-[1260px] mx-auto md:px-0 px-4  relative overflow-hidden" >
+      <div className=" py-16  max-w-full w-[1260px] mx-auto md:px-0 px-4  relative overflow-hidden" >
 
 
         <div className="relative z-10">
 
-          <div className='text-center mb-16'>
-            <h2 className="text-3xl md:text-[54px] font-bold mb-8 md:mb-11 leading-16">
+          <div className='text-center mb-8 md:mb-16'>
+            <h2 className="text-3xl md:text-[54px] font-bold mb-5 md:mb-11 md:leading-16">
               How to Contact?
             </h2>
-            <p className="text-[18px] md:text-xl text-[#393939]  leading-6">
+            <p className="text-base md:text-xl text-[#393939]  md:leading-6">
               Have questions or ready to book? We&apos;re here for you. No commitments, no <br /> pressure—just support when you need it.
               Reach out today.
             </p>

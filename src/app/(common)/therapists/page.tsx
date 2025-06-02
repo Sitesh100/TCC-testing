@@ -6,9 +6,9 @@ import TherapistPopup from '@/components/shareds/TherapistPopup';
 
 // Define the Therapist interface
 interface Therapist {
-  title?: string;
   id: number;
   name: string;
+  title: string;
   specialty: string;
   image: string;
   price: string;
@@ -30,7 +30,7 @@ const Therapist = () => {
     {
       id: 1,
       name: 'Sabina Jahan',
-      // title: 'PhD Fellow',
+      title: 'PhD Fellow',
       specialty: 'Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -40,11 +40,12 @@ const Therapist = () => {
       location: 'Dhaka',
       reviews: 4.8,
       totalReviews: 127,
+
     },
     {
       id: 2,
       name: 'Tabassum Inshira',
-
+      title: 'PhD Fellow',
       specialty: 'And Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -58,6 +59,7 @@ const Therapist = () => {
     {
       id: 3,
       name: 'Yasmin Rahman Nira',
+      title: 'PhD Fellow',
 
       specialty: 'And Clinical Psychologist',
       image: '/api/placeholder/150/200',
@@ -72,7 +74,7 @@ const Therapist = () => {
     {
       id: 4,
       name: 'Md Zaveed Bin Alam',
-      // title: 'Alam',
+      title: 'Alam',
       specialty: 'And Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -86,7 +88,7 @@ const Therapist = () => {
     {
       id: 5,
       name: 'Zahara Perveen',
-      // title: 'Perveen',
+      title: 'Perveen',
       specialty: 'Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -100,7 +102,7 @@ const Therapist = () => {
     {
       id: 6,
       name: 'Rubina Jahan',
-      // title: 'Jahan',
+      title: 'Jahan',
       specialty: 'Clinical Psychologist',
       image: '/api/placeholder/150/200',
       price: '3000-4000 BDT',
@@ -305,11 +307,11 @@ const Therapist = () => {
       </div>
 
       {/* Therapist Popup */}
-      <TherapistPopup
+      {/* <TherapistPopup
         isOpen={isPopupOpen}
         onClose={closePopup}
         therapist={selectedTherapist}
-      />
+      /> */}
     </div>
   );
 };

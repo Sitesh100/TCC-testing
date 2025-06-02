@@ -13,7 +13,7 @@ interface Therapist {
 interface TherapistPopupProps {
   isOpen: boolean;
   onClose: () => void;
-  therapist: Therapist | null;
+  therapist: Therapist;
 }
 
 const TherapistPopup: React.FC<TherapistPopupProps> = ({ isOpen, onClose, therapist }) => {
