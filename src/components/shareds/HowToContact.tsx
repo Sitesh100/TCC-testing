@@ -33,7 +33,7 @@ export const HowToContactSteps = [
 export const HowToContact: FC<HowToContactProps> = ({ bgColor }) => {
   return (
     <div style={{ backgroundColor: bgColor }}>
-      <div className=" py-16  max-w-full w-[1260px] mx-auto md:px-0 px-4  relative overflow-hidden" >
+      <div className=" py-12  max-w-full w-[1260px] mx-auto md:px-0 px-4  relative overflow-hidden" >
 
 
         <div className="relative z-10">
