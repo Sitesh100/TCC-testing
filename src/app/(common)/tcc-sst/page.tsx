@@ -2,30 +2,27 @@ import alone from '@/../public/assets/tccsst/never-alone.png'
 import sessionsst from '@/../public/assets/tccsst/session.svg'
 import chat from '@/../public/assets/tccsst/chat.svg'
 import Image from 'next/image'
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { HowToContact } from '@/components/shareds/HowToContact';
 import { sstBenefits, sstfeatures } from '@/constants/tccsst';
-import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 
 const TccSSTPage = () => {
-
-
   return (
     <>
       {/* Hero section */}
       <div className="hero w-full   bg-[#FFF9DA]  text-center pt-24 md:pt-[200px]  ">
 
         <div className="relative z-10 max-w-full w-[1260px]  md:px-0 px-4 mx-auto">
-          <h2 className="text-[44px] md:text-[54px] font-bold leading-16 mb-10 text-secondary">
+          <h2 className="text-4xl md:text-[54px] font-bold md:leading-16 mb-5 md:mb-10 text-secondary">
             You&apos;re never <br />
             alone with us.
           </h2>
-          <p className="text-sm md:text-xl text-accent max-w-3xl mx-auto mb-14 leading-6">
+          <p className="text-sm text-accent  md:text-xl max-w-3xl mx-auto mb-5 md:mb-14 md:leading-6">
             At TCC, your mental well-being comes first—whether you seek personal healing,
             professional growth, or a healthier workplace.
           </p>
-          <div className=" flex justify-center mt-16 -mb-[80px] rounded-[8px] overflow-hidden">
+          <div className=" flex justify-center md:mt-16 -mb-[80px] rounded-[8px] overflow-hidden">
             <Image
               src={alone}
               width={616}
@@ -39,13 +36,13 @@ const TccSSTPage = () => {
       </div>
 
       {/* Single Session Therapy Section */}
-      <div className="bg-white  md:pt-52 pt-34   overflow-x-hidden">
-        <div className="max-w-full w-[1260px]  md:px-0 px-4 mx-auto flex flex-col lg:flex-row items-center gap-32">
+      <div className="bg-white  md:pt-52 pt-28   overflow-x-hidden">
+        <div className="max-w-full w-[1260px]  md:px-0 px-4 mx-auto flex flex-col lg:flex-row items-center gap-14 md:gap-32">
           <div className="flex-1">
-            <h2 className="text-[36px] md:text-[54px] leading-16  font-bold mb-8 text-black">
+            <h2 className="text-3xl md:text-[54px] md:leading-16  font-bold mb-5 md:mb-8 text-black">
               Single Session <br /> Therapy (SST)
             </h2>
-            <div className="space-y-4 text-xl text-accent leading-6">
+            <div className="space-y-2 md:space-y-4 text-sm md:text-xl text-accent md:leading-6">
               <p>
                 At The Compassion Collaborative (TCC), we are excited to be the first in Bangladesh to introduce <strong>Single Session Therapy (SST);</strong>  a globally recognized approach designed to provide impactful and effective support in just one session.
               </p>
@@ -69,23 +66,23 @@ const TccSSTPage = () => {
       </div>
 
       {/* Key Features Section */}
-      <section className="bg-[#FFD8F4] py-20 mt-[134px]    ">
+      <section className="bg-[#FFD8F4]  py-10 md:py-20 mt-11 md:mt-[134px]    ">
         <div className="max-w-full w-[1260px]  md:px-0 px-4 mx-auto ">
 
-          <h2 className="text-[44px] md:text-[54px] text-center  leading-16 font-bold mb-[54px]">
-            Key Features of SST
+          <h2 className="text-4xl md:text-[54px] text-center leading-12 md:leading-16 font-bold mb-8 md:mb-[54px]">
+            Key Features <br className='block md:hidden' /> of SST
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 ">
             {sstfeatures.map((feature, index) => (
               <div
                 key={index}
-                className="group py-6 min-h-[158px] flex flex-col items-center justify-center px-20 border border-black rounded-[8px] text-center transition-all duration-300 hover:-translate-y-2"
+                className="group py-3 md:py-6 min-h-[118px] md:min-h-[158px] flex flex-col items-center justify-center px-10 md:px-20 border border-black rounded-[8px] text-center transition-all duration-300 hover:-translate-y-2"
               >
 
-                <h3 className="md:text-[28px] text-[24px] font-semibold md:mb-3 text-black leading-8 transition-colors">
+                <h3 className="md:text-[28px] text-xl font-semibold  md:mb-3 text-black leading-8 transition-colors">
                   {feature.title}
                 </h3>
-                <p className="md:text-xl text-[16px] text-accent">{feature.description}</p>
+                <p className="md:text-xl text-sm text-accent">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -93,10 +90,10 @@ const TccSSTPage = () => {
       </section>
 
       {/* Why Choose SST Section */}
-      <section className="w-full mt-[104px]  bg-[#fff]">
-        <div className="max-w-full w-[1260px]  md:px-0 px-4 mx-auto flex flex-col lg:flex-row items-start gap-36">
+      <section className="w-full mt-11  md:mt-[104px]  bg-[#fff]">
+        <div className="max-w-full w-[1260px]  md:px-0 px-4 mx-auto flex flex-col lg:flex-row items-start gap-[52px]  md:gap-36">
           <div className="shrink-0">
-            <h2 className="text-[44px] md:text-[64px] font-bold text-black leading-20 mb-4">
+            <h2 className="text-3xl md:text-[64px] font-bold text-black leading-10 md:leading-20 ">
               Why Choose <br />
               <span >
                 SST?
@@ -106,13 +103,13 @@ const TccSSTPage = () => {
           </div>
 
           <div className="flex-1">
-            <ul className="space-y-4">
+            <ul className="md:space-y-4 space-y-2">
               {sstBenefits.map((benefit, index) => (
                 <li key={index} className="flex items-start gap-4 group">
                   <p className=" rounded-full bg-green-600 flex-shrink-0 mt-1 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <CheckCircle2 className="text-white w-8 h-8" />
+                    <CheckCircle2 className="text-white md:w-8 w-4 md:h-8 h-4" />
                   </p>
-                  <span className="text-[18px] md:text-2xl leading-10 font-normal text-accent group-hover:text-gray-900 transition-colors">
+                  <span className="text-base md:text-2xl leading-7 md:leading-10 font-normal text-accent group-hover:text-gray-900 transition-colors">
                     {benefit}
                   </span>
                 </li>
@@ -123,19 +120,20 @@ const TccSSTPage = () => {
       </section>
 
       {/* Testimonial/Quote Section */}
-      <section className="bg-gradient-to-br mt-[104px] from-[#b3ecff] to-[#80dfff] py-[70px]  text-center">
+      <section className="bg-gradient-to-br mt-11 md:mt-[104px] from-[#b3ecff] to-[#80dfff] py-9 md:py-[70px]  text-center">
         <div className="max-w-full w-[1260px]  md:px-0 px-4 mx-auto">
-          <div className="flex justify-center mb-8">
+          <div className="flex justify-center mb-6 md:mb-8">
             <div >
               <Image
                 src={chat}
                 alt='chat'
                 width={116}
                 height={113}
+                className='w-[86.85px] h-[84.085px] md:w-[150px] md:h-[150px] '
               />
             </div>
           </div>
-          <p className="text-[22px] md:text-[32px] font-semibold leading-11 text-black ">
+          <p className=" text-xl md:text-[32px] font-semibold md:leading-11 text-black ">
             &quot;Experience the transformative power of focused mental health care with <br /> SST — a first in Bangladesh, brought to you by <br /> The Compassion Collaborative.&quot;
           </p>
 
@@ -143,16 +141,16 @@ const TccSSTPage = () => {
       </section>
 
       {/* Booking Section */}
-      <section className="mt-16 max-w-full w-[1260px]  md:px-0 px-4 mx-auto text-center  ">
-        <h2 className="text-[32px] md:text-[36px] font-bold leading-11 text-black mb-10">
+      <section className="mt-11 max-w-full w-[1260px]  md:px-0 px-4 mx-auto text-center  ">
+        <h2 className="text-3xl md:text-[36px] font-bold md:leading-11 text-black mb-5 md:mb-10">
           Book Single <br /> Session Therapy
         </h2>
 
 
-        <div className='mb-16'>
-          <div className="flex border-t md:px-20 border-t-black flex-col md:flex-row items-center py-7 justify-between gap-8">
-            <div className="text-left max-w-full w-[286px]">
-              <h3 className="text-[24px] font-semibold mb-5 leading-8  text-black  transition-colors">
+        <div className='mb-8 md:mb-16'>
+          <div className="flex border-t md:px-20 border-t-black flex-col md:flex-row items-center py-3.5 md:py-7 justify-between gap-4 md:gap-8">
+            <div className="md:text-left text-center  max-w-full w-[286px]">
+              <h3 className="text-2xl font-semibold mb-3.5 md:mb-5 md:leading-8  text-black  transition-colors">
                 Online Single Session Therapy
               </h3>
               <p className="text-[18px] text-gray-600">
@@ -166,9 +164,9 @@ const TccSSTPage = () => {
 
             </Button>
           </div>
-          <div className="flex border-t md:px-20 border-t-black flex-col md:flex-row items-center py-7 justify-between gap-8">
-            <div className="text-left max-w-full w-[286px]">
-              <h3 className="text-[24px] font-semibold mb-5 leading-8  text-black  transition-colors">
+          <div className="flex border-t md:px-20 border-t-black flex-col md:flex-row items-center py-3.5 md:py-7 justify-between gap-4 md:gap-8">
+            <div className="md:text-left text-center  max-w-full w-[286px]">
+              <h3 className="text-2xl font-semibold mb-3.5 md:mb-5 md:leading-8  text-black  transition-colors">
                 Online Single Session Therapy
               </h3>
               <p className="text-[18px] text-gray-600">
@@ -182,7 +180,6 @@ const TccSSTPage = () => {
 
             </Button>
           </div>
-
 
         </div>
       </section>
