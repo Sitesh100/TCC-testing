@@ -11,7 +11,7 @@ const TccSSTPage = () => {
   return (
     <>
       {/* Hero section */}
-      <div className="hero w-full   bg-[#FFF9DA]  text-center pt-24 md:pt-[200px]  ">
+      <div className="hero w-full  bg-[#FFF9DA]  text-center pt-24 md:pt-[200px]  ">
 
         <div className="relative z-10 max-w-full w-[1260px]  md:px-0 px-4 mx-auto">
           <h2 className="text-4xl md:text-[54px] font-bold md:leading-16 mb-5 md:mb-10 text-secondary">

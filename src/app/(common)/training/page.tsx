@@ -6,12 +6,13 @@ const page = () => {
     <div>
       {/* Hero section */}
       <div className="hero w-full bg-[#FEE9FF] px-4 md:px-[8vw] relative">
-        <div className='flex justify-between pt-28 md:pt-[220px] md:flex-row flex-col pb-20 max-w-full w-[1260px] mx-auto'>
-          <div className="left w-full lg:w-[550px] animate-fade-in-up">
-            <h2 className='text-4xl lg:text-[54px] font-bold leading-tight lg:leading-16 text-gray-900 animate-slide-in-left'>
+        <div className='flex justify-between pt-28 md:pt-[220px] md:flex-row flex-col md:pb-20 pb-6 max-w-full w-[1260px] mx-auto'>
+          <div className="left w-full lg:w-[45vw] animate-fade-in-up">
+            <h2 className='text-4xl lg:text-[54px] font-bold leading-tight max-w-xl lg:leading-16 text-gray-900 animate-slide-in-left'>
               Therapy Services at The Compassion Collaborative
             </h2>
-            <p className='text-lg md:text-xl lg:text-[21px] mt-6 lg:mt-8 text-gray-700 leading-tight animate-fade-in-up delay-300 max-w-2xl'>
+            <h3 className="text-[24px] font-bold mt-[34px] md:mt-[44px] leading-tight">Mental Health Training and Capacity Building:</h3>
+            <p className='text-lg md:text-xl lg:text-[21px] md:mt-[20px] mt-[16px] text-gray-700 leading-tight animate-fade-in-up delay-300 max-w-2xl'>
               At The Compassion Collaborative, we believe that everyone deserves
               access to quality mental health care tailored to their individual
               needs. To provide clients with the right level of care, we offer a
@@ -22,11 +23,11 @@ const page = () => {
             </p>
           </div>
           <div className="flex-1 flex justify-center lg:justify-end">
-            <div className="relative md:w-[480px] w-[280px] mt-10 md:mt-0 animate-fade-in-right">
+            <div className="relative md:w-[500px] w-full mt-10 md:mt-0 animate-fade-in-right">
               <Image
                 src="/assets/training.svg"
-                width={480}
-                height={480}
+                width={500}
+                height={500}
                 alt="assessment"
               />
             </div>
@@ -40,11 +41,11 @@ const page = () => {
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
             {/* For Mental Health Professionals */}
             <div className="group">
-              <div className="p-8 lg:p-10 bg-[#D9DCFF] rounded-2xl h-full flex flex-col justify-center text-center transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+              <div className="px-[32px] md:py-[50px] py-[62px] lg:p-10 bg-[#D9DCFF] rounded-[12px] h-full flex flex-col justify-center text-center transition-transform duration-300">
                 <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold max-w-lg mb-6 text-gray-900 leading-tight">
                   For Mental Health Professionals
                 </h3>
-                <p className="text-lg md:text-xl leading-relaxed text-gray-700">
+                <p className="text-[16px] md:text-xl leading-relaxed text-gray-700">
                   We offer professional training and clinical supervision to
                   support Continuous Professional Development (CPD). Our
                   structured training programs help psychologists, counselors,
@@ -58,11 +59,11 @@ const page = () => {
 
             {/* For Students, Volunteers, and Allied Professionals */}
             <div className="group">
-              <div className="p-8 lg:p-10 bg-[#FFE3D4] rounded-2xl h-full flex flex-col justify-center text-center transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+              <div className="px-[32px] md:py-[50px] py-[62px] lg:p-10 bg-[#FFE3D4] rounded-[12px] h-full flex flex-col justify-center text-center transition-transform duration-300">
                 <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-6 text-gray-900 leading-tight">
                   For Students, Volunteers, and Allied Professionals
                 </h3>
-                <p className="text-lg md:text-xl leading-relaxed text-gray-700">
+                <p className="text-[16px] md:text-xl leading-relaxed text-gray-700">
                   Our accessible programs provide mental health education for
                   workers, volunteers, educators, healthcare workers, and other
                   professionals. These sessions focus on understanding mental
@@ -78,77 +79,68 @@ const page = () => {
       </section>
 
       {/* Who Can Benefit from Our Training? */}
-      <section className="py-16 md:py-20 px-4 md:px-8 lg:px-16">
+      <section className="py-12 md:py-16 px-4 md:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl max-w-lg md:text-4xl lg:text-5xl font-bold mb-12 md:mb-16 text-gray-900 mx-auto leading-tight">
             Who Can Benefit from Our Training?
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {/* Mental Health Professionals */}
-            <div className="group">
-              <div className="p-6 lg:p-8 bg-[#DAF5FF] rounded-2xl h-full transition-transform duration-300 hover:scale-105 hover:shadow-lg">
-                <h4 className="text-xl md:text-2xl font-bold mb-4 text-gray-900">
-                  Mental Health Professionals
-                </h4>
-                <p className="text-base md:text-lg leading-relaxed text-gray-700">
-                  Learn advanced techniques and build capacity to deliver more
-                  effective and empathetic services.
-                </p>
-              </div>
+          <div className="">
+          <div className="grid grid-cols-1 md:grid-cols-2  gap-8 w-full mx-auto mb-12">
+            {/* Capacity-Building Workshops */}
+            <div className="group bg-[#DAF5FF] h-[160px] px-[18px] py-[18px]  md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg  transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
+              <h4 className="font-bold text-[20px] md:text-[22px] mb-4 text-gray-800 transition-colors">
+              Mental Health Professionals
+              </h4>
+              <p className="md:text-[20px] text-[16px] text-gray-600 leading-tight text-center">
+                Learn advanced techniques and build capacity to deliver more effective and empathetic services.
+              </p>
             </div>
 
-            {/* Individuals Facing Mental Health Challenges */}
-            <div className="group">
-              <div className="p-6 lg:p-8 bg-[#FFFADF] rounded-2xl h-full transition-transform duration-300 hover:scale-105 hover:shadow-lg">
-                <h4 className="text-xl md:text-2xl font-bold mb-4 text-gray-900">
-                  Individuals Facing Mental Health Challenges
-                </h4>
-                <p className="text-base md:text-lg leading-relaxed text-gray-700">
-                  Gain practical tools to better manage your mental health and
-                  navigate life&apos;s challenges.
-                </p>
-              </div>
+            {/* Psychotherapy/Counselling Services */}
+            <div className="group bg-[#FFFADF] h-[160px] px-[18px] py-[18px] md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
+               <h4 className="font-bold text-[20px] md:text-[22px] mb-4 text-gray-800 transition-colors text-center" >
+               Individuals Facing Mental Health Challenges
+              </h4>
+                <p className="md:text-[20px] text-[16px] text-gray-600 leading-tight text-center">
+              Gain practical tools to better manage your mental health and navigate life’s challenges.
+              </p>
             </div>
 
-            {/* Supporting Friends & Family Members */}
-            <div className="group">
-              <div className="p-6 lg:p-8 bg-[#FFE0F5] rounded-2xl h-full transition-transform duration-300 hover:scale-105 hover:shadow-lg">
-                <h4 className="text-xl md:text-2xl font-bold mb-4 text-gray-900">
-                  Supporting Friends & Family Members
-                </h4>
-                <p className="text-base md:text-lg leading-relaxed text-gray-700">
-                  Discover ways to provide meaningful emotional support to loved
-                  ones in need.
-                </p>
-              </div>
+            {/* Mental Health Awareness Campaigns */}
+            <div className="group bg-[#FFE0F5] h-[160px] px-[18px] py-[18px] md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
+              <h4 className="font-bold text-[20px] md:text-[22px] mb-4 text-gray-800 transition-colors text-center">
+               Supporting Friends & Family Members
+              </h4>
+               <p className="md:text-[20px] text-[16px] text-gray-600 leading-tight text-center">
+                Discover ways to provide meaningful emotional support to loved ones in need.
+              </p>
             </div>
 
-            {/* Mental Health Champions/Volunteers */}
-            <div className="group">
-              <div className="p-6 lg:p-8 bg-[#E8FFE2] rounded-2xl h-full transition-transform duration-300 hover:scale-105 hover:shadow-lg">
-                <h4 className="text-xl md:text-2xl font-bold mb-4 text-gray-900">
-                  Mental Health Champions/Volunteers
-                </h4>
-                <p className="text-base md:text-lg leading-relaxed text-gray-700">
-                  Advocate for mental well-being, support communities, and
-                  promote meaningful action.
-                </p>
-              </div>
+            {/* Crisis Intervention Programs */}
+            <div className="group bg-[#E8FFE2] h-[160px] px-[18px] py-[18px] md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
+             <h4 className="font-bold text-[20px] md:text-[22px] mb-4 text-gray-800 transition-colors">
+                Mental Health Champions/Volunteers
+              </h4>
+              <p className="md:text-[20px] text-[16px] text-gray-600 leading-tight text-center">
+            Advocate for mental well-being, support communities, and promote awareness through meaningful action.
+              </p>
             </div>
 
-            {/* Anyone Interested in Mental Well-Being */}
-            <div className="group md:col-span-2 lg:col-span-1">
-              <div className="p-6 lg:p-8 bg-[#D7E6FF] rounded-2xl h-full transition-transform duration-300 hover:scale-105 hover:shadow-lg">
-                <h4 className="text-xl md:text-2xl font-bold mb-4 text-gray-900">
-                  Anyone Interested in Mental Well-Being
-                </h4>
-                <p className="text-base md:text-lg leading-relaxed text-gray-700">
-                  Learn evidence-based practices to maintain good mental health
-                  and build resilience.
-                </p>
-              </div>
-            </div>
+           
+
+           
           </div>
+
+          {/* On-Site Mental Health Clinics - Featured */}
+         <div className="group bg-[#D7E6FF] h-[160px] px-[18px] py-[18px] max-w-2xl mx-auto md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
+              <h4 className="font-bold text-[20px]  md:text-[22px] mb-4 text-gray-800 transition-colors">
+               Anyone Interested in Mental Well-Being
+              </h4>
+                <p className="md:text-[20px] text-[16px] text-gray-600 leading-tight text-center">
+              Learn evidence-based practices to maintain good mental health and build resilience.
+              </p>
+            </div>
+        </div>
         </div>
       </section>
 

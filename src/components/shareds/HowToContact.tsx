@@ -43,7 +43,7 @@ export const HowToContact: FC<HowToContactProps> = ({ bgColor }) => {
               How to Contact?
             </h2>
             <p className="text-base md:text-xl text-[#393939]  md:leading-6">
-              Have questions or ready to book? We&apos;re here for you. No commitments, no <br /> pressure—just support when you need it.
+              Have questions or ready to book? We&apos;re here for you. No commitments, no pressure—just support when you need it.
               Reach out today.
             </p>
           </div>

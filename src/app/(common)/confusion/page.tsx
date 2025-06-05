@@ -24,16 +24,17 @@ const Confusion = () => {
   };
 
   return (
-    <div>
-      <div className="support-groups w-full bg-[#E5EEFF] px-[8vw] pt-[20vh] flex flex-col items-center gap-8 h-[56vh]">
-        <h2 className="md:text-[54px] text-[30px] font-bold mt-8">Need Help Choosing?</h2>
+    <div >
+      <div className="support-groups w-full bg-[#E5EEFF] pt-[8vh] md:px-[8vw] md:pt-[20vh] flex flex-col items-center gap-8 md:h-[400px] h-[230px]">
+        <h2 className="md:text-[54px] text-[34px] font-bold mt-8 leading-tight">Need Help Choosing?</h2>
         <p className="md:text-[22px] text-[14px] text-gray-600 font-semibold -mt-8 text-center">
           Uncertain About the Right Consultation?<br /> We’ll Guide You!
         </p>
       </div>
       {/* Form Container */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-900 p-24 w-full max-w-4xl mx-auto mt-12 mb-20">
-        <h3 className="text-[34px] font-semibold text-center mb-6">Fill up the information</h3>
+      <div className='px-5'>
+      <div className="bg-white rounded-lg shadow-sm border border-gray-900 py-[74px] px-[16px] md:p-24 w-full max-w-4xl md:mx-auto mt-12 mb-20 ">
+        <h3 className="text-[34px] font-bold text-center mb-6 max-w-xs md:max-w-2xl leading-tight">Fill up the information</h3>
         <form onSubmit={handleSubmit}>
           <div className="space-y-6">
             {/* Name Field */}
@@ -90,6 +91,7 @@ const Confusion = () => {
             </button>
           </div>
         </form>
+      </div>
       </div>
     </div>
   );
