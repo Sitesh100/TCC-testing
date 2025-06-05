@@ -36,9 +36,9 @@ const ConfirmBook = () => {
 
   return (
     <div>
-      <div className="support-groups w-full bg-[#F1E0FF] px-[8vw] pt-48 flex flex-col items-center gap-8 h-[56vh]">
-        <h2 className="md:text-[54px] text-[30px] font-semibold mt-5">Confirm your Booking</h2>
-        <p className="md:text-[22px] text-[14px] text-gray-600 -mt-8 text-center w-[40vw]">
+      <div className="support-groups w-full bg-[#F1E0FF] pt-[8vh] md:px-[8vw] md:pt-[20vh] flex flex-col items-center gap-8 md:h-[400px] h-[230px]">
+        <h2 className="md:text-[54px] text-[34px] font-bold mt-8 leading-tight">Confirm your Booking</h2>
+        <p className="md:text-[22px] text-[14px] text-gray-600 -mt-8 text-center px-2 md:w-[40vw]">
           Book Your Appointment Today and Step Into a Judgment-Free Space Where Your Well-Being Comes First.
         </p>
       </div>
