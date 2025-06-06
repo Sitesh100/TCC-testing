@@ -2,7 +2,7 @@ import OrgFrom from "@/components/modules/organizational/OrgFrom";
 import { HowToContact } from "@/components/shareds/HowToContact";
 
 import { benefits } from "@/constants/organizational";
-import { CheckCircle2 } from "lucide-react";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import React from "react";
 
@@ -161,9 +161,9 @@ const page = () => {
               <div className="space-y-3 md:space-y-6">
                 {benefits.map((benefit, index) => (
                   <div key={index} className="flex items-start gap-4 group">
-                    <div className=" rounded-full bg-green-600 flex-shrink-0 mt-1 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <CheckCircle2 className="text-white w-5 md:w-8 h-5 md:h-8" />
-                    </div>
+                   <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
+              <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
+            </div>
                     <p className="text-base text-accent group-hover:text-gray-900 transition-colors duration-300">
                       {benefit}
                     </p>

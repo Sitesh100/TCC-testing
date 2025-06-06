@@ -131,7 +131,7 @@ const TherapistPage = () => {
     <div className="min-h-screen bg-gray-50">
       {/* Enhanced Header with Gradient */}
       <div className="relative pt-24 md:pt-[200px] bg-[#E5EEFF] md:pb-[84px]  overflow-hidden">
-        <div className="relative z-10 max-w-full w-[1260px]  md:px-0 px-4 mx-auto text-center">
+        <div className="relative z-10 max-w-full w-[1260px] md:pb-0 pb-[40px] md:px-0 px-4 mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-gray-900 md:mb-4 mb-1 leading-tight">
             Choose a Therapist
           </h1>
@@ -157,7 +157,7 @@ const TherapistPage = () => {
 
               <div className="relative">
                 <Select onValueChange={handleCategoryChange}>
-                  <SelectTrigger className="w-[280px]">
+                  <SelectTrigger className="md:w-[280px] sm:w-[218px] w-[209px]">
                     <SelectValue placeholder="Select Therapist" />
                   </SelectTrigger>
                   <SelectContent>

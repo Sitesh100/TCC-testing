@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HowToContact } from "@/components/shareds/HowToContact";
+import { Check } from "lucide-react";
 
 const page = () => {
   return (
@@ -146,40 +147,55 @@ const page = () => {
 
       {/* What we offer */}
       <section className="py-16 md:py-20 px-4 md:px-8 lg:px-16 bg-[#FFFBE6]">
-        <div className="max-w-7xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl lg:text-[64px] font-bold mb-12 md:mb-16 text-gray-900">
             What We Offer
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <div className="flex items-center justify-between flex-col md:flex-row gap-8 md:gap-12">
+            <div className="flex items-center flex-col justify-center">
+            <div className="group mb-5">
+             <div className="flex items-start gap-3">
+            <div className="flex-shrink-0 md:w-6 w-6 h-6 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
+              <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
+            </div>
+            <p className="text-xl md:text-[24px] text-left text-secondary font-bold md:leading-7 md:max-w-md">
+              Capacity-building trainings and workshops for therapists and counselors
+            </p>
+          </div>
+            </div>
+            
             <div className="group">
-              <div className="border-2 border-gray-900 rounded-2xl p-6 lg:p-8 h-full flex items-center justify-center transition-all duration-300 hover:bg-gray-900 hover:text-white hover:scale-105">
-                <p className="text-lg md:text-xl font-semibold leading-tight text-center">
-                  Capacity-building trainings and workshops for therapists and
-                  counselors
-                </p>
-              </div>
+              <div className="flex items-start gap-3">
+            <div className="flex-shrink-0 md:w-6 w-6 h-6 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
+              <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
+            </div>
+            <p className="text-xl md:text-[24px] text-left text-secondary font-bold md:leading-7 md:max-w-md">
+             Mental health management techniques for individuals
+            </p>
+          </div>
+            </div>
+            </div>
+            <div className="flex items-center flex-col justify-center">
+            <div className="group mb-5">
+              <div className="flex items-start justify-center gap-3">
+            <div className="flex-shrink-0 md:w-6 w-6 h-6 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
+              <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
+            </div>
+            <p className="text-xl md:text-[24px] text-left text-secondary font-bold md:leading-7 md:max-w-md">
+            Emotional support training for friends, family, caregivers and volunteers
+            </p>
+          </div>
             </div>
             <div className="group">
-              <div className="border-2 border-gray-900 rounded-2xl p-6 lg:p-8 h-full flex items-center justify-center transition-all duration-300 hover:bg-gray-900 hover:text-white hover:scale-105">
-                <p className="text-lg md:text-xl font-semibold leading-tight text-center">
-                  Emotional support training for friends, family, caregivers and
-                  volunteers
-                </p>
-              </div>
+              <div className="flex items-start gap-3">
+            <div className="flex-shrink-0 md:w-6 w-6 h-6 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
+              <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
             </div>
-            <div className="group">
-              <div className="border-2 border-gray-900 rounded-2xl p-6 lg:p-8 h-full flex items-center justify-center transition-all duration-300 hover:bg-gray-900 hover:text-white hover:scale-105">
-                <p className="text-lg md:text-xl font-semibold leading-tight text-center">
-                  Mental health management techniques for individuals
-                </p>
-              </div>
+            <p className="text-xl md:text-[24px] text-left text-secondary font-bold md:leading-7 md:max-w-md">
+           Well-being sessions to promote resilience and self-care
+            </p>
+          </div>
             </div>
-            <div className="group">
-              <div className="border-2 border-gray-900 rounded-2xl p-6 lg:p-8 h-full flex items-center justify-center transition-all duration-300 hover:bg-gray-900 hover:text-white hover:scale-105">
-                <p className="text-lg md:text-xl font-semibold leading-tight text-center">
-                  Well-being sessions to promote resilience and self-care
-                </p>
-              </div>
             </div>
           </div>
         </div>
