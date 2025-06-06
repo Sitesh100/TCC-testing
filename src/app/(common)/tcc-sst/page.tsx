@@ -2,7 +2,7 @@ import alone from '@/../public/assets/tccsst/never-alone.png'
 import sessionsst from '@/../public/assets/tccsst/session.svg'
 import chat from '@/../public/assets/tccsst/chat.svg'
 import Image from 'next/image'
-import { CheckCircle2 } from 'lucide-react';
+import { Check, CheckCircle2 } from 'lucide-react';
 import { HowToContact } from '@/components/shareds/HowToContact';
 import { sstBenefits, sstfeatures } from '@/constants/tccsst';
 import { Button } from '@/components/ui/button';
@@ -106,9 +106,9 @@ const TccSSTPage = () => {
             <ul className="md:space-y-4 space-y-2">
               {sstBenefits.map((benefit, index) => (
                 <li key={index} className="flex items-start gap-4 group">
-                  <p className=" rounded-full bg-green-600 flex-shrink-0 mt-1 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <CheckCircle2 className="text-white md:w-8 w-4 md:h-8 h-4" />
-                  </p>
+                  <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
+                  <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
+                </div>
                   <span className="text-base md:text-2xl leading-7 md:leading-10 font-normal text-accent group-hover:text-gray-900 transition-colors">
                     {benefit}
                   </span>
