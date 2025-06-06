@@ -9,9 +9,9 @@ const page = () => {
         <div className='flex justify-between pt-28 md:pt-[220px] md:flex-row flex-col md:pb-20 pb-6 max-w-full w-[1260px] mx-auto'>
           <div className="left w-full lg:w-[45vw] animate-fade-in-up">
             <h2 className='text-4xl lg:text-[54px] font-bold leading-tight max-w-xl lg:leading-16 text-gray-900 animate-slide-in-left'>
-              Therapy Services at The Compassion Collaborative
+             Training Programs at The Compassion Collaborative
             </h2>
-            <h3 className="text-[24px] font-bold mt-[34px] md:mt-[44px] leading-tight">Mental Health Training and Capacity Building:</h3>
+            <h3 className="text-[19px] font-bold mt-[34px] md:mt-[44px] leading-tight">Mental Health Training and Capacity Building:</h3>
             <p className='text-lg md:text-xl lg:text-[21px] md:mt-[20px] mt-[16px] text-gray-700 leading-tight animate-fade-in-up delay-300 max-w-2xl'>
               At The Compassion Collaborative, we believe that everyone deserves
               access to quality mental health care tailored to their individual
@@ -41,11 +41,11 @@ const page = () => {
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
             {/* For Mental Health Professionals */}
             <div className="group">
-              <div className="px-[32px] md:py-[50px] py-[62px] lg:p-10 bg-[#D9DCFF] rounded-[12px] h-full flex flex-col justify-center text-center transition-transform duration-300">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold max-w-lg mb-6 text-gray-900 leading-tight">
+              <div className="px-[22px] md:py-[50px] py-[62px] lg:p-10 bg-[#D9DCFF] rounded-[12px] flex flex-col justify-center text-center transition-transform duration-300 h-[344px] md:h-full">
+                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold max-w-lg mb-[20px] md:mb-6 text-gray-900 leading-tight">
                   For Mental Health Professionals
                 </h3>
-                <p className="text-[16px] md:text-xl leading-relaxed text-gray-700">
+                <p className="text-[16px] md:text-xl leading-tight text-gray-700">
                   We offer professional training and clinical supervision to
                   support Continuous Professional Development (CPD). Our
                   structured training programs help psychologists, counselors,
@@ -59,11 +59,11 @@ const page = () => {
 
             {/* For Students, Volunteers, and Allied Professionals */}
             <div className="group">
-              <div className="px-[32px] md:py-[50px] py-[62px] lg:p-10 bg-[#FFE3D4] rounded-[12px] h-full flex flex-col justify-center text-center transition-transform duration-300">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-6 text-gray-900 leading-tight">
+              <div className="px-[22px] md:py-[50px] py-[62px] lg:p-10 bg-[#FFE3D4] rounded-[12px] h-[344px] md:h-full flex flex-col justify-center text-center transition-transform duration-300">
+                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-[20px] md:mb-6 text-gray-900 leading-tight">
                   For Students, Volunteers, and Allied Professionals
                 </h3>
-                <p className="text-[16px] md:text-xl leading-relaxed text-gray-700">
+                <p className="text-[16px] md:text-xl leading-tight text-gray-700">
                   Our accessible programs provide mental health education for
                   workers, volunteers, educators, healthcare workers, and other
                   professionals. These sessions focus on understanding mental
