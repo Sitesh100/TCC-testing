@@ -22,3 +22,20 @@ export type AssessmentItem = {
   text: string;
   bgColor: string;
 };
+
+// Define the Therapist interface
+export interface Therapist {
+  id: number;
+  name: string;
+  title: string;
+  // subTitle: string;
+  specialty: string;
+  image: string;
+  price: string;
+  rating: string;
+  category: string;
+  experience: string;
+  location: string;
+  reviews: number;
+  totalReviews: number;
+}

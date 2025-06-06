@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import support from '@/../public/assets/support.png'
 import { HowToContact } from '@/components/shareds/HowToContact'
-import { Check, CheckCircle } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { benefits } from '@/constants/supportGroups'
 
 const SupportGroupsPage = () => {
@@ -57,16 +57,16 @@ const SupportGroupsPage = () => {
         <div className="options flex flex-col md:flex-row justify-center gap-3 md:gap-[100px]">
           <div className="flex items-start gap-3 mt-6 ">
             <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
-                  <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
-                </div>
+              <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
+            </div>
             <p className="text-sm md:text-[24px] text-left text-secondary font-semibold md:leading-7 max-w-sm">
               Support group for individuals living with Bipolar Disorder
             </p>
           </div>
           <div className="flex items-center gap-3">
             <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
-                  <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
-                </div>
+              <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
+            </div>
             <p className="text-sm md:text-[24px] text-left text-secondary font-semibold md:leading-7 md:max-w-sm">
               Caregiver support group
             </p>
@@ -90,17 +90,17 @@ const SupportGroupsPage = () => {
           </p>
           <div className="options flex flex-col md:flex-row justify-center gap-3 md:gap-32">
             <div className="flex items-start gap-3 mt-6 ">
-             <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
-                  <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
-                </div>
+              <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
+                <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
+              </div>
               <p className="text-sm md:text-[24px] text-left text-secondary font-semibold md:leading-7 md:max-w-sm">
                 Support group for the individual`s experiencing grief and loss
               </p>
             </div>
             <div className="flex items-center gap-3">
               <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
-                  <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
-                </div>
+                <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
+              </div>
               <p className="text-sm md:text-[24px] text-left text-secondary font-semibold md:leading-7 md:max-w-sm">
                 Support group for the individuals who survived gender based violence
               </p>
