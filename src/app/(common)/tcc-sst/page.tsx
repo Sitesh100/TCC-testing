@@ -2,7 +2,7 @@ import alone from '@/../public/assets/tccsst/never-alone.png'
 import sessionsst from '@/../public/assets/tccsst/session.svg'
 import chat from '@/../public/assets/tccsst/chat.svg'
 import Image from 'next/image'
-import { Check, CheckCircle2 } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { HowToContact } from '@/components/shareds/HowToContact';
 import { sstBenefits, sstfeatures } from '@/constants/tccsst';
 import { Button } from '@/components/ui/button';

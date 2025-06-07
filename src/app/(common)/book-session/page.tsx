@@ -93,15 +93,15 @@ const BookSession = () => {
     {services.map((service, index) => (
       <div
         key={index}
-        className={`${service.bgColor} rounded-[12px] py-[34px] px-[22px] md:px-[43px] md:h-[400px] h-[450px] flex flex-col justify-between cursor-pointer relative overflow-hidden group`}
+        className={`${service.bgColor} rounded-[12px] py-[34px] px-[22px] md:px-[43px] md:h-[400px] h-[390px] flex flex-col justify-between cursor-pointer relative overflow-hidden group`}
         style={{ animationDelay: `${index * 0.1}s` }}
       >
         {/* Top Section - Title and Description */}
         <div className="flex flex-col">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 group-hover:text-gray-800 transition-colors duration-300">
+          <h2 className="text-2xl md:text-3xl text-center md:text-left font-bold text-gray-900 mb-4 group-hover:text-gray-800 transition-colors duration-300">
             {service.title}
           </h2>
-          <p className=" text-lg md:text-2xl leading-tight text-[#393939] group-hover:text-gray-800 transition-colors duration-300">
+          <p className=" text-lg md:text-2xl text-center md:text-left leading-tight text-[#393939] group-hover:text-gray-800 transition-colors duration-300">
             {service.description}
           </p>
         </div>
@@ -110,7 +110,7 @@ const BookSession = () => {
         {(service.price || service.duration) && (
           <div className="flex md:flex-wrap flex-row gap-3 mt-auto">
             {service.price && (
-              <span className="inline-flex text-[16px] items-center px-[18px] md:px-[22px] py-[4px] rounded-[8px] text-base font-semibold bg-opacity-80 text-gray-800 border-2 border-black hover:bg-opacity-100 transition-all duration-300 transform hover:scale-105">
+              <span className="inline-flex text-[16px] items-center px-[12px] md:px-[22px] py-[4px] rounded-[8px] text-base font-semibold bg-opacity-80 text-gray-800 border-2 border-black hover:bg-opacity-100 transition-all duration-300 transform hover:scale-105">
                 {service.price}
               </span>
             )}
