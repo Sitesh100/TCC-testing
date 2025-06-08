@@ -1,0 +1,217 @@
+[
+  {
+    "sl": 1,
+    "title": "Children Developmental Assessment (Cognition, Language, Motor)",
+    "bgColor": "#FFF4D2",
+    "tools": [
+      {
+        "name": "Bayley’s Scales of Infant and Toddler Development- Third edition (Bayley’s III)",
+        "age_range": "16 days to 42 months",
+        "package_price": 14000,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "60 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      },
+      {
+        "name": "Bayley’s Scales of Infant and Toddler Development- Third edition (Bayley’s III Screening)",
+        "age_range": "16 days to 42 months",
+        "package_price": 12000,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "35 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      }
+    ]
+  },
+  {
+    "sl": 2,
+    "title": "Developmental Quotient (mostly used for global delay children)",
+    "bgColor": "#D6CCFF",
+
+    "tools": [
+      {
+        "name": "Reynell Zinkin Scales: Developmental scales for young visually Handicapped Children Part-1: Mental Development",
+        "age_range": "2 months to 5+ years",
+        "package_price": 13000,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "60 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      }
+    ]
+  },
+  {
+    "sl": 3,
+    "title": "IQ Test",
+    "bgColor": "#E9FFDB",
+    "tools": [
+      {
+        "name": "Wechsler Pre-School and Primary Scale of intelligence-Third Edition (WIPPSI III - Junior)",
+        "age_range": "6-16 years",
+        "package_price": 13000,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "60 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      },
+      {
+        "name": "Wechsler Pre-School and Primary Scale of intelligence-Third Edition (WIPPSI III- Senior)",
+        "age_range": "4 to 7.3 years",
+        "package_price": 14000,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "60 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      },
+      {
+        "name": "Wechsler Intelligence Scale for Children-Fourth Edition (WISC IV)",
+        "age_range": "2.6 years to 4 years",
+        "package_price": 15000,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "80 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      },
+      {
+        "name": "Stanford-Binet Intelligence Scale: Fourth Edition (for Non-verbal Children)",
+        "age_range": "2-9 years",
+        "package_price": 14000,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "60 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      },
+      {
+        "name": "Wechsler Abbreviated Scale of Intelligence (WASI)",
+        "age_range": "6-89 years",
+        "package_price": 14000,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "60 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      }
+    ]
+  },
+  {
+    "sl": 4,
+    "title": "Autism",
+    "bgColor": "#E7BFFF",
+    "tools": [
+      {
+        "name": "Autism Diagnostic Observation Schedule (ADOS)",
+        "description": "Total 5 modules, e.g., Toddler module, module-1, module-2, module-3, module-4",
+        "age_range": "12 months to adult",
+        "package_price": 14000,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "60 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      },
+      {
+        "name": "M-chat",
+        "age_range": "1 to 3 years",
+        "package_price": 10500,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "30 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      }
+    ]
+  },
+  {
+    "sl": 5,
+    "title": "Learning Disability",
+    "bgColor": "#FFD6D6",
+    "tools": [
+      {
+        "name": "Wide Range Achievement Test (WRAT) for Learning disability",
+        "age_range": "6 to 16 years",
+        "package_price": 14000,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "60 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      }
+    ]
+  },
+  {
+    "sl": 6,
+    "title": "Adaptive Behavior Assessment",
+    "bgColor": "#DFFFD8",
+    "tools": [
+      {
+        "name": "Independent Behavior Assessment Scale (IBAS) For adaptive behavior",
+        "age_range": "2-9 years",
+        "package_price": 13000,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "60 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      }
+    ]
+  },
+  {
+    "sl": 7,
+    "title": "ADHD",
+    "bgColor": "#E3EDFF",
+    "tools": [
+      {
+        "name": "Conners Rating Scale for ADHD",
+        "age_range": "3 years to 18 years",
+        "package_price": 10500,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "40 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      }
+    ]
+  },
+  {
+    "sl": 8,
+    "title": "Speech/Language Test",
+    "bgColor": "#FFF4D2",
+    "tools": [
+      {
+        "name": "Social communication questionnaire",
+        "age_range": "4 years and older",
+        "package_price": 10500,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "40 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      }
+    ]
+  },
+  {
+    "sl": 9,
+    "title": "Social-emotional Skill Test",
+    "bgColor": "#CFE5FF",
+    "tools": [
+      {
+        "name": "Strength & difficulties questionnaire",
+        "age_range": "3 years to 16 years",
+        "package_price": 10500,
+        "duration": {
+          "pre_assessment": "40 minutes",
+          "assessment_tool_demonstration": "35 minutes",
+          "report_consultancy": "30 minutes"
+        }
+      }
+    ]
+  }
+]
