@@ -41,9 +41,9 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {/* Left Column */}
-          <div className="space-y-6 bg-[#f5ecfc] rounded-md px-6 py-10">
+          <div className="space-y-6 bg-[#f5ecfc] rounded-md px-6 py-10 w-[552px]">
             {/* Number of Sessions */}
             <FormField
               control={form.control}
@@ -171,9 +171,16 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                     MOBILE *
                   </FormLabel>
                   <FormControl>
-                    <PhoneInput
+                    {/* <PhoneInput
                        className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
                       defaultCountry="BD"
+                      {...field}
+                    /> */}
+                    <Input
+                      placeholder="WRITE PHONE NUMBER"
+                      type="tel"
+                  
+                      className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
                       {...field}
                     />
                   </FormControl>
@@ -193,7 +200,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                   </FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger  className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black">
+                      <SelectTrigger  className="px-4 py-5 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black">
                         <SelectValue placeholder="Select district" />
                       </SelectTrigger>
                     </FormControl>
@@ -327,7 +334,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
           </div>
 
           {/* Right Column */}
-          <div className="space-y-6 bg-[#f5ecfc] rounded-md px-6 py-10">
+          <div className="space-y-6 bg-[#FBF6FF] rounded-md px-6 py-10 w-[456px] h-[400px]">
             {/* Service */}
             <FormField
               control={form.control}
@@ -340,7 +347,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                   <FormControl>
                     <Input
                       placeholder="NAME"
-                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-transparent h-[45px] border-black"
                       {...field}
                     />
                   </FormControl>
@@ -361,7 +368,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                   <FormControl>
                     <Input
                       placeholder="NAME"
-                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                       className="px-4 py-2 rounded-[8px] border md:w-[348px] text-black bg-transparent h-[45px] border-black"
                       {...field}
                     />
                   </FormControl>
@@ -382,7 +389,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                   <FormControl>
                     <Input
                       readOnly
-                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-transparent h-[45px] border-black"
                       {...field}
                     />
                   </FormControl>
@@ -402,7 +409,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                   </FormLabel>
                   <FormControl>
                     <Input
-                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-whitex h-[45px] border-black"
                       {...field}
                     />
                   </FormControl>
@@ -415,7 +422,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
             <div className="pt-4">
               <Button
                 type="submit"
-                className="w-full bg-yellow-400 text-md hover:bg-yellow-500 text-black font-semibold py-4 px-6 rounded-md transition duration-200"
+                className="w-full bg-yellow-400 text-md hover:bg-yellow-500 text-black font-semibold py-4 px-6 rounded-md transition duration-200 h-[48px]"
               >
                 CONFIRM BOOKING
               </Button>
