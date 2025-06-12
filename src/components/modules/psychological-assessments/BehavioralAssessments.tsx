@@ -21,7 +21,7 @@ const BehavioralAssessments = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6  justify-items-center md:px-0 px-6">
                         {assessments?.map((item: Assessment, index) => (
-                            <AssessmentsCard key={index} text={item.title} bgColor={item.bgColor} index={index} />
+                            <AssessmentsCard key={index} item={item} bgColor={item.bgColor} index={index} />
                         ))}
                     </div>
                 </div>

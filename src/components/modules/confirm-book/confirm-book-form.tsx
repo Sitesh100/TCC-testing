@@ -7,14 +7,15 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { formSchema, ConfirmBookFormValues } from './confirmBook.validation';
 import { PhoneInput } from '@/components/ui/phone-input';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
+import { CalendarIcon } from 'lucide-react';
+import { Calendar } from '@/components/ui/calendar';
 
-interface ConfirmBookFormProps {
-  onSubmit: (values: ConfirmBookFormValues) => void;
-  defaultValues?: Partial<ConfirmBookFormValues>;
-}
+import { format } from "date-fns"
 
 
-export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProps) => {
+export const ConfirmBookForm = () => {
   const form = useForm<ConfirmBookFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -34,9 +35,13 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
       providerName: "",
       feePerSession: "2300",
       promoCode: "",
-      ...defaultValues
     },
   });
+
+  const onSubmit = (values: ConfirmBookFormValues) => {
+    console.log('Form submitted:', values);
+
+  };
 
   return (
     <Form {...form}>
@@ -76,7 +81,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                   </FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger  className="px-4 py-5 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black">
+                      <SelectTrigger className="px-4 py-5 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black">
                         <SelectValue placeholder="Select type" />
                       </SelectTrigger>
                     </FormControl>
@@ -95,18 +100,40 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
               control={form.control}
               name="date"
               render={({ field }) => (
-               <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-lg md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
+                  <FormLabel className="text-lg md:w-[110px] font-semibold text-gray-700 uppercase">
                     CHOOSE A DATE
                   </FormLabel>
-                  <FormControl>
-                    <Input
-                      type="date"
-                       className="px-4 py-3 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-left" />
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant={"outline"}
+                          className={cn(
+                            "w-[240px] pl-3 text-left font-normal",
+                            !field.value && "text-muted-foreground"
+                          )}
+                        >
+                          {field.value ? (
+                            format(field.value, "PPP")
+                          ) : (
+                            <span>Pick a date</span>
+                          )}
+                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        onSelect={field.onChange}
+
+                        captionLayout="dropdown"
+                      />
+                    </PopoverContent>
+                  </Popover>
+
+                  <FormMessage />
                 </FormItem>
               )}
             />
@@ -120,9 +147,9 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                   <FormLabel className="text-lg md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     CHOOSE A TIME SLOT
                   </FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  {/* <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger  className="px-4 py-5 rounded-[8px] border md:w-[348px] bg-white h-[50px] border-black">
+                      <SelectTrigger className="px-4 py-5 rounded-[8px] border md:w-[348px] bg-white h-[50px] border-black">
                         <SelectValue placeholder="Select time slot" />
                       </SelectTrigger>
                     </FormControl>
@@ -134,7 +161,15 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                       <SelectItem value="3:00-4:00">3:00 PM - 4:00 PM</SelectItem>
                       <SelectItem value="4:00-5:00">4:00 PM - 5:00 PM</SelectItem>
                     </SelectContent>
-                  </Select>
+                  </Select> */}
+                  <Input
+                    type='time'
+                    step="1"
+                    id="time"
+                    placeholder="WRITE NUMBER OF SESSIONS"
+                    className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                    {...field}
+                  />
                   <FormMessage className="text-red-500 text-left" />
                 </FormItem>
               )}
@@ -145,7 +180,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
               control={form.control}
               name="yourName"
               render={({ field }) => (
-               <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
+                <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
                   <FormLabel className="text-lg md:w-[120px] font-semibold text-gray-700 uppercase leading-tight">
                     YOUR NAME *
                   </FormLabel>
@@ -166,13 +201,13 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
               control={form.control}
               name="mobile"
               render={({ field }) => (
-               <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
+                <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
                   <FormLabel className="text-lg md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     MOBILE *
                   </FormLabel>
                   <FormControl>
                     <PhoneInput
-                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                      className=" rounded-[8px] border md:w-[348px] bg-white  border-black"
                       defaultCountry="BD"
                       {...field}
                     />
@@ -193,7 +228,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                   </FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger  className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black">
+                      <SelectTrigger className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black">
                         <SelectValue placeholder="Select district" />
                       </SelectTrigger>
                     </FormControl>
@@ -226,7 +261,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                     <Input
                       type="number"
                       placeholder="YOUR AGE"
-                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                      className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
                       {...field}
                     />
                   </FormControl>
@@ -246,7 +281,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                   </FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger  className="px-4 py-5 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black">
+                      <SelectTrigger className="px-4 py-5 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black">
                         <SelectValue placeholder="Select gender" />
                       </SelectTrigger>
                     </FormControl>
@@ -266,14 +301,14 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
               control={form.control}
               name="profession"
               render={({ field }) => (
-               <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
+                <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
                   <FormLabel className="text-lg md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     PROFESSION (OPTIONAL)
                   </FormLabel>
                   <FormControl>
                     <Input
                       placeholder="ENTER YOUR PROFESSION"
-                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                      className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
                       {...field}
                     />
                   </FormControl>
@@ -287,14 +322,14 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
               control={form.control}
               name="institution"
               render={({ field }) => (
-               <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
+                <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
                   <FormLabel className="text-lg md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     INSTITUTION (OPTIONAL)
                   </FormLabel>
                   <FormControl>
                     <Input
                       placeholder="ENTER YOUR INSTITUTION NAME"
-                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                      className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
                       {...field}
                     />
                   </FormControl>
@@ -327,7 +362,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
           </div>
 
           {/* Right Column */}
-          <div className="space-y-6 bg-[#f5ecfc] rounded-md px-6 py-10">
+          <div className="space-y-6 h-fit bg-[#f5ecfc] rounded-md px-6 py-10">
             {/* Service */}
             <FormField
               control={form.control}
@@ -340,7 +375,7 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
                   <FormControl>
                     <Input
                       placeholder="NAME"
-                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                      className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
                       {...field}
                     />
                   </FormControl>
@@ -354,14 +389,14 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
               control={form.control}
               name="providerName"
               render={({ field }) => (
-               <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
+                <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
                   <FormLabel className="text-lg md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     PROVIDER NAME
                   </FormLabel>
                   <FormControl>
                     <Input
                       placeholder="NAME"
-                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                      className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
                       {...field}
                     />
                   </FormControl>
@@ -375,14 +410,14 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
               control={form.control}
               name="feePerSession"
               render={({ field }) => (
-               <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
+                <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
                   <FormLabel className="text-lg md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     FEE PER SESSION
                   </FormLabel>
                   <FormControl>
                     <Input
                       readOnly
-                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                      className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
                       {...field}
                     />
                   </FormControl>
@@ -396,13 +431,13 @@ export const ConfirmBookForm = ({ onSubmit, defaultValues }: ConfirmBookFormProp
               control={form.control}
               name="promoCode"
               render={({ field }) => (
-               <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
+                <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
                   <FormLabel className="text-lg md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     PROMO CODE
                   </FormLabel>
                   <FormControl>
                     <Input
-                       className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
+                      className="px-4 py-2 rounded-[8px] border md:w-[348px] bg-white h-[45px] border-black"
                       {...field}
                     />
                   </FormControl>

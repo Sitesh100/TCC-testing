@@ -1,4 +1,7 @@
 "use client";
+
+import { Button } from "@/components/ui/button";
+
 interface Service {
   title: string;
   description: string;
@@ -62,11 +65,11 @@ const BookSession = () => {
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="">
       {/* Hero Section */}
-      <div className="support-groups w-full bg-[#FFD2BB] px-4 md:px-[8vw] pt-20 md:pt-32 flex flex-col items-center gap-8 md:min-h-[50vh] md:h-[56vh] h-[30vh] relative overflow-hidden">
+      <div className="support-groups w-full bg-[#FFD2BB] pt-24 md:pt-[200px] pb-11 md:pb-[84px] flex flex-col items-center gap-8 relative overflow-hidden">
         <div className="relative z-10 text-center">
-          <h2 className="md:text-[54px] text-[32px] font-bold mt-8 text-gray-800 animate-fade-in-up">
+          <h2 className="md:text-[54px] text-[32px] font-bold  text-gray-800 animate-fade-in-up">
             Book a Session
           </h2>
           <p
@@ -80,50 +83,50 @@ const BookSession = () => {
       </div>
 
       {/* Services Section */}
-<div className="max-w-7xl mx-auto mt-8 px-4 md:px-8">
-  {/* Header */}
-  <div className="text-center md:mb-12 mb-8 animate-fade-in-up">
-    <h1 className="text-xl md:text-3xl font-semibold text-gray-900">
-      Select a service according to your need
-    </h1>
-  </div>
-
-  {/* Services Grid */}
-  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-    {services.map((service, index) => (
-      <div
-        key={index}
-        className={`${service.bgColor} rounded-[12px] py-[34px] px-[22px] md:px-[43px] md:h-[400px] h-[390px] flex flex-col justify-between cursor-pointer relative overflow-hidden group`}
-        style={{ animationDelay: `${index * 0.1}s` }}
-      >
-        {/* Top Section - Title and Description */}
-        <div className="flex flex-col">
-          <h2 className="text-2xl md:text-3xl text-center md:text-left font-bold text-gray-900 mb-4 group-hover:text-gray-800 transition-colors duration-300">
-            {service.title}
-          </h2>
-          <p className=" text-lg md:text-2xl text-center md:text-left leading-tight text-[#393939] group-hover:text-gray-800 transition-colors duration-300">
-            {service.description}
-          </p>
+      <div className="max-w-7xl mx-auto mt-8 px-4 md:px-8">
+        {/* Header */}
+        <div className="text-center md:mb-12 mb-8 animate-fade-in-up">
+          <h1 className="text-xl md:text-3xl font-semibold text-secondary">
+            Select a service according to your need
+          </h1>
         </div>
 
-        {/* Bottom Section - Price and Duration Tags */}
-        {(service.price || service.duration) && (
-          <div className="flex md:flex-wrap flex-row gap-3 mt-auto">
-            {service.price && (
-              <span className="inline-flex text-[16px] items-center px-[12px] md:px-[22px] py-[4px] rounded-[8px] text-base font-semibold bg-opacity-80 text-gray-800 border-2 border-black hover:bg-opacity-100 transition-all duration-300 transform hover:scale-105">
-                {service.price}
-              </span>
-            )}
-            {service.duration && (
-              <span className="inline-flex text-[16px] items-center px-[18px] md:px-[22px] py-[4px] rounded-[8px] text-base font-semibold bg-opacity-80 text-gray-800 border-2 border-black hover:bg-opacity-100 transition-all duration-300 transform hover:scale-105">
-                {service.duration}
-              </span>
-            )}
-          </div>
-        )}
-      </div>
-    ))}
-  </div>
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          {services.map((service, index) => (
+            <div
+              key={index}
+              className={`${service.bgColor} rounded-[12px] py-[34px] px-4 md:px-[43px]  flex flex-col justify-between cursor-pointer relative overflow-hidden group`}
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              {/* Top Section - Title and Description */}
+              <div className="flex flex-col">
+                <h2 className="text-2xl md:text-3xl text-center md:text-left font-bold text-secondary mb-6 transition-colors duration-300">
+                  {service.title}
+                </h2>
+                <p className=" text-base md:text-2xl text-center md:text-left md:leading-tight text-accent  mb-6 transition-colors duration-300">
+                  {service.description}
+                </p>
+              </div>
+
+              {/* Bottom Section - Price and Duration Tags */}
+              {(service.price || service.duration) && (
+                <div className="flex md:flex-wrap flex-row md:justify-start justify-center gap-1.5 md:gap-3 mt-auto">
+                  {service.price && (
+                    <Button variant="ghost" className="text-[16px] items-center px-[12px] md:px-[22px] py-[4px] rounded-[8px] text-xs md:text-base text-accent hover:text-accent border-1 border-black hover:bg-opacity-100 transition-all duration-300 transform hover:scale-105">
+                      {service.price}
+                    </Button>
+                  )}
+                  {service.duration && (
+                    <Button variant="ghost" className="text-[16px] items-center px-[18px] md:px-[22px] py-[4px] rounded-[8px] text-xs md:text-base  text-accent hover:text-accent border-1 border-black hover:bg-opacity-100 transition-all duration-300 transform hover:scale-105">
+                      {service.duration}
+                    </Button>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
 
       </div>
 
