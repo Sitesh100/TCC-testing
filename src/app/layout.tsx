@@ -22,6 +22,7 @@ export default function RootLayout({
       <body
         suppressHydrationWarning
         className={`antialiased`}
+
       >
         {children}
       </body>

@@ -1,10 +1,9 @@
-import { DashboardLayout } from "@/components/modules/adminDashboard/dashboard-layout"
 import { DashboardHeader } from "@/components/modules/adminDashboard/dashboard-header"
 import { BookingsTable } from "@/components/modules/adminDashboard/bookings/bookings-table"
 
 export default function BookingsPage() {
   return (
-    <DashboardLayout>
+    <>
       <div className="flex-1 space-y-6 p-6 ml-[50px]">
         <DashboardHeader />
         <div className="space-y-6">
@@ -14,6 +13,6 @@ export default function BookingsPage() {
           <BookingsTable />
         </div>
       </div>
-    </DashboardLayout>
+    </>
   )
 }

@@ -16,7 +16,6 @@ const TherapistPage = () => {
     {
       id: 1,
       name: "Sabina Jahan",
-
       title: "PhD Fellow",
       // subTitle:PhD Fellow,
       specialty: "Clinical Psychologist",
@@ -132,10 +131,10 @@ const TherapistPage = () => {
       {/* Enhanced Header with Gradient */}
       <div className="relative pt-24 md:pt-[200px] bg-[#E5EEFF] md:pb-[84px]  overflow-hidden">
         <div className="relative z-10 max-w-full w-[1260px] md:pb-0 pb-[40px] md:px-0 px-4 mx-auto text-center">
-          <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-gray-900 md:mb-4 mb-1 leading-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-secondary md:mb-4 mb-1 leading-tight">
             Choose a Therapist
           </h1>
-          <p className="text-[16px] sm:text-xl lg:text-2xl text-gray-900 mx-auto leading-tight max-w-2xl">
+          <p className="text-[16px] sm:text-xl lg:text-2xl text-secondary mx-auto leading-tight max-w-2xl">
             Book a virtual session with any therapist from anywhere, or visit us
             in person.
           </p>
@@ -196,10 +195,10 @@ const TherapistPage = () => {
               <div className=" mt-[20px] ">
                 <div className="flex items-center justify-center">
                   <div className=" w-[196px]">
-                    <h3 className="font-bold text-xl text-gray-900 text-center ">
+                    <h3 className="font-bold text-xl text-secondary text-center ">
                       {therapist.name}
                     </h3>
-                    <h3 className="font-bold text-xl text-gray-900 text-center mb-1 ">
+                    <h3 className="font-bold text-xl text-secondary text-center mb-1 ">
                       {therapist.title}
                     </h3>
                     {/* <p className="font-semibold text-gray-700 mb-1">{therapist.title}</p> */}

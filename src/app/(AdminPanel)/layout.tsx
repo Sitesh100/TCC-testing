@@ -1,5 +1,7 @@
 import { ReactNode } from "react";
 import type { Metadata } from "next";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/modules/adminDashboard/app-sidebar";
 
 
 export const metadata: Metadata = {
@@ -10,9 +12,10 @@ export const metadata: Metadata = {
 const AdminPanelLayout = ({ children }: { children: ReactNode }) => {
     return (
 
-        <main>
-            {children}
-        </main>
+        <SidebarProvider>
+            <AppSidebar />
+            <SidebarInset>{children}</SidebarInset>
+        </SidebarProvider>
 
     );
 };

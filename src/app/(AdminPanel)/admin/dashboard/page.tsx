@@ -1,11 +1,10 @@
-import { DashboardLayout } from "@/components/modules/adminDashboard/dashboard-layout"
 import { DashboardHeader } from "@/components/modules/adminDashboard/dashboard-header"
 import { OverviewCards } from "@/components/modules/adminDashboard/overview/overview-cards"
 import { RecentBookings } from "@/components/modules/adminDashboard/overview/recent-bookings"
 
 export default function AdminDashboard() {
   return (
-    <DashboardLayout>
+    <>
       <div className="flex-1 space-y-6 p-6 ml-[50px]">
         <DashboardHeader />
         <div className="space-y-6">
@@ -16,6 +15,6 @@ export default function AdminDashboard() {
           <RecentBookings />
         </div>
       </div>
-    </DashboardLayout>
+    </>
   )
 }

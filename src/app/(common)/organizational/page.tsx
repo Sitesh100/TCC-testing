@@ -5,6 +5,8 @@ import { benefits } from "@/constants/organizational";
 import { Check } from "lucide-react";
 import Image from "next/image";
 import React from "react";
+import orgImage from "../../../../public/assets/organizational/orgservice.png"
+import partner from "../../../../public/assets/organizational/partner.svg"
 
 const page = () => {
 
@@ -31,10 +33,9 @@ const page = () => {
             employees thrive personally and professionally.
           </p>
 
-          {/* <div className="flex justify-center mb-8"> */}
           <div className=" flex justify-center md:mt-16 -mb-[80px] rounded-[8px] overflow-hidden">
             <Image
-              src="/assets/never-alone.png"
+              src={orgImage.src}
               width={616}
               height={350}
               alt="You're never alone with us"
@@ -138,7 +139,7 @@ const page = () => {
             <div className="lg:w-1/2 flex justify-center">
               <div className="relative">
                 <Image
-                  src="/assets/partner.svg"
+                  src={partner}
                   alt="partner"
                   width={500}
                   height={500}
@@ -161,9 +162,9 @@ const page = () => {
               <div className="space-y-3 md:space-y-6">
                 {benefits.map((benefit, index) => (
                   <div key={index} className="flex items-start gap-4 group">
-                   <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
-              <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
-            </div>
+                    <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
+                      <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
+                    </div>
                     <p className="text-base text-accent group-hover:text-gray-900 transition-colors duration-300">
                       {benefit}
                     </p>

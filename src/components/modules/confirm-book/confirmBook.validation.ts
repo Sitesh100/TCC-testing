@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const formSchema = z.object({
   numberOfSessions: z.string().min(1, "Number of sessions is required"),
@@ -16,7 +16,7 @@ export const formSchema = z.object({
   service: z.string().min(1, "Service is required"),
   providerName: z.string().min(1, "Provider name is required"),
   feePerSession: z.string(),
-  promoCode: z.string().optional()
+  promoCode: z.string().optional(),
 });
 
 export type ConfirmBookFormValues = z.infer<typeof formSchema>;
