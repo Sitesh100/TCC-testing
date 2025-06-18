@@ -3,6 +3,7 @@ import support from '@/../public/assets/support.png'
 import { HowToContact } from '@/components/shareds/HowToContact'
 import { Check } from 'lucide-react'
 import { benefits } from '@/constants/supportGroups'
+import CheckBoxList from '@/components/ui/core/checkbox-list'
 
 const SupportGroupsPage = () => {
 
@@ -116,28 +117,23 @@ const SupportGroupsPage = () => {
 
       {/* Why Join Section */}
 
-      <div className='bg-[#FFF] mb-11 md:mb-28'>
-        <div className="   rounded-lg max-w-full w-[1260px]  md:px-0 px-4 mx-auto pt-12  md:md:pt-[134px] flex flex-col md:flex-row items-start gap-5 md:gap-11 md:justify-between">
-          <h2 className="text-3xl shrink-0 md:text-[44px] font-bold text-secondary md:leading-16">
-            Why Join a <br />  <span className=" md:text-[64px] text-4xl">Support Group?</span>
-          </h2>
+      {/* Why Join Section */}
+      <CheckBoxList.Wrap className='mb-11 md:mb-28' >
 
-          <ul className="md:space-y-4 space-y-2 ">
-            {benefits.map((benefit, index) => (
-              <li key={index} className="flex items-start gap-4 group">
-                <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
-                  <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
-                </div>
-                <span className="text-base md:text-3xl  md:leading-10 font-normal text-accent group-hover:text-gray-900 transition-colors">
-                  {benefit}
-                </span>
-              </li>
-            ))}
+        <div className="   rounded-lg max-w-full w-[1260px]  md:px-0 px-4 mx-auto pt-11  md:md:pt-[134px] flex flex-col md:flex-row items-start gap-5 md:gap-11 md:justify-between">
 
 
-          </ul>
+          <CheckBoxList.Title title='Why Join a' subtitle='Support Group?'></CheckBoxList.Title>
+
+          <CheckBoxList items={benefits} />
+
+
+
+
         </div>
-      </div>
+      </CheckBoxList.Wrap>
+
+
       {/* Choose Support Section */}
       <section className='bg-[#DED6FF]'>
         <div className="choose-support  max-w-full w-[1260px]  md:px-0 px-4 mx-auto  py-11 md:py-[120px] text-center ">

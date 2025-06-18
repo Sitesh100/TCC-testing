@@ -1,9 +1,10 @@
 import { Button } from "@/components/ui/button";
+import style from "./style.module.css";
 
 const BookASection = () => {
     return (
         <>
-            <div className="bgFooter">
+            <div className={style.bookASectionBG} >
                 <div className="hidden  md:flex items-center relative  max-w-full w-[1260px]  mx-auto  ">
                     <div className="flex justify-between gap-20 items-center">
                         <div className=" my-[108px]">
@@ -106,7 +107,7 @@ const BookASection = () => {
             </div>
 
             {/* Mobile Device */}
-            <div className="md:hidden bgFooter pt-[13px]">
+            <div className={`md:hidden bgFooter pt-[13px] ${style.bookASectionBG}`}>
                 <div className="flex justify-center">
                     <div className=" flex flex-col justify-center items-center">
                         <h1 className="text-[16px] text-center font-semibold">

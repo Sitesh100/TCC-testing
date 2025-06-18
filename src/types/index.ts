@@ -23,6 +23,11 @@ export type AssessmentItem = {
   bgColor: string;
 };
 
+export type ICategory = {
+  name: string;
+  slug: string;
+};
+
 // Define the Therapist interface
 export interface Therapist {
   id: number;
@@ -33,7 +38,7 @@ export interface Therapist {
   image: string;
   price: string;
   rating: string;
-  category: string;
+  category: ICategory;
   experience: string;
   location: string;
   reviews: number;

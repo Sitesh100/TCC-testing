@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import constants from '@/../public/assets/psychiatricConsultations/consultant.png';
-import { Check } from 'lucide-react';
 import { HowToContact } from '@/components/shareds/HowToContact';
 import { benefits } from '@/constants/psychiatricConsultation';
+import CheckBoxList from '@/components/ui/core/checkbox-list';
 
 const PsychiatricConsultationPage = () => {
 
@@ -46,29 +46,18 @@ const PsychiatricConsultationPage = () => {
       </div>
 
       {/* Benefits Section */}
-      <div className='bg-[#FFF] mb-16 md:mb-28'>
+      <CheckBoxList.Wrap className='mb-16 md:mb-28' >
+
         <div className="   rounded-lg max-w-full w-[1260px]  md:px-0 px-4 mx-auto pt-40 md:pt-80 flex flex-col md:flex-row items-start gap-11 md:justify-between">
-          <h2 className="text-3xl md:text-[44px] font-bold text-secondary  leading-[5vh] md:leading-16">
-            Why Choose Our <br />
-            <span className=" md:text-[64px] text-4xl">Psychiatrists?</span>
-          </h2>
 
-          <ul className="md:space-y-4 space-y-2 ">
-            {benefits.map((benefit, index) => (
-              <li key={index} className="flex items-start gap-4 group">
-                <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
-                  <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
-                </div>
-                <span className="text-base md:text-2xl leading-7 md:leading-10 font-normal text-accent group-hover:text-gray-900 transition-colors">
-                  {benefit}
-                </span>
-              </li>
-            ))}
+          <CheckBoxList.Title title='Why Choose Our' subtitle='Psychiatrists'></CheckBoxList.Title>
+
+          <CheckBoxList items={benefits} />
 
 
-          </ul>
         </div>
-      </div>
+      </CheckBoxList.Wrap>
+
 
 
       {/* How to Contact */}

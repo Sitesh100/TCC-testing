@@ -2,7 +2,7 @@
   {
     "sl": 1,
     "title": "Children Developmental Assessment (Cognition, Language, Motor)",
-    "bgColor": "#FFF4D2",
+    "bgColor": "#FFF7E1",
     "tools": [
       {
         "name": "Bayley’s Scales of Infant and Toddler Development- Third edition (Bayley’s III)",
@@ -29,7 +29,7 @@
   {
     "sl": 2,
     "title": "Developmental Quotient (mostly used for global delay children)",
-    "bgColor": "#D6CCFF",
+    "bgColor": "#D8DAFF",
 
     "tools": [
       {
@@ -47,7 +47,7 @@
   {
     "sl": 3,
     "title": "IQ Test",
-    "bgColor": "#E9FFDB",
+    "bgColor": "#EBFFD6",
     "tools": [
       {
         "name": "Wechsler Pre-School and Primary Scale of intelligence-Third Edition (WIPPSI III - Junior)",
@@ -104,7 +104,7 @@
   {
     "sl": 4,
     "title": "Autism",
-    "bgColor": "#E7BFFF",
+    "bgColor": "#F1B4FF",
     "tools": [
       {
         "name": "Autism Diagnostic Observation Schedule (ADOS)",
@@ -132,7 +132,7 @@
   {
     "sl": 5,
     "title": "Learning Disability",
-    "bgColor": "#FFD6D6",
+    "bgColor": "#FFDBDB",
     "tools": [
       {
         "name": "Wide Range Achievement Test (WRAT) for Learning disability",
@@ -149,7 +149,7 @@
   {
     "sl": 6,
     "title": "Adaptive Behavior Assessment",
-    "bgColor": "#DFFFD8",
+    "bgColor": "#DFFFF0",
     "tools": [
       {
         "name": "Independent Behavior Assessment Scale (IBAS) For adaptive behavior",
@@ -166,7 +166,7 @@
   {
     "sl": 7,
     "title": "ADHD",
-    "bgColor": "#E3EDFF",
+    "bgColor": "#D8E3FF",
     "tools": [
       {
         "name": "Conners Rating Scale for ADHD",
@@ -183,7 +183,7 @@
   {
     "sl": 8,
     "title": "Speech/Language Test",
-    "bgColor": "#FFF4D2",
+    "bgColor": "#FFFBE2",
     "tools": [
       {
         "name": "Social communication questionnaire",
@@ -200,7 +200,7 @@
   {
     "sl": 9,
     "title": "Social-emotional Skill Test",
-    "bgColor": "#CFE5FF",
+    "bgColor": "#D4F3FF",
     "tools": [
       {
         "name": "Strength & difficulties questionnaire",

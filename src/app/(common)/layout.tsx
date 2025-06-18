@@ -4,12 +4,14 @@ import NavBar from "@/components/shareds/NavBar/NavBar";
 const CommonLayout = ({ children }: { children: React.ReactNode }) => {
 
     return (
-        <>
+        < >
             <NavBar />
+
             <main>
                 {children}
             </main>
             <Footer />
+
         </>
     );
 };

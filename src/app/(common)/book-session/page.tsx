@@ -10,9 +10,9 @@ const BookSession = () => {
   return (
     <div className="">
       {/* Hero Section */}
-      <div className="support-groups w-full bg-[#FFD2BB] pt-24 md:pt-[200px] pb-11 md:pb-[84px] flex flex-col items-center gap-8 relative overflow-hidden">
+      <div className="support-groups w-full bg-[#FFD2BB]  pt-24 md:pt-[200px] pb-11 md:pb-[84px] flex flex-col items-center gap-8 relative overflow-hidden">
         <div className="relative z-10 text-center">
-          <h2 className="md:text-[54px] text-3xl mb-4 mb-1 font-bold  text-secondary animate-fade-in-up">
+          <h2 className="md:text-[54px] text-3xl mb-4 font-bold  text-secondary animate-fade-in-up">
             Book a Session
           </h2>
           <p
@@ -26,7 +26,7 @@ const BookSession = () => {
       </div>
 
       {/* Services Section */}
-      <div className="max-w-7xl mx-auto mt-8 px-4 md:px-8">
+      <div className="max-w-full w-[1260px]  md:px-0 px-4 mx-auto mt-8">
         {/* Header */}
         <div className="text-center md:mb-12 mb-8 animate-fade-in-up">
           <h1 className="text-xl md:text-3xl font-semibold text-secondary">
@@ -75,8 +75,8 @@ const BookSession = () => {
       </div>
 
       {/* Consultation CTA */}
-      <div className="px-4 md:px-32 py-16 mb-16">
-        <div className="border-2 border-setext-secondary rounded-[12px] w-full min-h-[25vh] p-4 md:p-12 text-center shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-1 animate-fade-in-up">
+      <div className="max-w-full w-[1260px]  md:px-0 px-4 mx-auto py-16 mb-16">
+        <div className="rounded-[12px] border border-black w-full  p-4 md:p-12 text-center  transition-all duration-500 transform hover:-translate-y-1 animate-fade-in-up">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
               Not Sure Which Consultation to Book?
@@ -84,9 +84,13 @@ const BookSession = () => {
             <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
               Let our experts guide you to the perfect session for your needs
             </p>
-            <button className="bg-[#FFD400] hover:bg-[#FFD700] px-[34px] py-3 text-lg font-bold rounded-[8px] shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 hover:-translate-y-1 text-secondary">
+
+            <Button className=" text-black uppercase bg-[#FFD400] px-5  md:px-9 md:py-6 py-4 hover:bg-[#FFD400] rounded-[8px]  text-xs md:text-xl font-semibold">
               Let&apos;s Talk
-            </button>
+
+            </Button>
+
+
           </div>
         </div>
       </div>

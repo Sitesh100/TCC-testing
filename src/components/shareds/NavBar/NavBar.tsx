@@ -46,6 +46,7 @@ const NavBar = () => {
           <Image
             src={logoImage}
             alt="Logo"
+            priority={true}
             className="w-[85.48px] h-[27px] flex-shrink-0 aspect-[85.48/27] md:w-[170px] md:h-[51px]"
           />
 

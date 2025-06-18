@@ -15,7 +15,7 @@ const AssessmentsCard: FC<CardProps> = ({ item, bgColor, index }) => {
         <>
 
             <div
-                className="group  px-3.5 py-[30px] rounded-[8px] text-black w-full  flex flex-col gap-9 justify-between  transition-all duration-500 cursor-pointer    hover:-translate-y-2 animate-fade-in-up"
+                className="group md:px-8 px-3.5 py-[30px] rounded-[8px] text-black w-full  flex flex-col gap-9 justify-between  transition-all duration-500 cursor-pointer    hover:-translate-y-2 animate-fade-in-up"
                 style={{
                     backgroundColor: bgColor,
                     animationDelay: `${index * 100}ms`

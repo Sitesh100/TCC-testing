@@ -15,9 +15,6 @@ import OurService from "@/components/modules/Home/OurService";
 const HomePage = () => {
     return (
         <div >
-
-
-
             <div className="hidden md:block">
                 <Banner />
             </div>
@@ -31,8 +28,6 @@ const HomePage = () => {
             <OrganizationalServices />
             <Founder />
             <BookASection />
-
-
         </div>
     );
 };

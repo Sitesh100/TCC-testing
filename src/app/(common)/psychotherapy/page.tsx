@@ -156,7 +156,7 @@ const PsychotherapyPage = () => {
               chooseTherapists?.map((item, index) => (
                 <div
                   key={index}
-                  className=" md:px-14 px-4 py-4 flex items-center justify-center h-[112px] md:py-11 rounded-[8px] border border-black "
+                  className=" md:px-8 px-4 py-4 flex items-center justify-center md:py-8  rounded-[8px] border border-black "
                 >
                   <p className="transition-colors text-lg md:text-2xl font-semibold  duration-300 text-center md:leading-7">
                     {item}
@@ -255,8 +255,8 @@ const PsychotherapyPage = () => {
       <section className="max-w-full w-[1260px] mx-auto md:px-0 px-4 mt-12 md:mt-[204px]">
         <div className="bg-[#FFE7D5] rounded-[12px] md:py-14 px-4 py-6 md:px-48">
 
-          <h2 className="text-[#231F20] text-center mb-5 md:mb-16 text-3xl md:text-[54px] font-bold  md:leading-16">Couple and <br /> Family Therapy</h2>
-          <p className="text-[#393939] text-sm md:text-xl font-normal leading-6 text-center ">
+          <h2 className="text-secondary text-center mb-5 md:mb-16 text-3xl md:text-[54px] font-bold  md:leading-16">Couple and <br /> Family Therapy</h2>
+          <p className="text-accent text-sm md:text-xl font-normal leading-6 text-center ">
             A structured <span className="font-semibold">90-120-minute</span> session involving two or more family members, guided by systemic family therapists. The focus is on improving communication, resolving conflicts, and strengthening relationships by addressing challenges within the context of family dynamics.
           </p>
         </div>
@@ -319,7 +319,7 @@ const PsychotherapyPage = () => {
       </section>
 
       {/* Contact details */}
-      <HowToContact bgColor="#ffffff" />
+      <HowToContact bgColor="#FFF" />
 
 
     </div>
