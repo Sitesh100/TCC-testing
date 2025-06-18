@@ -1,67 +1,64 @@
-import TherapistsGrid from "@/components/modules/therapists";
-import FilterAction from "@/components/modules/therapists/therapists-filter/filter-action";
-import { getTherapists } from "@/lib/getTherapists";
-import { ArrowUpAz } from "lucide-react";
-type ITherapistPageProps = {
+"use client";
+import { Button } from "@/components/ui/button";
+import { TBooking } from "@/types/booking";
 
-    searchParams: Promise<{
-        search?: string;
-        category?: string;
-    }>;
-};
+const TestPage = () => {
+    const handleSendBooking = async () => {
+        const booking: TBooking = {
+            number_of_session: 2,
+            booking_type: "online",
+            booking_date: new Date(),
+            booking_time: new Date(),
+            user: {
+                name: "Sourav Basak",
+                age: 26,
+                gender: "male",
+                profession: "Software Developer",
+                institution: "Sabhyasha Retail Tech Ltd"
+            },
+            mobile: "9876543210",
+            district: "Kolkata",
+            email: "sb07008@gmail.com",
+            service: {
+                service_name: "Therapy Session",
+                service_provider_name: "Dr. John Doe"
+            },
+            booking_status: "pending",
+            payment_status: "pending",
+            booking_amount: {
+                base_fee: 2300,
+                discount: 0,
+                tax: 0,
+                total: 4600
+            },
+            isDeleted: false,
+            createdAt: new Date(),
+            updatedAt: new Date()
+        };
 
-const TherapistPage = async ({ searchParams, }: ITherapistPageProps) => {
-    const category = await searchParams;
+        const res = await fetch("/api/mail", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(booking)
+        });
 
+        const result = await res.json();
+        if (res.ok) {
+            alert("✅ Booking email sent!");
+        } else {
+            alert("❌ Failed to send: " + result.error);
+        }
+    };
 
-    const therapists = await getTherapists(category?.category as string);
     return (
-        <div className="min-h-screen ">
-            {/* Enhanced Header with Gradient */}
-            <div className="relative pt-24 md:pt-[200px] bg-[#E5EEFF] md:pb-[84px]  overflow-hidden">
-                <div className="relative z-10 max-w-full w-[1260px] md:pb-0 pb-[40px] md:px-0 px-4 mx-auto text-center">
-                    <h1 className="text-3xl md:text-[54px] font-bold text-secondary md:mb-4 mb-1 leading-tight">
-                        Choose a Therapist
-                    </h1>
-                    <p className="text-base md:text-2xl text-secondary mx-auto leading-tight max-w-2xl">
-                        Book a virtual session with any therapist from anywhere, or visit us
-                        in person.
-                    </p>
-                </div>
-            </div>
-
-
-
-
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-                <div className="md:mb-12 mb-8">
-                    <div className="flex flex-col items-start md:items-center sm:flex-row sm:items-center sm:justify-between gap-4">
-                        <div className="flex items-center justify-center">
-                            <span className="text-accent font-semibold text-base md:text-[24px]">
-                                Sort
-                            </span>
-                            <ArrowUpAz />
-                            <span className="text-accent font-medium text-[20px] md:text-[24px] mr-[13px]">
-                                :
-                            </span>
-
-                            <div className="relative">
-                                <FilterAction />
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <TherapistsGrid filteredTherapists={therapists} />
-            </div>
-
-
-
-
-
+        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4 text-center">
+            <h1 className="text-2xl font-bold mb-2">Test Email Page</h1>
+            <p>This button will send a sample booking email to the user.</p>
+            <Button className="mt-4" onClick={handleSendBooking}>
+                Send Booking Email
+            </Button>
         </div>
     );
 };
 
-export default TherapistPage;
+export default TestPage;
