@@ -6,19 +6,13 @@ import right_top_ from "@/assets/Home/shape/right_top_.png";
 import right_down from "@/assets/Home/shape/right_down.png";
 import ApproachBox from "@/components/ui/core/ApproachBox";
 import { TApproach } from "@/types";
+import { approaches } from "@/constants/home";
 
-export default async function Approach() {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
-    const res = await fetch(`${baseUrl}/data/approach.json`, {
-        cache: "no-store",
-    });
-
-    const approachs: TApproach[] = await res.json();
-
+export default function Approach() {
     return (
         <div className="items-center relative max-w-full md:w-[1520px] w-[440px] md:px-0 px-4 mx-auto">
             <div className="pt-[25px] md:pt-[243px] pb-[30px] md:pb-[124px] max-w-full md:w-[1120px] mx-auto flex flex-col gap-[12px] md:gap-[32px] z-10">
-                {approachs.map((data, idx) => (
+                {approaches.map((data: TApproach, idx) => (
                     <ApproachBox key={idx} data={data} />
                 ))}
             </div>
