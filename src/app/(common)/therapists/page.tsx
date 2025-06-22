@@ -1,7 +1,7 @@
 import TherapistsGrid from "@/components/modules/therapists";
 import FilterAction from "@/components/modules/therapists/therapists-filter/filter-action";
 import { getTherapists } from "@/lib/getTherapists";
-import { ArrowUpAz } from "lucide-react";
+import { ArrowDownUp } from "lucide-react";
 type ITherapistPageProps = {
 
   searchParams: Promise<{
@@ -40,7 +40,7 @@ const TherapistPage = async ({ searchParams, }: ITherapistPageProps) => {
               <span className="text-accent font-semibold text-base md:text-[24px]">
                 Sort
               </span>
-              <ArrowUpAz />
+              <ArrowDownUp />
               <span className="text-accent font-medium text-[20px] md:text-[24px] mr-[13px]">
                 :
               </span>

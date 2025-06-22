@@ -48,7 +48,7 @@ export const ConfirmBookForm = () => {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 md:pace-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
           {/* Left Column */}
-          <div className="space-y-3 md:space-y-6 bg-[#f5ecfc] rounded-md md:px-6 px-3 py-5 md:py-10">
+          <div className="space-y-3 md:space-y-6 bg-[#F9F3FF] rounded-md md:px-6 px-3 py-5 md:py-10">
             {/* Number of Sessions */}
             <FormField
               control={form.control}
@@ -356,7 +356,7 @@ export const ConfirmBookForm = () => {
           </div>
 
           {/* Right Column */}
-          <div className="space-y-3 md:space-y-6 h-fit bg-[#f5ecfc] rounded-md md:px-6 px-3 py-5 md:py-10">
+          <div className="space-y-3 md:space-y-6 h-fit bg-[#F9F3FF] md:mt-0 mt-13 rounded-md md:px-6 px-3 py-5 md:py-10">
             {/* Service */}
             <FormField
               control={form.control}

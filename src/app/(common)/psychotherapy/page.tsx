@@ -145,20 +145,20 @@ const PsychotherapyPage = () => {
 
       {/* Why Choose Emerging Therapists */}
       <section className=" bg-[#EDFFD5] py-14 md:py-[88px] mt-8 md:mt-[124px] ">
-        <div className="max-w-full w-[1260px]  mx-auto  md:px-0 px-4">
-          <h2 className="text-[32px] text-[#231F20] text-center md:text-[54px] font-bold md:leading-16 leading-10  ">
+        <div className="max-w-full w-[1260px]  mx-auto  md:px-0 px-2">
+          <h2 className="text-[44px] text-[#231F20] text-center md:text-[54px] font-bold md:leading-16 leading-10  ">
             Why Choose <br /> Emerging <br /> Young Therapists?
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 justify-center px-8 md:px-0 items-stretch mt-8 md:mt-12 w-full">
+          <div className="grid grid-cols-1 text-center sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 justify-center px-14 md:px-0 items-stretch mt-8 md:mt-12 w-full">
 
 
             {
               chooseTherapists?.map((item, index) => (
                 <div
                   key={index}
-                  className=" md:px-8 px-4 py-4 flex items-center justify-center md:py-8  rounded-[8px] border border-black "
+                  className=" md:px-8 px-4 py-4 h-[112px] w-[266px] flex items-center justify-center md:py-8  rounded-[8px] border border-black "
                 >
-                  <p className="transition-colors text-lg md:text-2xl font-semibold  duration-300 text-center md:leading-7">
+                  <p className="transition-colors text-xl md:text-2xl font-semibold leading-tight  duration-300 text-center md:leading-7">
                     {item}
                   </p>
                 </div>

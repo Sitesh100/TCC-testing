@@ -49,10 +49,10 @@ const SupportGroupsPage = () => {
 
       {/* Peer-Led Support Section */}
       <section className="peer-led-support max-w-full w-[1260px]  md:px-0 px-4 mx-auto  bg-[#fff] my-12 md:my-[124px] text-center space-y-5 md:space-y-11">
-        <h3 className="text-3xl md:text-[54px] font-bold text-black md:leading-16">
+        <h3 className="text-[44px] md:text-[54px] font-bold text-black md:leading-16 leading-tight">
           Peer-Led <br /> Support Groups
         </h3>
-        <p className="text-sm md:text-xl text-accent md:leading-6">
+        <p className="text-md md:text-xl text-accent md:leading-6">
           Facilitated by individuals who have lived through similar challenges, these groups foster a sense of community and mutual understanding. Participants can gain valuable insights and coping strategies from others who truly understand their journey.
         </p>
         <div className="options flex flex-col md:flex-row justify-center gap-3 md:gap-[100px]">
@@ -60,7 +60,7 @@ const SupportGroupsPage = () => {
             <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
               <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
             </div>
-            <p className="text-sm md:text-[24px] text-left text-secondary font-semibold md:leading-7 max-w-sm">
+            <p className="text-xl md:text-[24px] text-left text-secondary font-semibold md:leading-7 max-w-sm">
               Support group for individuals living with Bipolar Disorder
             </p>
           </div>
@@ -68,13 +68,13 @@ const SupportGroupsPage = () => {
             <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
               <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
             </div>
-            <p className="text-sm md:text-[24px] text-left text-secondary font-semibold md:leading-7 md:max-w-sm">
+            <p className="text-xl md:text-[24px] text-left text-secondary font-semibold md:leading-7 md:max-w-sm">
               Caregiver support group
             </p>
           </div>
         </div>
         <div className="criteria border inline-block border-black rounded-[8px] px-11 py-6 ">
-          <p className="text-[16px] md:text-[24px] text-black font-bold">
+          <p className="text-xl md:text-[24px] text-black font-bold">
             Participant Criteria: Above 18 years old
           </p>
         </div>
@@ -83,10 +83,10 @@ const SupportGroupsPage = () => {
       {/* Expert-Led Support Section */}
       <section className='bg-[#FFE3E3] py-8 md:py-16 '>
         <div className="  max-w-full w-[1260px]  md:px-0 px-4 mx-auto  text-center space-y-5 md:space-y-11 ">
-          <h3 className="text-3xl md:text-[54px] font-bold text-black md:leading-16">
+          <h3 className="text-[44px] leading-tight md:text-[54px] font-bold text-black md:leading-16">
             Expert-Led <br /> Support Groups
           </h3>
-          <p className="text-sm md:text-xl text-accent  md:leading-6">
+          <p className="text-md md:text-xl text-accent  md:leading-6">
             Guided by experienced mental health professionals, these groups provide structured support and expert advice. They are designed to help participants navigate specific issues, such as grief, anxiety, or stress, with evidence-based strategies and therapeutic insights.
           </p>
           <div className="options flex flex-col md:flex-row justify-center gap-3 md:gap-32">
@@ -94,7 +94,7 @@ const SupportGroupsPage = () => {
               <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
                 <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
               </div>
-              <p className="text-sm md:text-[24px] text-left text-secondary font-semibold md:leading-7 md:max-w-sm">
+              <p className="text-xl md:text-[24px] text-left text-secondary font-semibold md:leading-7 md:max-w-sm">
                 Support group for the individual`s experiencing grief and loss
               </p>
             </div>
@@ -102,13 +102,13 @@ const SupportGroupsPage = () => {
               <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
                 <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
               </div>
-              <p className="text-sm md:text-[24px] text-left text-secondary font-semibold md:leading-7 md:max-w-sm">
+              <p className="text-xl md:text-[24px] text-left text-secondary font-semibold md:leading-7 md:max-w-sm">
                 Support group for the individuals who survived gender based violence
               </p>
             </div>
           </div>
           <div className="criteria border inline-block border-black rounded-[8px] px-11 py-6 ">
-            <p className="text-base md:text-[24px] text-black font-semibold">
+            <p className="text-xl md:text-[24px] text-black font-semibold">
               Participant Criteria: Above 18 years old
             </p>
           </div>

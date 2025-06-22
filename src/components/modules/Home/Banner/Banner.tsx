@@ -13,7 +13,7 @@ const Banner = () => {
 
             <div className="flex gap-[52px] items-center  max-w-full w-[1260px]  mx-auto">
                 <div className=" pb-7 mt-20 space-y-6 flex-1 ">
-                    <h1 className="w-full  text-[70px] leading-[80px] font-bold" >We&apos;re all a <br />
+                    <h1 className="w-full  text-[70px] leading-[80px] font-bold" >{`We’re all a `}<br />
                         little tangled.</h1>
 
                     <p className=" text-[20px] text-[#636160]">

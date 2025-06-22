@@ -25,7 +25,7 @@ const CheckBoxList = ({ items }: CheckBoxListProps) => {
                     <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center">
                         <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
                     </div>
-                    <span className="text-base md:text-3xl leading-7 md:leading-10 font-normal text-accent group-hover:text-gray-900 transition-colors">
+                    <span className="text-lg md:text-3xl leading-7 md:leading-10 font-normal text-accent group-hover:text-gray-900 transition-colors">
                         {item}
                     </span>
                 </li>

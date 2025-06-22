@@ -14,7 +14,7 @@ const MobileBanner = () => {
             <div className="md:px-0 px-4 max-w-full md:w-[1260px]  w-[440px]  mx-auto">
                 <div className=" flex flex-col ">
                     <div className="w-full text-[48px] font-bold text-left leading-[48px]">
-                        <h1>We`re all a <br /> little tangled </h1>
+                        <h1>{`We’re all a `} <br /> little tangled </h1>
                     </div>
                     <p className="text-[15px] text-[#636160] mt-[12px]">
                         Therapy isn’t just for tough times—it’s for growth, clarity, and
