@@ -76,13 +76,13 @@ const TccSSTPage = () => {
             {sstfeatures.map((feature, index) => (
               <div
                 key={index}
-                className="group py-3 md:py-6 min-h-[118px] md:min-h-[158px] flex flex-col items-center justify-center px-10 md:px-20 border border-black rounded-[8px] text-center transition-all duration-300 hover:-translate-y-2"
+                className="group py-3 md:py-6 min-h-[118px] md:min-h-[158px] flex flex-col items-center justify-center px-1 md:px-20 border border-black rounded-[8px] text-center transition-all duration-300 hover:-translate-y-2"
               >
 
-                <h3 className="md:text-[28px] text-xl font-semibold  md:mb-3 text-black leading-8 transition-colors">
+                <h3 className="md:text-[28px] text-2xl font-semibold  md:mb-3 text-black leading-8 transition-colors">
                   {feature.title}
                 </h3>
-                <p className="md:text-xl text-sm text-accent">{feature.description}</p>
+                <p className="md:text-xl text-md text-accent leading-tight">{feature.description}</p>
               </div>
             ))}
           </div>

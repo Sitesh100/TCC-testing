@@ -18,19 +18,19 @@ const page = () => {
                 Support that fits—personalized programs for your unique path to
                 healing.
               </p>
-              <div className="buttons flex flex-col sm:flex-row gap-4 flex-wrap">
+              <div className="buttons grid grid-cols-2 gap-4 max-w-xl">
                 <div className="group cursor-pointer">
-                  <div className="border-2 border-gray-400 w-full sm:w-[240px] px-6 py-4 h-[64px] flex items-center justify-center bg-white/50 backdrop-blur-sm text-gray-900 text-base md:text-lg font-bold rounded-xl hover:bg-gradient-to-r hover:from-white hover:to-gray-50 hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                  <div className="border-2 border-gray-400 w-full sm:w-[270px] px-6 py-4 h-[64px] flex items-center justify-center bbg-transparent text-gray-900 text-base md:text-lg font-bold rounded-md hover:bg-gradient-to-r hover:from-white hover:to-gray-50 hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
                     Dementia Care Unit
                   </div>
                 </div>
                 <div className="group cursor-pointer">
-                  <div className="border-2 border-gray-400 bg-white/50 backdrop-blur-sm text-center font-bold text-gray-900 flex items-center justify-center w-full sm:w-[240px] h-[64px] px-6 py-4 text-base md:text-lg rounded-xl hover:bg-gradient-to-r hover:from-white hover:to-gray-50 hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                  <div className="border-2 border-gray-400 bg-transparent text-center font-bold text-gray-900 flex items-center justify-center w-full sm:w-[270px] h-[64px] px-6 py-4 text-base md:text-lg rounded-md hover:bg-gradient-to-r hover:from-white hover:to-gray-50 hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
                     Systemic Family Therapy Unit
                   </div>
                 </div>
                 <div className="group cursor-pointer">
-                  <div className="border-2 border-gray-400 bg-white/50 backdrop-blur-sm font-bold text-center text-gray-900 text-base md:text-lg flex items-center justify-center w-full sm:w-[240px] h-[64px] px-6 py-4 rounded-xl hover:bg-gradient-to-r hover:from-white hover:to-gray-50 hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                  <div className="border-2 border-gray-400 bg-transparent font-bold text-center text-gray-900 text-base md:text-lg flex items-center justify-center w-full sm:w-[270px] h-[64px] md:px-6 py-4 rounded-md hover:bg-gradient-to-r hover:from-white hover:to-gray-50 hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
                     Psychosis Caregiver Support Program
                   </div>
                 </div>

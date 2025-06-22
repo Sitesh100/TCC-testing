@@ -47,21 +47,21 @@ const page = () => {
       </div>
 
       {/* Key Offerings */}
-      <div className="bg-gray-50 md:pt-44 pt-11 pb-11 md:pb-20">
+      <div className="bg-gray-50 md:pt-44 pt-24 pb-11 md:pb-20">
         <div className="text-center md:mb-16 md:px-[124px]">
-          <h3 className="text-3xl md:text-[54px] font-bold text-gray-800 mb-6">
+          <h3 className="text-[40px] md:text-[54px] font-bold text-gray-950 mb-6">
             Our Key Offerings
           </h3>
         </div>
 
         <div className=" px-4 md:px-0">
-          <div className="grid grid-cols-1 md:grid-cols-2  gap-8 max-w-7xl mx-auto mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2  gap-8 max-w-7xl mx-auto mb-8 md:mb-10">
             {/* Capacity-Building Workshops */}
-            <div className="group bg-white h-[160px]  md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg  border border-[#231F20] hover:bg-[#DAF5FF] transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
+            <div className="group bg-white h-[160px]  md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg px-4 border border-[#231F20] hover:bg-[#DAF5FF] transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
               <h4 className="font-bold text-[20px] md:text-[22px] mb-4 text-gray-800 transition-colors">
                 Capacity-Building Workshops
               </h4>
-              <p className="md:text-[20px] text-[16px] text-gray-600 leading-tight text-center">
+              <p className="md:text-[20px] text-[15px] text-gray-600 leading-tight text-center">
                 Customized workshops to help employees develop key skills
                 including stress management, emotional intelligence, and
                 conflict resolution techniques.
@@ -69,7 +69,7 @@ const page = () => {
             </div>
 
             {/* Psychotherapy/Counselling Services */}
-            <div className="group bg-white h-[160px] md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg  border border-[#231F20] hover:bg-[#DAF5FF] transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
+            <div className="group bg-white h-[160px] md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg px-4 border border-[#231F20] hover:bg-[#DAF5FF] transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
               <h4 className="font-bold text-[20px] md:text-[22px] mb-4 text-gray-800 transition-colors text-center" >
                 Psychotherapy/ Counseling Services
               </h4>
@@ -79,7 +79,7 @@ const page = () => {
             </div>
 
             {/* Mental Health Awareness Campaigns */}
-            <div className="group bg-white h-[160px]  md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg  border border-[#231F20] hover:bg-[#DAF5FF] transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
+            <div className="group bg-white h-[160px]  md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg px-4 border border-[#231F20] hover:bg-[#DAF5FF] transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
               <h4 className="font-bold text-[20px] md:text-[22px] mb-4 text-gray-800 transition-colors text-center">
                 Mental Health Awareness Campaigns
               </h4>
@@ -89,7 +89,7 @@ const page = () => {
             </div>
 
             {/* Crisis Intervention Programs */}
-            <div className="group bg-white h-[160px] md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg  border border-[#231F20] hover:bg-[#DAF5FF] transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
+            <div className="group bg-white h-[160px] md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg px-4 border border-[#231F20] hover:bg-[#DAF5FF] transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
               <h4 className="font-bold text-[20px] md:text-[22px] mb-4 text-gray-800 transition-colors">
                 Crisis Intervention Programs
               </h4>
@@ -99,7 +99,7 @@ const page = () => {
             </div>
 
             {/* Leadership Coaching */}
-            <div className="group bg-white h-[160px] md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg  border border-[#231F20] hover:bg-[#DAF5FF] transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
+            <div className="group bg-white h-[160px] md:py-[22px] md:px-[54px] rounded-[8px] shadow-lg px-4 border border-[#231F20] hover:bg-[#DAF5FF] transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
               <h4 className="font-bold text-[20px] md:text-[22px] mb-4 text-gray-800 transition-colors">
                 Leadership Coaching
               </h4>
@@ -150,11 +150,11 @@ const page = () => {
 
             <div className="lg:w-1/2">
 
-              <h2 className="text-2xl  md:text-[44px] font-bold text-secondary mb-5 md:mb-14 md:leading-16">
+              <h2 className="text-[44px]  md:text-[44px] font-bold text-secondary mb-5 md:mb-14 leading-tight md:leading-14">
                 Benefits of
 
 
-                <br />  <span className=" md:text-[64px] text-3xl">
+                <br />  <span className=" md:text-[64px] text-4xl">
                   Partnering with us
 
                 </span>
@@ -165,7 +165,7 @@ const page = () => {
                     <div className="flex-shrink-0 md:w-6 w-4 h-4 md:h-6 rounded-full bg-[#179637] flex items-center md:mt-3 justify-center ">
                       <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
                     </div>
-                    <p className="text-base text-accent group-hover:text-gray-900 transition-colors duration-300">
+                    <p className="text-xl md:text-2xl text-accent group-hover:text-gray-900 transition-colors duration-300">
                       {benefit}
                     </p>
                   </div>
