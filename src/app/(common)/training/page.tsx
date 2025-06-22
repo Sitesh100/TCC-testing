@@ -9,7 +9,7 @@ const page = () => {
       <div className="hero w-full bg-[#FEE9FF] px-4 md:px-[8vw] relative">
         <div className='flex justify-between pt-28 md:pt-[220px] md:flex-row flex-col md:pb-20 pb-6 max-w-full w-[1260px] mx-auto'>
           <div className="left w-full lg:w-[45vw] animate-fade-in-up">
-            <h2 className='text-[40px] lg:text-[54px] font-bold leading-tight max-w-xl lg:leading-16 text-secondary animate-slide-in-left'>
+            <h2 className='text-3xl lg:text-[54px] font-bold leading-tight max-w-xl lg:leading-16 text-secondary animate-slide-in-left'>
               Training Programs at The Compassion Collaborative
             </h2>
             <h3 className="text-[19px] font-bold mt-5 md:mt-[44px] leading-tight">Mental Health Training and Capacity Building:</h3>

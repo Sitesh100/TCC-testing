@@ -37,7 +37,7 @@ const CheckBoxList = ({ items }: CheckBoxListProps) => {
 CheckBoxList.displayName = "CheckBoxList";
 
 const CheckBoxListTitle = ({ title, subtitle }: TitleProps) => (
-    <h2 className="text-3xl flex-1 md:text-[44px] font-bold text-secondary  leading-[5vh] md:leading-16">
+    <h2 className="text-2xl flex-1 md:text-[44px] font-bold text-secondary  leading-[5vh] md:leading-16">
         {title} <br />
         <span className=" md:text-[64px] text-4xl">{subtitle}?</span>
     </h2>

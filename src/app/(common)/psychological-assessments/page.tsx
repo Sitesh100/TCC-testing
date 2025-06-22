@@ -20,14 +20,14 @@ const PsychologicalAssessment = () => {
               We provide psychological assessments for children and adults to offer objective insights into cognitive abilities, intelligence, emotions, and behaviors. Using reliable psychometric tools, we create precise formulations to guide personalized support and interventions, addressing neurodevelopmental concerns, intelligence testing, educational needs, or personal growth with a compassionate, professional approach.
             </p>
           </div>
-          <div className="right md:w-[418px] w-[326px] h-[346px] flex items-center justify-center  md:h-[446px] order-1 lg:order-2 animate-slide-in">
+          <div className="right flex items-center justify-center  order-1 lg:order-2 animate-slide-in">
 
             <Image
               src={assessment}
               alt='assessment'
               width={418}
               height={446}
-              className="relative z-10 drop-shadow-2xl w-full "
+              className="relative md:w-[418px]  mx-auto h-[346px]   md:h-[446px]  z-10 drop-shadow-2xl "
               layout="responsive"
               priority
             />

@@ -76,13 +76,13 @@ const TccSSTPage = () => {
             {sstfeatures.map((feature, index) => (
               <div
                 key={index}
-                className="group py-3 md:py-6 min-h-[118px] md:min-h-[158px] flex flex-col items-center justify-center px-1 md:px-20 border border-black rounded-[8px] text-center transition-all duration-300 hover:-translate-y-2"
+                className="group py-3 md:py-6 min-h-[118px] md:min-h-[158px] flex flex-col items-center justify-center px-8 md:px-20 border border-black rounded-[8px] text-center transition-all duration-300 hover:-translate-y-2"
               >
 
-                <h3 className="md:text-[28px] text-2xl font-semibold  md:mb-3 text-black leading-8 transition-colors">
+                <h3 className="md:text-[28px] text-2xl font-semibold mb-1.5  md:mb-3 text-black leading-8 transition-colors">
                   {feature.title}
                 </h3>
-                <p className="md:text-xl text-md text-accent leading-tight">{feature.description}</p>
+                <p className="md:text-xl text-sm text-accent leading-tight">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -91,7 +91,7 @@ const TccSSTPage = () => {
 
       {/* Why Choose SST Section */}
       <section className="w-full mt-11  md:mt-[104px]  bg-[#fff]">
-        <div className="max-w-full w-[1260px]  md:px-0 px-4 mx-auto flex flex-col lg:flex-row items-start gap-[52px]  md:gap-36">
+        <div className="max-w-full w-[1260px]  md:px-0 px-4 mx-auto flex flex-col lg:flex-row items-start gap-10  md:gap-36">
           <div className="shrink-0">
             <h2 className="text-3xl md:text-[64px] font-bold text-black leading-10 md:leading-20 ">
               Why Choose <br />

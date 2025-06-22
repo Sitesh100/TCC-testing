@@ -49,7 +49,7 @@ const SupportGroupsPage = () => {
 
       {/* Peer-Led Support Section */}
       <section className="peer-led-support max-w-full w-[1260px]  md:px-0 px-4 mx-auto  bg-[#fff] my-12 md:my-[124px] text-center space-y-5 md:space-y-11">
-        <h3 className="text-[44px] md:text-[54px] font-bold text-black md:leading-16 leading-tight">
+        <h3 className="text-3xl md:text-[54px] font-bold text-black md:leading-16 leading-tight">
           Peer-Led <br /> Support Groups
         </h3>
         <p className="text-md md:text-xl text-accent md:leading-6">
@@ -73,9 +73,9 @@ const SupportGroupsPage = () => {
             </p>
           </div>
         </div>
-        <div className="criteria border inline-block border-black rounded-[8px] px-11 py-6 ">
-          <p className="text-xl md:text-[24px] text-black font-bold">
-            Participant Criteria: Above 18 years old
+        <div className="criteria border inline-block border-secondary rounded-[8px] px-11 py-6 ">
+          <p className="text-xl md:text-[24px] text-secondary font-bold">
+            Participant Criteria: <br className='md:hidden block' /> Above 18 years old
           </p>
         </div>
       </section>
