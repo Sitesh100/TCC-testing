@@ -43,12 +43,13 @@ const NavBar = () => {
 
       <nav className="absolute top-0 left-0 right-0 z-50 w-full md:px-0 px-4 mx-auto pt-[34px] pb-[30px] md:pt-[64px] lg:max-w-[1260px]">
         <div className="flex items-center justify-between">
+          <Link href="/">
           <Image
             src={logoImage}
             alt="Logo"
             priority={true}
-            className="w-[85.48px] h-[27px] flex-shrink-0 aspect-[85.48/27] md:w-[170px] md:h-[51px]"
-          />
+            className="w-[90.48px] h-[30px] flex-shrink-0 aspect-[90.48/30] md:w-[170px] md:h-[51px]"
+          /></Link>
 
           <ul className="hidden lg:flex items-center uppercase gap-10 text-lg relative">
             <li className="relative group"
