@@ -12,7 +12,7 @@ export default function Approach() {
     return (
         <div className="items-center relative max-w-full md:w-[1520px] w-[440px] md:px-0 px-4 mx-auto">
             <div className="pt-[25px] md:pt-[243px] pb-[30px] md:pb-[124px] max-w-full md:w-[1120px] mx-auto flex flex-col gap-[12px] md:gap-[32px] z-10">
-                {approaches.map((data: TApproach, idx) => (
+                {approaches?.map((data: TApproach, idx) => (
                     <ApproachBox key={idx} data={data} />
                 ))}
             </div>
