@@ -34,7 +34,7 @@ const Footer = () => {
                         <div className="mt-[17px] text-base font-normal space-y-2 text-[16px]">
                             <ul>
                                 <li>
-                                    <Link href="/terms-and-conditions">
+                                    <Link href="/privacy-policy">
                                         Privacy Policy
                                     </Link>
                                 </li>
@@ -44,7 +44,7 @@ const Footer = () => {
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/terms-and-conditions">
+                                    <Link href="/refund-policy">
                                         Refund Policy
                                     </Link>
                                 </li>

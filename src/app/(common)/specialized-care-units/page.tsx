@@ -20,17 +20,17 @@ const page = () => {
               </p>
               <div className="buttons grid grid-cols-2 gap-4 max-w-xl">
                 <div className="group cursor-pointer">
-                  <div className="border-2 border-gray-400 w-full sm:w-[270px] px-6 py-4 h-[64px] flex items-center justify-center bbg-transparent text-gray-900 text-base md:text-lg font-bold rounded-md hover:bg-gradient-to-r hover:from-white hover:to-gray-50 hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                  <div className="border-2 border-gray-400 w-full sm:w-[270px]  py-4 h-[46px] md:h-[54px] flex items-center justify-center bbg-transparent text-gray-900 px-0 xs:px-6 xs:py-4 text-[13px] leading-tight xs:text-md md:text-lg font-bold rounded-md hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
                     Dementia Care Unit
                   </div>
                 </div>
                 <div className="group cursor-pointer">
-                  <div className="border-2 border-gray-400 bg-transparent text-center font-bold text-gray-900 flex items-center justify-center w-full sm:w-[270px] h-[64px] px-6 py-4 text-base md:text-lg rounded-md hover:bg-gradient-to-r hover:from-white hover:to-gray-50 hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                  <div className="border-2 border-gray-400 bg-transparent text-center font-bold md:h-[54px] text-gray-900 flex items-center justify-center w-full sm:w-[270px] h-[46px] px-3 md:px-10 xs:py-4 text-[13px] leading-tight xs:text-lg md:text-lg rounded-md hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
                     Systemic Family Therapy Unit
                   </div>
                 </div>
                 <div className="group cursor-pointer">
-                  <div className="border-2 border-gray-400 bg-transparent font-bold text-center text-gray-900 text-base md:text-lg flex items-center justify-center w-full sm:w-[270px] h-[64px] md:px-6 py-4 rounded-md hover:bg-gradient-to-r hover:from-white hover:to-gray-50 hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                  <div className="border-2 border-gray-400 bg-transparent font-bold text-center md:h-[54px] text-gray-900 text-base md:text-lg flex items-center justify-center w-full sm:w-[270px] h-[46px] md:px-6 py-0 rounded-md hover:border-gray-600 hover:shadow-lg transition-all duration-300 transform hover:scale-105 px-0 xs:px-6 xs:py-4 text-[13px] leading-tight xs:text-md">
                     Psychosis Caregiver Support Program
                   </div>
                 </div>

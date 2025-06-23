@@ -1,26 +1,26 @@
-import alone from '@/../public/assets/tccsst/never-alone.png'
-import sessionsst from '@/../public/assets/tccsst/session.svg'
-import chat from '@/../public/assets/tccsst/chat.svg'
-import Image from 'next/image'
-import { Check } from 'lucide-react';
-import { HowToContact } from '@/components/shareds/HowToContact';
-import { sstBenefits, sstfeatures } from '@/constants/tccsst';
-import { Button } from '@/components/ui/button';
+import alone from "@/../public/assets/tccsst/never-alone.png";
+import sessionsst from "@/../public/assets/tccsst/session.svg";
+import chat from "@/../public/assets/tccsst/chat.svg";
+import Image from "next/image";
+import { Check } from "lucide-react";
+import { HowToContact } from "@/components/shareds/HowToContact";
+import { sstBenefits, sstfeatures } from "@/constants/tccsst";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const TccSSTPage = () => {
   return (
     <>
       {/* Hero section */}
       <div className="hero w-full  bg-[#FFF9DA]  text-center pt-24 md:pt-[200px]  ">
-
         <div className="relative z-10 max-w-full w-[1260px]  md:px-0 px-4 mx-auto">
           <h2 className="text-4xl md:text-[54px] font-bold md:leading-16 mb-5 md:mb-10 text-secondary">
             You&apos;re never <br />
             alone with us.
           </h2>
           <p className="text-sm text-accent  md:text-xl max-w-3xl mx-auto mb-5 md:mb-14 md:leading-6">
-            At TCC, your mental well-being comes first—whether you seek personal healing,
-            professional growth, or a healthier workplace.
+            At TCC, your mental well-being comes first—whether you seek personal
+            healing, professional growth, or a healthier workplace.
           </p>
           <div className=" flex justify-center md:mt-16 -mb-[80px] rounded-[8px] overflow-hidden">
             <Image
@@ -28,8 +28,7 @@ const TccSSTPage = () => {
               width={616}
               height={350}
               alt="You're never alone with us"
-              className='rounded-[8px] '
-
+              className="rounded-[8px] "
             />
           </div>
         </div>
@@ -44,13 +43,28 @@ const TccSSTPage = () => {
             </h2>
             <div className="space-y-2 md:space-y-4 text-sm md:text-xl text-accent md:leading-6">
               <p>
-                At The Compassion Collaborative (TCC), we are excited to be the first in Bangladesh to introduce <strong>Single Session Therapy (SST);</strong>  a globally recognized approach designed to provide impactful and effective support in just one session.
+                At The Compassion Collaborative (TCC), we are excited to be the
+                first in Bangladesh to introduce{" "}
+                <strong>Single Session Therapy (SST);</strong>  a globally
+                recognized approach designed to provide impactful and effective
+                support in just one session.
               </p>
               <p>
-                Life doesn&apos;t wait, and neither should your mental health care. <strong>Single Session Therapy (SST)</strong> is a solution-focused, one-time therapy session designed to provide immediate support when you need it the most. Whether you&apos;re feeling overwhelmed, facing a difficult decision, or simply need a professional space to process your thoughts, our expert therapists are here to help.
+                Life doesn&apos;t wait, and neither should your mental health
+                care. <strong>Single Session Therapy (SST)</strong> is a
+                solution-focused, one-time therapy session designed to provide
+                immediate support when you need it the most. Whether you&apos;re
+                feeling overwhelmed, facing a difficult decision, or simply need
+                a professional space to process your thoughts, our expert
+                therapists are here to help.
               </p>
               <p>
-                At The <strong>Compassion Collaborative (TCC)</strong>, we believe that a single, well-structured session can bring clarity, relief, and a sense of direction. SST is built on the idea that change can begin in just one session, equipping you with practical tools, insights, and coping strategies to navigate life&apos;s challenges.
+                At The <strong>Compassion Collaborative (TCC)</strong>, we
+                believe that a single, well-structured session can bring
+                clarity, relief, and a sense of direction. SST is built on the
+                idea that change can begin in just one session, equipping you
+                with practical tools, insights, and coping strategies to
+                navigate life&apos;s challenges.
               </p>
             </div>
           </div>
@@ -68,9 +82,8 @@ const TccSSTPage = () => {
       {/* Key Features Section */}
       <section className="bg-[#FFD8F4]  py-10 md:py-20 mt-11 md:mt-[134px]    ">
         <div className="max-w-full w-[1260px]  md:px-0 px-4 mx-auto ">
-
           <h2 className="text-4xl md:text-[54px] text-center leading-12 md:leading-16 font-bold mb-8 md:mb-[54px]">
-            Key Features <br className='block md:hidden' /> of SST
+            Key Features <br className="block md:hidden" /> of SST
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 ">
             {sstfeatures.map((feature, index) => (
@@ -78,11 +91,12 @@ const TccSSTPage = () => {
                 key={index}
                 className="group py-3 md:py-6 min-h-[118px] md:min-h-[158px] flex flex-col items-center justify-center px-8 md:px-20 border border-black rounded-[8px] text-center transition-all duration-300 hover:-translate-y-2"
               >
-
                 <h3 className="md:text-[28px] text-2xl font-semibold mb-1.5  md:mb-3 text-black leading-8 transition-colors">
                   {feature.title}
                 </h3>
-                <p className="md:text-xl text-sm text-accent leading-tight">{feature.description}</p>
+                <p className="md:text-xl text-sm text-accent leading-tight">
+                  {feature.description}
+                </p>
               </div>
             ))}
           </div>
@@ -95,11 +109,8 @@ const TccSSTPage = () => {
           <div className="shrink-0">
             <h2 className="text-3xl md:text-[64px] font-bold text-black leading-10 md:leading-20 ">
               Why Choose <br />
-              <span >
-                SST?
-              </span>
+              <span>SST?</span>
             </h2>
-
           </div>
 
           <div className="flex-1">
@@ -119,25 +130,25 @@ const TccSSTPage = () => {
         </div>
       </section>
 
-
       {/* Testimonial/Quote Section */}
       <section className="bg-gradient-to-br mt-11 md:mt-[104px] from-[#b3ecff] to-[#80dfff] py-9 md:py-[70px]  text-center">
         <div className="max-w-full w-[1260px]  md:px-0 px-4 mx-auto">
           <div className="flex justify-center mb-6 md:mb-8">
-            <div >
+            <div>
               <Image
                 src={chat}
-                alt='chat'
+                alt="chat"
                 width={116}
                 height={113}
-                className='w-[86.85px] h-[84.085px] md:w-[150px] md:h-[150px] '
+                className="w-[86.85px] h-[84.085px] md:w-[150px] md:h-[150px] "
               />
             </div>
           </div>
           <p className=" text-xl md:text-[32px] font-semibold md:leading-11 text-black ">
-            &quot;Experience the transformative power of focused mental health care with <br /> SST — a first in Bangladesh, brought to you by <br /> The Compassion Collaborative.&quot;
+            &quot;Experience the transformative power of focused mental health
+            care with <br /> SST — a first in Bangladesh, brought to you by{" "}
+            <br /> The Compassion Collaborative.&quot;
           </p>
-
         </div>
       </section>
 
@@ -147,8 +158,7 @@ const TccSSTPage = () => {
           Book Single <br /> Session Therapy
         </h2>
 
-
-        <div className='mb-8 md:mb-16'>
+        <div className="mb-8 md:mb-16">
           <div className="flex border-t md:px-20 border-t-black flex-col md:flex-row items-center py-3.5 md:py-7 justify-between gap-4 md:gap-8">
             <div className="md:text-left text-center  max-w-full w-[286px]">
               <h3 className="text-2xl font-semibold mb-3.5 md:mb-5 md:leading-8  text-black  transition-colors">
@@ -159,11 +169,14 @@ const TccSSTPage = () => {
               </p>
             </div>
 
-
-            <Button variant="outline" className=" uppercase  px-5  md:px-9 md:py-5 py-4 border border-black rounded-[8px]  text-xs md:text-base font-semibold">
-              Book Now
-
-            </Button>
+            <Link href="/confirm-book">
+              <Button
+                variant="outline"
+                className=" uppercase  px-5  md:px-9 cursor-pointer md:py-5 py-4 border border-black rounded-[8px]  text-xs md:text-base font-semibold"
+              >
+                Book Now
+              </Button>
+            </Link>
           </div>
           <div className="flex border-t md:px-20 border-t-black flex-col md:flex-row items-center py-3.5 md:py-7 justify-between gap-4 md:gap-8">
             <div className="md:text-left text-center  max-w-full w-[286px]">
@@ -175,20 +188,22 @@ const TccSSTPage = () => {
               </p>
             </div>
 
-
-            <Button variant="outline" className=" uppercase  px-5  md:px-9 md:py-5 py-4 border border-black rounded-[8px]  text-xs md:text-base font-semibold">
-              Book Now
-
-            </Button>
+            <Link href="/confirm-book">
+              <Button
+                variant="outline"
+                className=" uppercase  px-5 cursor-pointer md:px-9 md:py-5 py-4 border border-black rounded-[8px]  text-xs md:text-base font-semibold"
+              >
+                Book Now
+              </Button>
+            </Link>
           </div>
-
         </div>
       </section>
 
       {/* How to Contact */}
-      <HowToContact bgColor='#FFE5D8' />
+      <HowToContact bgColor="#FFE5D8" />
     </>
-  )
-}
+  );
+};
 
-export default TccSSTPage
+export default TccSSTPage;

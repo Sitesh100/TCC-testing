@@ -9,6 +9,7 @@ import choose from "../../../../public/assets/Psychotherapy/choose.svg";
 import { HowToContact } from "@/components/shareds/HowToContact";
 import { chooseTherapists, offers } from "@/constants/psychotherapy";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const PsychotherapyPage = () => {
   return (
@@ -312,9 +313,10 @@ const PsychotherapyPage = () => {
               All therapy sessions are conducted in person to foster a supportive, face-to-face therapeutic environment that encourages meaningful connections. Whether you need foundational support or expert guidance, our team is here to help. Choose a therapist who fits your needs and start your journey toward mental well-being today.
             </p>
           </div>
-          <Button className=" text-black uppercase bg-[#FFD400] px-5  md:px-9 md:py-6 py-4 hover:bg-[#FFD400] rounded-[8px]  text-xs md:text-base font-semibold">
+          <Link href="/confirm-book">
+          <Button className=" text-black uppercase cursor-pointer bg-[#FFD400] px-5  md:px-9 md:py-6 py-4 hover:bg-[#FFD400] rounded-[8px]  text-xs md:text-base font-semibold">
             Book a Session
-          </Button>
+          </Button></Link>
         </div>
       </section>
 
