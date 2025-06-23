@@ -27,8 +27,7 @@ const PsychologicalAssessment = () => {
               alt='assessment'
               width={418}
               height={446}
-              className="relative md:w-[418px]  mx-auto h-[346px]   md:h-[446px]  z-10 drop-shadow-2xl "
-              layout="responsive"
+              className="relative md:w-[418px] w-[350]  mx-auto h-[250px]   md:h-[446px]  z-10 drop-shadow-2xl "
               priority
             />
           </div>

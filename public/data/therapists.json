@@ -8,8 +8,14 @@
     },
     "avatar": "https://example.com/images/jane_smith.jpg",
     "serviceImage": "https://example.com/images/therapy_session.jpg",
-    "price": "3000-4000",
-    "time": "90-95",
+    "price_range": {
+      "min": 50,
+      "max": 150
+    },
+    "time_range": {
+      "min": 30,
+      "max": 60
+    },
     "experience": "5 years"
   }
 ]
