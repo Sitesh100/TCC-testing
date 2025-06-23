@@ -17,7 +17,7 @@
   --muted-foreground: hsl(240 4% 46%);
   --accent: hsl(0 0% 22%);
   --accent-foreground: hsl(215 50% 95%);
-  --destructive: hsl(215 50% 95%);
+  --destructive: hsl(354, 100%, 56%);
   --border: hsl(240 6% 90%);
   --input: hsl(240 6% 90%);
   --ring: hsl(240 5% 64%);

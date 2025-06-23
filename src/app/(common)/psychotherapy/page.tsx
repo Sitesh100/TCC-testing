@@ -157,7 +157,7 @@ const PsychotherapyPage = () => {
               chooseTherapists?.map((item, index) => (
                 <div
                   key={index}
-                  className=" md:px-8 px-6 py-4 h-[112px] md:w-[266px] flex items-center justify-center md:py-8  rounded-[8px] border border-black "
+                  className=" md:px-8 px-6 py-4 min-h-[112px] md:w-[266px] flex items-center justify-center md:py-8  rounded-[8px] border border-black "
                 >
                   <p className="transition-colors text-lg md:text-2xl font-semibold leading-tight  duration-300 text-center md:leading-7">
                     {item}
@@ -314,9 +314,9 @@ const PsychotherapyPage = () => {
             </p>
           </div>
           <Link href="/confirm-book">
-          <Button className=" text-black uppercase cursor-pointer bg-[#FFD400] px-5  md:px-9 md:py-6 py-4 hover:bg-[#FFD400] rounded-[8px]  text-xs md:text-base font-semibold">
-            Book a Session
-          </Button></Link>
+            <Button className=" text-black uppercase cursor-pointer bg-[#FFD400] px-5  md:px-9 md:py-6 py-4 hover:bg-[#FFD400] rounded-[8px]  text-xs md:text-base font-semibold">
+              Book a Session
+            </Button></Link>
         </div>
       </section>
 

@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "name": "Sabiha Jahan, PhD Fellow",
+    "specialty": {
+      "name": "Clinical Psychologist",
+      "slug": "clinical-psychologist"
+    },
+    "avatar": "https://example.com/images/jane_smith.jpg",
+    "serviceImage": "https://example.com/images/therapy_session.jpg",
+    "price": "3000-4000",
+    "time": "90-95",
+    "experience": "5 years"
+  }
+]
