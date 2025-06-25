@@ -6,8 +6,9 @@ import fs from "fs";
 
 export async function GET(
   req: Request,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
+  // Await params before accessing its properties
   const { slug } = await params;
 
   const filePath = path.join(process.cwd(), "public", "data", "therapist.json");
@@ -21,12 +22,7 @@ export async function GET(
         therapist?.specialty?.slug && therapist?.specialty?.slug === slug
     );
 
-    return NextResponse.json({
-      data: filtered,
-      count: filtered.length,
-      success: true,
-      message: "Therapists filtered by specialty slug",
-    });
+    return NextResponse.json(filtered);
   } catch (err) {
     return NextResponse.json(
       { error: "Unable to read or filter data" },
