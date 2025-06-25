@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "name": "Sabiha Jahan, PhD Fellow",
+    "specialty": {
+      "name": "Clinical Psychologist",
+      "slug": "clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860090/tinywow_Therapist_Website_Photo-01_81866316_llwwhu.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691425/Sabiha_Jahan_s2qbzg.png",
+    "price": {
+      "min": 6000,
+      "max": 8000
+    },
+    "time": "50-90",
+    "experience": "16+ Years"
+  },
+  {
+    "id": 2,
+    "name": "Afnan Tahmim Adrita",
+    "specialty": {
+      "name": "Clinical Psychologist",
+      "slug": "clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860209/tinywow_Therapist_Website_Photo-12_81866316_iu0htb.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691423/Afnan_Tahmim_Adrita_nacr1s.png",
+    "price": {
+      "min": 3000,
+      "max": null
+    },
+    "time": "50-60",
+    "experience": "1+ Years"
+  },
+  {
+    "id": 3,
+    "name": "Md. Ashiquir Rahaman",
+    "specialty": {
+      "name": "Clinical Psychologist",
+      "slug": "clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860181/tinywow_Therapist_Website_Photo-06_81866316_xnjfur.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691423/Ashiqur_Rahamn_jeyc1f.png",
+    "price": {
+      "min": 5000,
+      "max": null
+    },
+    "time": "50-60",
+    "experience": "1+ Years"
+  },
+  {
+    "id": 4,
+    "name": "Fairuz Hossain Tamanna",
+    "specialty": {
+      "name": "Asst Clinical Psychologist",
+      "slug": "asst-clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860196/tinywow_Therapist_Website_Photo-08_81866316_drfol5.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691423/Fairuz_Hossain_Tamanna_niyif3.png",
+    "price": {
+      "min": 4000,
+      "max": 5000
+    },
+    "time": "50-90",
+    "experience": "4+ Years"
+  },
+  {
+    "id": 5,
+    "name": "Fayaza Ahmed, PhD",
+    "specialty": {
+      "name": "Child Psychologist",
+      "slug": "clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860150/tinywow_Therapist_Website_Photo-05_81866316_csfmho.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691423/Fayaza_Ahmed_l5mkly.png",
+    "price": {
+      "min": 5500,
+      "max": 7500
+    },
+    "time": "50-90",
+    "experience": "14+ Years"
+  },
+  {
+    "id": 6,
+    "name": "Husnay Ara Begum",
+    "specialty": {
+      "name": "Clinical Psychologist",
+      "slug": "clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860108/tinywow_Therapist_Website_Photo-03_81866316_pn8gy2.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691423/husnay_ara_Begum_phxnwq.png",
+    "price": {
+      "min": 6500,
+      "max": 8000
+    },
+    "time": "50-90",
+    "experience": "23+ Years"
+  },
+  {
+    "id": 7,
+    "name": "Labim Maliat",
+    "specialty": {
+      "name": "Asst Clinical Psychologist",
+      "slug": "asst-clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860202/tinywow_Therapist_Website_Photo-11_81866316_f6vfim.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691424/Labim_Maliat_i9vmhp.png",
+    "price": {
+      "min": 2200,
+      "max": null
+    },
+    "time": "50-60",
+    "experience": "2+ Years"
+  },
+  {
+    "id": 8,
+    "name": "Marzia Al-Hakeem",
+    "specialty": {
+      "name": "Clinical Psychologist",
+      "slug": "clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860190/tinywow_Therapist_Website_Photo-07_81866316_b8hgub.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691424/Marzia_Al_Hakeem_aoxzny.png",
+    "price": {
+      "min": 4500,
+      "max": null
+    },
+    "time": "50-60",
+    "experience": "7+ Years"
+  },
+  {
+    "id": 9,
+    "name": "Helena Mosrat Jahan Rojoni",
+    "specialty": {
+      "name": "Asst Clinical Psychologist",
+      "slug": "asst-clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860215/tinywow_Therapist_Website_Photo-17_81866316_t6i8mc.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691425/Rojoni_uj7mcp.png",
+    "price": {
+      "min": 2000,
+      "max": null
+    },
+    "time": "50-60",
+    "experience": "2+ Years"
+  },
+  {
+    "id": 10,
+    "name": "Dr. Rubina Hossain",
+    "specialty": {
+      "name": "MBBS, FCPS (Psychiatry)",
+      "slug": null
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860212/tinywow_Therapist_Website_Photo-15_81866316_mr8vjm.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691424/Rubina_Hossain_nhrhbc.png",
+    "price": {
+      "min": 1000,
+      "max": 2500
+    },
+    "time": "15-30",
+    "experience": "8+ Years"
+  },
+  {
+    "id": 11,
+    "name": "Rubina Jahan",
+    "specialty": {
+      "name": "Clinical Psychologist",
+      "slug": "clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860096/tinywow_Therapist_Website_Photo-02_81866316_tk2pjx.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691425/Rubina_Jahan_iisams.png",
+    "price": {
+      "min": 7000,
+      "max": 8000
+    },
+    "time": "50-90",
+    "experience": "13+ Years"
+  },
+  {
+    "id": 12,
+    "name": "Sowmic Tabassum Kotha",
+    "specialty": {
+      "name": "Asst Clinical Psychologist",
+      "slug": "asst-clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860220/tinywow_Therapist_Website_Photo-18_81866316_enjyoz.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691425/Sowmic_Tabassum_Kotha_ddju8u.png",
+    "price": {
+      "min": 3000,
+      "max": null
+    },
+    "time": "50-60",
+    "experience": "4+ Years"
+  },
+  {
+    "id": 13,
+    "name": "Tasnim Rahman Nira",
+    "specialty": {
+      "name": "Asst Clinical Psychologist",
+      "slug": "asst-clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860195/tinywow_Therapist_Website_Photo-09_81866316_havu6k.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691424/tasnim_Rahman_Nira_vwel9n.png",
+    "price": {
+      "min": 4000,
+      "max": null
+    },
+    "time": "50-60",
+    "experience": "5+ Years"
+  },
+  {
+    "id": 14,
+    "name": "Md Zayeed Bin Alam",
+    "specialty": {
+      "name": "Asst Clinical Psychologist",
+      "slug": "asst-clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860204/tinywow_Therapist_Website_Photo-10_81866316_tre99f.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691426/Zayeed_Bin_Alam_lvrwxp.png",
+    "price": {
+      "min": 3000,
+      "max": null
+    },
+    "time": "50-60",
+    "experience": "8+ Years"
+  },
+  {
+    "id": 15,
+    "name": "Zohora Parveen",
+    "specialty": {
+      "name": "Clinical Psychologist",
+      "slug": "clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860129/tinywow_Therapist_Website_Photo-04_81866316_nkrm6u.webp",
+    "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691426/Zohra_Parveen_hyqfp4.png",
+    "price": {
+      "min": 6000,
+      "max": null
+    },
+    "time": "50-60",
+    "experience": "18+ Years"
+  },
+  {
+    "id": 16,
+    "name": "Getanjali Roy",
+    "specialty": {
+      "name": "Asst Clinical Psychologist",
+      "slug": "asst-clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860211/tinywow_Therapist_Website_Photo-13_81866316_sq6cal.webp",
+    "serviceImage": null,
+    "price": {
+      "min": 3000,
+      "max": null
+    },
+    "time": "50-60",
+    "experience": "5+ Years"
+  },
+  {
+    "id": 17,
+    "name": "Meghabati Salma",
+    "specialty": {
+      "name": "Asst Clinical Psychologist",
+      "slug": "asst-clinical-psychologist"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860222/tinywow_Therapist_Website_Photo-16_81866316_fd7gvc.webp",
+    "serviceImage": null,
+    "price": {
+      "min": 2200,
+      "max": null
+    },
+    "time": "50-60",
+    "experience": "5+ Years"
+  },
+  {
+    "id": 18,
+    "name": "Dr. Sumaiya Bente Jalil",
+    "specialty": {
+      "name": "MBBS,MD (Child & Adolescent Psychiatry)",
+      "slug": "child-&-adolescent-psychiatry"
+    },
+    "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860207/tinywow_Therapist_Website_Photo-14_81866316_fajmda.webp",
+    "serviceImage": null,
+    "price": {
+      "min": 1000,
+      "max": 2300
+    },
+    "time": "15-30",
+    "experience": "13+ Years"
+  }
+]
