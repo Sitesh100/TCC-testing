@@ -13,6 +13,7 @@ import { CalendarIcon } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 
 import { format } from "date-fns"
+import { useEffect } from 'react';
 
 
 export const ConfirmBookForm = () => {
@@ -42,6 +43,47 @@ export const ConfirmBookForm = () => {
     console.log('Form submitted:', values);
 
   };
+
+   // Service options for the dropdown
+  const serviceOptions = [
+    {
+      value: "Psychological Assessment",
+      label: "Psychological Assessment (10500-14000 Taka)",
+      fee: "10500-14000 Taka" 
+    },
+    {
+      value: "Individual Psychotherapy",
+      label: "Individual Psychotherapy (2000-7000 Taka)",
+      fee: "2000-7000 Taka" 
+    },
+    {
+      value: "Couple & Family therapy",
+      label: "Couple & Family therapy (8000 Taka)",
+      fee: "8000 Taka"
+    },
+    {
+      value: "Single Session Therapy (SST)",
+      label: "Single Session Therapy (SST) (4000-5500 Taka)",
+      fee: "4000-5500 Taka" 
+    },
+    {
+      value: "Psychiatric Consultations",
+      label: "Psychiatric Consultations (2300-2500 Taka)",
+      fee: "2300-2500 Taka" 
+    }
+  ];
+
+  // Watch the service field to update feePerSession
+  const selectedService = form.watch("service");
+
+  useEffect(() => {
+    if (selectedService) {
+      const selectedOption = serviceOptions.find(option => option.value === selectedService);
+      if (selectedOption) {
+        form.setValue("feePerSession", selectedOption.fee);
+      }
+    }
+  }, [selectedService, form]);
 
   return (
     <Form {...form}>
@@ -357,22 +399,29 @@ export const ConfirmBookForm = () => {
 
           {/* Right Column */}
           <div className="space-y-3 md:space-y-6 h-fit bg-[#F9F3FF] md:mt-0 mt-13 rounded-md md:px-6 px-3 py-5 md:py-10">
-            {/* Service */}
+            {/* Service Dropdown */}
             <FormField
               control={form.control}
               name="service"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="textbaseg w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-base w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     SERVICE
                   </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="SERVICE NAME"
-                      className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
-                      {...field}
-                    />
-                  </FormControl>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
+                        <SelectValue placeholder="SELECT SERVICE" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {serviceOptions.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.value}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                   <FormMessage className="text-red-500 text-left" />
                 </FormItem>
               )}
@@ -399,7 +448,7 @@ export const ConfirmBookForm = () => {
               )}
             />
 
-            {/* Fee Per Session */}
+            {/* Fee Per Session - Now a read-only input that updates based on service */}
             <FormField
               control={form.control}
               name="feePerSession"
@@ -410,9 +459,9 @@ export const ConfirmBookForm = () => {
                   </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder='FEE PER SESSION'
-                      className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                      className="md:px-4 md:py-2 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
                       {...field}
+                      readOnly
                     />
                   </FormControl>
                   <FormMessage className="text-red-500 text-left" />
