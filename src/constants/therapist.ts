@@ -112,27 +112,31 @@ export const therapistCategory: { name: string; slug: string }[] = [
     slug: "all",
   },
   {
-    name: "Psychotherapy",
-    slug: "psychotherapy",
+    name: "Psychotherapy Assessment",
+    slug: "psychotherapy-assessment",
   },
   {
-    name: "Psychiatric Support",
-    slug: "psychiatric-support",
+    name: "⁠Individual Psychotherapy",
+    slug: "individual-psychotherapy",
   },
   {
-    name: "Single Session Therapy (SST)",
-    slug: "single-session-therapy",
+    name: "⁠Couple & Family Therapy",
+    slug: "couple-family-therapy",
   },
   {
-    name: "Support Groups",
-    slug: "support-groups",
-  },
-  {
-    name: "Coaching & Training & Capacity Building",
-    slug: "coaching-training-capacity-building",
-  },
-  {
-    name: "Specialized Care Units",
-    slug: "Specialized Care Units",
+    name: "⁠Psychiatric Consultations",
+    slug: "psychiatric-consultations",
   },
 ];
+
+// Therapist Dropdown-
+
+// 1.⁠ ⁠All
+
+// 2.⁠ ⁠Psychological Assessment
+
+// 3.⁠ ⁠Individual Psychotherapy
+
+// 4.⁠ ⁠Couple & Family Therapy
+
+// 5.⁠ ⁠Psychiatric Consultations

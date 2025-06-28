@@ -17,12 +17,18 @@ export async function GET(
     const fileContent = fs.readFileSync(filePath, "utf8");
     const data = JSON.parse(fileContent);
 
-    const filtered = data.filter(
-      (therapist: any) =>
-        therapist?.specialty?.slug && therapist?.specialty?.slug === slug
-    );
+    const filtered = data.filter((therapist: any) => {
+      const categories =
+        therapist.serviceCategories ?? therapist.serviceCategory ?? [];
 
-    return NextResponse.json(filtered);
+      return categories.includes(slug);
+    });
+    return NextResponse.json({
+      data: filtered,
+      count: filtered.length,
+      success: true,
+      message: "Therapists data retrieved successfully",
+    });
   } catch (err) {
     return NextResponse.json(
       { error: "Unable to read or filter data" },

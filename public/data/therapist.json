@@ -6,6 +6,10 @@
       "name": "Clinical Psychologist",
       "slug": "clinical-psychologist"
     },
+    "serviceCategories": [
+      "individual-psychotherapy",
+      "couple-&-family-therapy"
+    ],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860090/tinywow_Therapist_Website_Photo-01_81866316_llwwhu.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691425/Sabiha_Jahan_s2qbzg.png",
     "price": {
@@ -22,6 +26,7 @@
       "name": "Clinical Psychologist",
       "slug": "clinical-psychologist"
     },
+    "serviceCategories": ["individual-psychotherapy"],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860209/tinywow_Therapist_Website_Photo-12_81866316_iu0htb.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691423/Afnan_Tahmim_Adrita_nacr1s.png",
     "price": {
@@ -38,6 +43,7 @@
       "name": "Clinical Psychologist",
       "slug": "clinical-psychologist"
     },
+    "serviceCategories": ["individual-psychotherapy"],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860181/tinywow_Therapist_Website_Photo-06_81866316_xnjfur.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691423/Ashiqur_Rahamn_jeyc1f.png",
     "price": {
@@ -54,6 +60,10 @@
       "name": "Asst Clinical Psychologist",
       "slug": "asst-clinical-psychologist"
     },
+    "serviceCategories": [
+      "individual-psychotherapy",
+      "couple-&-family-therapy"
+    ],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860196/tinywow_Therapist_Website_Photo-08_81866316_drfol5.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691423/Fairuz_Hossain_Tamanna_niyif3.png",
     "price": {
@@ -70,6 +80,10 @@
       "name": "Child Psychologist",
       "slug": "clinical-psychologist"
     },
+    "serviceCategories": [
+      "individual-psychotherapy",
+      "psychological-assessment"
+    ],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860150/tinywow_Therapist_Website_Photo-05_81866316_csfmho.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691423/Fayaza_Ahmed_l5mkly.png",
     "price": {
@@ -86,6 +100,10 @@
       "name": "Clinical Psychologist",
       "slug": "clinical-psychologist"
     },
+    "serviceCategories": [
+      "individual-psychotherapy",
+      "couple-&-family-therapy"
+    ],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860108/tinywow_Therapist_Website_Photo-03_81866316_pn8gy2.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691423/husnay_ara_Begum_phxnwq.png",
     "price": {
@@ -102,6 +120,7 @@
       "name": "Asst Clinical Psychologist",
       "slug": "asst-clinical-psychologist"
     },
+    "serviceCategories": ["individual-psychotherapy"],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860202/tinywow_Therapist_Website_Photo-11_81866316_f6vfim.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691424/Labim_Maliat_i9vmhp.png",
     "price": {
@@ -118,6 +137,7 @@
       "name": "Clinical Psychologist",
       "slug": "clinical-psychologist"
     },
+    "serviceCategories": ["individual-psychotherapy"],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860190/tinywow_Therapist_Website_Photo-07_81866316_b8hgub.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691424/Marzia_Al_Hakeem_aoxzny.png",
     "price": {
@@ -134,6 +154,7 @@
       "name": "Asst Clinical Psychologist",
       "slug": "asst-clinical-psychologist"
     },
+    "serviceCategories": ["individual-psychotherapy"],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860215/tinywow_Therapist_Website_Photo-17_81866316_t6i8mc.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691425/Rojoni_uj7mcp.png",
     "price": {
@@ -150,6 +171,10 @@
       "name": "MBBS, FCPS (Psychiatry)",
       "slug": null
     },
+    "serviceCategories": [
+      "individual-psychotherapy",
+      "psychiatric-consultations"
+    ],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860212/tinywow_Therapist_Website_Photo-15_81866316_mr8vjm.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691424/Rubina_Hossain_nhrhbc.png",
     "price": {
@@ -166,6 +191,10 @@
       "name": "Clinical Psychologist",
       "slug": "clinical-psychologist"
     },
+    "serviceCategories": [
+      "individual-psychotherapy",
+      "couple-&-family-therapy"
+    ],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860096/tinywow_Therapist_Website_Photo-02_81866316_tk2pjx.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691425/Rubina_Jahan_iisams.png",
     "price": {
@@ -182,6 +211,7 @@
       "name": "Asst Clinical Psychologist",
       "slug": "asst-clinical-psychologist"
     },
+    "serviceCategories": ["individual-psychotherapy"],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860220/tinywow_Therapist_Website_Photo-18_81866316_enjyoz.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691425/Sowmic_Tabassum_Kotha_ddju8u.png",
     "price": {
@@ -198,6 +228,7 @@
       "name": "Asst Clinical Psychologist",
       "slug": "asst-clinical-psychologist"
     },
+    "serviceCategories": ["individual-psychotherapy"],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860195/tinywow_Therapist_Website_Photo-09_81866316_havu6k.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691424/tasnim_Rahman_Nira_vwel9n.png",
     "price": {
@@ -214,6 +245,7 @@
       "name": "Asst Clinical Psychologist",
       "slug": "asst-clinical-psychologist"
     },
+    "serviceCategories": ["individual-psychotherapy"],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860204/tinywow_Therapist_Website_Photo-10_81866316_tre99f.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691426/Zayeed_Bin_Alam_lvrwxp.png",
     "price": {
@@ -230,6 +262,7 @@
       "name": "Clinical Psychologist",
       "slug": "clinical-psychologist"
     },
+    "serviceCategories": ["individual-psychotherapy"],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860129/tinywow_Therapist_Website_Photo-04_81866316_nkrm6u.webp",
     "serviceImage": "https://res.cloudinary.com/tccasstes/image/upload/v1750691426/Zohra_Parveen_hyqfp4.png",
     "price": {
@@ -246,6 +279,7 @@
       "name": "Asst Clinical Psychologist",
       "slug": "asst-clinical-psychologist"
     },
+    "serviceCategories": ["individual-psychotherapy"],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860211/tinywow_Therapist_Website_Photo-13_81866316_sq6cal.webp",
     "serviceImage": null,
     "price": {
@@ -262,6 +296,7 @@
       "name": "Asst Clinical Psychologist",
       "slug": "asst-clinical-psychologist"
     },
+    "serviceCategories": ["individual-psychotherapy"],
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860222/tinywow_Therapist_Website_Photo-16_81866316_fd7gvc.webp",
     "serviceImage": null,
     "price": {
@@ -276,8 +311,13 @@
     "name": "Dr. Sumaiya Bente Jalil",
     "specialty": {
       "name": "MBBS,MD (Child & Adolescent Psychiatry)",
-      "slug": "child-&-adolescent-psychiatry"
+      "slug": null
     },
+    "serviceCategory": [
+      "individual-psychotherapy",
+      "psychiatric-consultations"
+    ],
+
     "avatar": "https://res.cloudinary.com/tccasstes/image/upload/v1750860207/tinywow_Therapist_Website_Photo-14_81866316_fajmda.webp",
     "serviceImage": null,
     "price": {

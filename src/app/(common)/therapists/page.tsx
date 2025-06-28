@@ -17,7 +17,6 @@ const TherapistPage = async ({ searchParams, }: ITherapistPageProps) => {
   const therapists = await getTherapists(category?.category as string);
   return (
     <div className="min-h-screen ">
-      {/* Enhanced Header with Gradient */}
       <div className="relative pt-24 md:pt-[200px] bg-[#E5EEFF] md:pb-[84px]  overflow-hidden">
         <div className="relative z-10 max-w-full w-[1260px] md:pb-0 pb-[40px] md:px-0 px-4 mx-auto text-center">
           <h1 className="text-3xl md:text-[54px] font-bold text-secondary md:mb-4 mb-1 leading-tight">
