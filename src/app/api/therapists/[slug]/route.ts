@@ -8,7 +8,6 @@ export async function GET(
   req: Request,
   { params }: { params: Promise<{ slug: string }> }
 ) {
-  // Await params before accessing its properties
   const { slug } = await params;
 
   const filePath = path.join(process.cwd(), "public", "data", "therapist.json");
@@ -27,7 +26,7 @@ export async function GET(
       data: filtered,
       count: filtered.length,
       success: true,
-      message: "Therapists data retrieved successfully",
+      message: "Therapists data fetch successfully",
     });
   } catch (err) {
     return NextResponse.json(
