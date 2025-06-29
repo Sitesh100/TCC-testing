@@ -23,11 +23,11 @@ const TestPage = () => {
                 service_name: "Therapy Session",
                 service_provider_name: "Dr. John Doe"
             },
-            booking_status: "pending",
-            payment_status: "pending",
+            booking_status: "pending", //default
+            payment_status: "pending", //default
             booking_amount: {
                 base_fee: 2300,
-                discount: 0,
+                discount: 0, 
                 tax: 0,
                 total: 4600
             },
