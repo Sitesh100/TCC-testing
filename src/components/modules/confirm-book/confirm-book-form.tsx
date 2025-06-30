@@ -11,12 +11,13 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { cn } from '@/lib/utils';
 import { CalendarIcon } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
-
 import { format } from "date-fns"
 import { useEffect } from 'react';
-
+import { useRouter } from 'next/navigation';
 
 export const ConfirmBookForm = () => {
+  const router = useRouter();
+  
   const form = useForm<ConfirmBookFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -41,7 +42,12 @@ export const ConfirmBookForm = () => {
 
   const onSubmit = (values: ConfirmBookFormValues) => {
     console.log('Form submitted:', values);
-
+    
+    // Store form data in sessionStorage
+    sessionStorage.setItem('bookingFormData', JSON.stringify(values));
+    
+    // Navigate to test page
+    router.push('/test-page');
   };
 
    // Service options for the dropdown
@@ -174,7 +180,6 @@ export const ConfirmBookForm = () => {
                       />
                     </PopoverContent>
                   </Popover>
-
 
                   <FormMessage />
                 </FormItem>
