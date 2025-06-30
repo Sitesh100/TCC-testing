@@ -160,7 +160,7 @@ const TccSSTPage = () => {
 
         <div className="mb-8 md:mb-16">
           <div className="flex border-t md:px-20 border-t-black flex-col md:flex-row items-center py-3.5 md:py-7 justify-between gap-4 md:gap-8">
-            <div className="md:text-left text-center  max-w-full w-[286px]">
+            <div className="md:text-left text-center  max-w-full w-[276px]">
               <h3 className="text-2xl font-semibold mb-3.5 md:mb-5 md:leading-8  text-black  transition-colors">
                 Online Single Session Therapy
               </h3>
@@ -181,10 +181,10 @@ const TccSSTPage = () => {
           <div className="flex border-t md:px-20 border-t-black flex-col md:flex-row items-center py-3.5 md:py-7 justify-between gap-4 md:gap-8">
             <div className="md:text-left text-center  max-w-full w-[286px]">
               <h3 className="text-2xl font-semibold mb-3.5 md:mb-5 md:leading-8  text-black  transition-colors">
-                Online Single Session Therapy
+                Walk-in Single Session Therapy
               </h3>
               <p className="text-[18px] text-gray-600">
-                Join from the comfort of your home
+                No appointment? No problem! Simply walk in or schedule a session at your convenience
               </p>
             </div>
 

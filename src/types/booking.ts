@@ -44,3 +44,19 @@ export type TBooking = {
   createdAt: Date;
   updatedAt: Date;
 };
+
+export type TConfusionFormValues = {
+  name: string;
+  mobile: number;
+  problem: string;
+};
+
+export type TOrgForm = {
+  first_name: string;
+  last_name: string;
+  job_title: string;
+  company_name: string;
+  number_of_employee: number;
+  work_email: string;
+  mobile_number: number;
+};

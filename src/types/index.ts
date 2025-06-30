@@ -3,6 +3,7 @@ export type TService = {
   desc: string;
   bgColor: string;
 };
+
 export type TOrganizationalService = {
   title: string;
   bgColor: string;
@@ -28,19 +29,39 @@ export type ICategory = {
   slug: string;
 };
 
-// Define the Therapist interface
 export interface Therapist {
   id: number;
   name: string;
   title: string;
-  // subTitle: string;
   specialty: string;
   image: string;
+  serviceImage?: string; 
   price: string;
   rating: string;
   category: ICategory;
   experience: string;
-  location: string;
-  reviews: number;
-  totalReviews: number;
+  location?: string;
+  reviews?: number;
+  totalReviews?: number;
+  time?: string;
 }
+
+
+export interface TherapistApiResponse {
+  id: number;
+  name: string;
+  specialty: {
+    name: string;
+    slug: string;
+  };
+  serviceCategories: string[];
+  avatar: string;
+  serviceImage: string;
+  price: {
+    min: number;
+    max: number | null;
+  };
+  time: string;
+  experience: string;
+}
+
