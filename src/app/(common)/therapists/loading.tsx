@@ -1,4 +1,3 @@
-// app/(common)/therapists/loading.tsx
 import React from 'react';
 
 const Loading = () => {

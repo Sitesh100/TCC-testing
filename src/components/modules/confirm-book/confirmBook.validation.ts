@@ -3,7 +3,9 @@ import { z } from "zod";
 export const formSchema = z.object({
   numberOfSessions: z.string().min(1, "Number of sessions is required"),
   type: z.enum(["ONLINE", "OFFLINE"]),
-  date: z.string().min(1, "Date is required"),
+  date: z.date({
+    required_error: "Date is required",
+  }),
   timeSlot: z.string().min(1, "Time slot is required"),
   yourName: z.string().min(1, "Name is required"),
   mobile: z.string().min(1, "Mobile number is required"),
