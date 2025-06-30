@@ -21,8 +21,8 @@ export const ConfirmBookForm = () => {
     resolver: zodResolver(formSchema),
     defaultValues: {
       numberOfSessions: "",
-      type: "ONLINE",
-      date: "",
+      type: undefined,
+      date: new Date(),
       timeSlot: "",
       yourName: "",
       mobile: "",
@@ -34,27 +34,28 @@ export const ConfirmBookForm = () => {
       email: "",
       service: "",
       providerName: "",
-      feePerSession: "2300",
+      feePerSession: "",
       promoCode: "",
     },
   });
 
   const onSubmit = (values: ConfirmBookFormValues) => {
+
     console.log('Form submitted:', values);
 
   };
 
-   // Service options for the dropdown
+  // Service options for the dropdown
   const serviceOptions = [
     {
       value: "Psychological Assessment",
       label: "Psychological Assessment (10500-14000 Taka)",
-      fee: "10500-14000 Taka" 
+      fee: "10500-14000 Taka"
     },
     {
       value: "Individual Psychotherapy",
       label: "Individual Psychotherapy (2000-7000 Taka)",
-      fee: "2000-7000 Taka" 
+      fee: "2000-7000 Taka"
     },
     {
       value: "Couple & Family therapy",
@@ -64,12 +65,12 @@ export const ConfirmBookForm = () => {
     {
       value: "Single Session Therapy (SST)",
       label: "Single Session Therapy (SST) (4000-5500 Taka)",
-      fee: "4000-5500 Taka" 
+      fee: "4000-5500 Taka"
     },
     {
       value: "Psychiatric Consultations",
       label: "Psychiatric Consultations (2300-2500 Taka)",
-      fee: "2300-2500 Taka" 
+      fee: "2300-2500 Taka"
     }
   ];
 
@@ -100,14 +101,16 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     NUMBER OF SESSION
                   </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="WRITE NUMBER OF SESSIONS"
-                      className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <FormControl>
+                      <Input
+                        placeholder="WRITE NUMBER OF SESSIONS"
+                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -121,18 +124,20 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase">
                     TYPE
                   </FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
-                        <SelectValue placeholder="Select type" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="ONLINE">ONLINE</SelectItem>
-                      <SelectItem value="OFFLINE">OFFLINE</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
+                          <SelectValue placeholder="Select type" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="ONLINE">ONLINE</SelectItem>
+                        <SelectItem value="OFFLINE">OFFLINE</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -147,36 +152,38 @@ export const ConfirmBookForm = () => {
                     CHOOSE A DATE
                   </FormLabel>
 
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <FormControl>
-                        <Button
-                          variant={"outline"}
-                          className={cn(
-                            "px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black",
-                            !field.value && "text-muted-foreground"
-                          )}
-                        >
-                          {field.value ? (
-                            format(field.value, "PPP")
-                          ) : (
-                            <span>Pick a date</span>
-                          )}
-                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                        </Button>
-                      </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        onSelect={field.onChange}
-                        captionLayout="dropdown"
-                      />
-                    </PopoverContent>
-                  </Popover>
+                  <div>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button
+                            variant={"outline"}
+                            className={cn(
+                              "px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black",
+                              !field.value && "text-muted-foreground"
+                            )}
+                          >
+                            {field.value ? (
+                              format(field.value, "PPP")
+                            ) : (
+                              <span>Pick a date</span>
+                            )}
+                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          onSelect={field.onChange}
+                          captionLayout="dropdown"
+                        />
+                      </PopoverContent>
+                    </Popover>
 
 
-                  <FormMessage />
+                    <FormMessage />
+                  </div>
                 </FormItem>
               )}
             />
@@ -190,23 +197,25 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     CHOOSE A TIME SLOT
                   </FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[50px] border-black">
-                        <SelectValue placeholder="Select time slot" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="9:00-10:00">9:00 AM - 10:00 AM</SelectItem>
-                      <SelectItem value="10:00-11:00">10:00 AM - 11:00 AM</SelectItem>
-                      <SelectItem value="11:00-12:00">11:00 AM - 12:00 PM</SelectItem>
-                      <SelectItem value="2:00-3:00">2:00 PM - 3:00 PM</SelectItem>
-                      <SelectItem value="3:00-4:00">3:00 PM - 4:00 PM</SelectItem>
-                      <SelectItem value="4:00-5:00">4:00 PM - 5:00 PM</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <div>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[50px] border-black">
+                          <SelectValue placeholder="Select time slot" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="9:00-10:00">9:00 AM - 10:00 AM</SelectItem>
+                        <SelectItem value="10:00-11:00">10:00 AM - 11:00 AM</SelectItem>
+                        <SelectItem value="11:00-12:00">11:00 AM - 12:00 PM</SelectItem>
+                        <SelectItem value="2:00-3:00">2:00 PM - 3:00 PM</SelectItem>
+                        <SelectItem value="3:00-4:00">3:00 PM - 4:00 PM</SelectItem>
+                        <SelectItem value="4:00-5:00">4:00 PM - 5:00 PM</SelectItem>
+                      </SelectContent>
+                    </Select>
 
-                  <FormMessage className="text-red-500 text-left" />
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -220,14 +229,16 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base md:w-[120px] font-semibold text-gray-700 uppercase leading-tight">
                     YOUR NAME *
                   </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="WRITE YOUR NAME"
-                      className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <FormControl>
+                      <Input
+                        placeholder="WRITE YOUR NAME"
+                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -241,14 +252,16 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     MOBILE *
                   </FormLabel>
-                  <FormControl>
-                    <PhoneInput
-                      className=" rounded-[8px] border w-full md:w-[348px] bg-white  border-black"
-                      defaultCountry="BD"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <FormControl>
+                      <PhoneInput
+                        className=" rounded-[8px] border w-full md:w-[348px] bg-white  border-black"
+                        defaultCountry="BD"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -262,24 +275,26 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="textbaseg w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     DISTRICT *
                   </FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
-                        <SelectValue placeholder="SELECT DISTRICT" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="Dhaka">Dhaka</SelectItem>
-                      <SelectItem value="Chittagong">Chittagong</SelectItem>
-                      <SelectItem value="Sylhet">Sylhet</SelectItem>
-                      <SelectItem value="Rajshahi">Rajshahi</SelectItem>
-                      <SelectItem value="Khulna">Khulna</SelectItem>
-                      <SelectItem value="Barisal">Barisal</SelectItem>
-                      <SelectItem value="Rangpur">Rangpur</SelectItem>
-                      <SelectItem value="Mymensingh">Mymensingh</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
+                          <SelectValue placeholder="SELECT DISTRICT" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="Dhaka">Dhaka</SelectItem>
+                        <SelectItem value="Chittagong">Chittagong</SelectItem>
+                        <SelectItem value="Sylhet">Sylhet</SelectItem>
+                        <SelectItem value="Rajshahi">Rajshahi</SelectItem>
+                        <SelectItem value="Khulna">Khulna</SelectItem>
+                        <SelectItem value="Barisal">Barisal</SelectItem>
+                        <SelectItem value="Rangpur">Rangpur</SelectItem>
+                        <SelectItem value="Mymensingh">Mymensingh</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -293,15 +308,17 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="textbaseg w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     AGE *
                   </FormLabel>
-                  <FormControl>
-                    <Input
-                      type="text"
-                      placeholder="YOUR AGE"
-                      className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <FormControl>
+                      <Input
+                        type="text"
+                        placeholder="YOUR AGE"
+                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -315,19 +332,21 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="textbaseg w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     GENDER *
                   </FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
-                        <SelectValue placeholder="SELECT GENDER" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="Male">Male</SelectItem>
-                      <SelectItem value="Female">Female</SelectItem>
-                      <SelectItem value="Other">Other</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
+                          <SelectValue placeholder="SELECT GENDER" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="Male">Male</SelectItem>
+                        <SelectItem value="Female">Female</SelectItem>
+                        <SelectItem value="Other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -341,14 +360,16 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     PROFESSION (OPTIONAL)
                   </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="ENTER YOUR PROFESSION"
-                      className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <FormControl>
+                      <Input
+                        placeholder="ENTER YOUR PROFESSION"
+                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -362,14 +383,16 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     INSTITUTION (OPTIONAL)
                   </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="ENTER YOUR INSTITUTION NAME"
-                      className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <FormControl>
+                      <Input
+                        placeholder="ENTER YOUR INSTITUTION NAME"
+                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -383,15 +406,17 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     EMAIL
                   </FormLabel>
-                  <FormControl>
-                    <Input
-                      type="email"
-                      placeholder="ENTER EMAIL ADDRESS"
-                      className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <FormControl>
+                      <Input
+                        type="email"
+                        placeholder="ENTER EMAIL ADDRESS"
+                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -408,21 +433,23 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     SERVICE
                   </FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
-                        <SelectValue placeholder="SELECT SERVICE" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {serviceOptions.map((option) => (
-                        <SelectItem key={option.value} value={option.value}>
-                          {option.value}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
+                          <SelectValue placeholder="SELECT SERVICE" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {serviceOptions.map((option) => (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.value}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -436,14 +463,16 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     PROVIDER NAME
                   </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="PROVIDER NAME"
-                      className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <FormControl>
+                      <Input
+                        placeholder="PROVIDER NAME"
+                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -457,14 +486,16 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     FEE PER SESSION
                   </FormLabel>
-                  <FormControl>
-                    <Input
-                      className="md:px-4 md:py-2 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
-                      {...field}
-                      readOnly
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <FormControl>
+                      <Input
+                        className="md:px-4 md:py-2 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        {...field}
+                        readOnly
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -478,13 +509,15 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     PROMO CODE
                   </FormLabel>
-                  <FormControl>
-                    <Input
-                      className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-left" />
+                  <div>
+                    <FormControl>
+                      <Input
+                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
