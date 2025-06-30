@@ -12,11 +12,10 @@ import { cn } from '@/lib/utils';
 import { CalendarIcon } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 import { format } from "date-fns"
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 export const ConfirmBookForm = () => {
-  const router = useRouter();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   
   const form = useForm<ConfirmBookFormValues>({
     resolver: zodResolver(formSchema),
@@ -40,15 +39,86 @@ export const ConfirmBookForm = () => {
     },
   });
 
-  const onSubmit = (values: ConfirmBookFormValues) => {
+  
+  const extractBaseFee = (feeString: string): number => {
+  
+    const match = feeString.match(/(\d+)(?:-\d+)?/);
+    return match ? parseInt(match[1]) : 2300;
+  };
 
+  const parseTimeSlot = (timeSlot: string, date: Date): Date => {
+    const [startTime] = timeSlot.split('-');
+    const [hours, minutes] = startTime.split(':');
+    const bookingDate = new Date(date);
+    bookingDate.setHours(parseInt(hours), parseInt(minutes || '0'), 0, 0);
+    return bookingDate;
+  };
+
+  const onSubmit = async (values: ConfirmBookFormValues) => {
     console.log('Form submitted:', values);
     
-    // Store form data in sessionStorage
-    sessionStorage.setItem('bookingFormData', JSON.stringify(values));
+    setIsSubmitting(true);
     
-    // Navigate to test page
-    router.push('/test-page');
+    try {
+      const baseFee = extractBaseFee(values.feePerSession);
+      const numberOfSessions = parseInt(values.numberOfSessions);
+      const totalAmount = baseFee * numberOfSessions;
+
+      const booking = {
+        number_of_session: numberOfSessions,
+        booking_type: values.type?.toLowerCase(),
+        booking_date: values.date.toString(), 
+        booking_time: parseTimeSlot(values.timeSlot, values.date).toString(), 
+        user: {
+          name: values.yourName,
+          age: parseInt(values.age),
+          gender: values.gender?.toLowerCase(),
+          profession: values.profession || "",
+          institution: values.institution || ""
+        },
+        mobile: values.mobile,
+        district: values.district,
+        email: values.email || "",
+        service: {
+          service_name: values.service,
+          service_provider_name: values.providerName
+        },
+        booking_status: "pending",
+        payment_status: "pending",
+        booking_amount: {
+          base_fee: baseFee,
+          discount: 0, 
+          tax: 0,
+          total: totalAmount
+        },
+        isDeleted: false,
+        createdAt: new Date().toString(), 
+        updatedAt: new Date().toString()  
+      };
+
+      console.log("Booking payload:", booking);
+
+      const res = await fetch("/api/mail", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(booking)
+      });
+
+      const result = await res.json();
+      
+      if (res.ok) {
+        alert("✅ Booking submitted successfully!");
+        form.reset(); 
+      } else {
+        console.error("API Error:", result);
+        alert("❌ Failed to submit booking: " + (result.error || 'Unknown error'));
+      }
+    } catch (error) {
+      console.error("Error submitting booking:", error);
+      alert("❌ An error occurred while submitting the booking. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // Service options for the dropdown
@@ -94,7 +164,7 @@ export const ConfirmBookForm = () => {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 md:pace-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 md:space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
           {/* Left Column */}
           <div className="space-y-3 md:space-y-6 bg-[#F9F3FF] rounded-md md:px-6 px-3 py-5 md:py-10">
@@ -157,8 +227,7 @@ export const ConfirmBookForm = () => {
                   <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase">
                     CHOOSE A DATE
                   </FormLabel>
-
-               
+                  <div>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
@@ -181,13 +250,14 @@ export const ConfirmBookForm = () => {
                       <PopoverContent className="w-auto p-0" align="start">
                         <Calendar
                           mode="single"
+                          selected={field.value}
                           onSelect={field.onChange}
                           captionLayout="dropdown"
                         />
                       </PopoverContent>
                     </Popover>
-
-                  <FormMessage />
+                    <FormMessage className="text-red-500 text-left" />
+                  </div>
                 </FormItem>
               )}
             />
@@ -217,7 +287,6 @@ export const ConfirmBookForm = () => {
                         <SelectItem value="4:00-5:00">4:00 PM - 5:00 PM</SelectItem>
                       </SelectContent>
                     </Select>
-
                     <FormMessage className="text-red-500 text-left" />
                   </div>
                 </FormItem>
@@ -276,7 +345,7 @@ export const ConfirmBookForm = () => {
               name="district"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="textbaseg w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     DISTRICT *
                   </FormLabel>
                   <div>
@@ -309,7 +378,7 @@ export const ConfirmBookForm = () => {
               name="age"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="textbaseg w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     AGE *
                   </FormLabel>
                   <div>
@@ -333,7 +402,7 @@ export const ConfirmBookForm = () => {
               name="gender"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="textbaseg w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     GENDER *
                   </FormLabel>
                   <div>
@@ -530,9 +599,10 @@ export const ConfirmBookForm = () => {
             <div className="pt-4">
               <Button
                 type="submit"
-                className="w-full bg-yellow-400 text-md hover:bg-yellow-500 text-black font-semibold py-4 px-6 rounded-md transition duration-200"
+                disabled={isSubmitting}
+                className="w-full bg-yellow-400 text-md hover:bg-yellow-500 text-black font-semibold py-4 px-6 rounded-md transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                CONFIRM BOOKING
+                {isSubmitting ? "SUBMITTING..." : "CONFIRM BOOKING"}
               </Button>
             </div>
           </div>
