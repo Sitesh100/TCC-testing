@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const formSchema = z.object({
   numberOfSessions: z.string().min(1, "Number of sessions is required"),
-  type: z.enum(["ONLINE", "OFFLINE"]),
+  type: z.enum(["online", "offline"]),
   date: z.date({
     required_error: "Date is required",
   }),

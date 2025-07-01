@@ -60,9 +60,9 @@ export const bookingConfirmationEmail = (booking: TBooking) => {
           <p><span class="label">Choose a Date:</span> ${new Date(
             booking.booking_date
           ).toLocaleDateString()}</p>
-          <p><span class="label">Choose a Time Slot:</span> ${new Date(
+          <p><span class="label">Choose a Time Slot:</span> ${
             booking.booking_time
-          ).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>
+          }</p>
           <p><span class="label">Your Name:</span> ${booking.user.name}</p>
           <p><span class="label">Mobile:</span> ${booking.mobile}</p>
           <p><span class="label">District:</span> ${booking.district}</p>
@@ -86,10 +86,8 @@ export const bookingConfirmationEmail = (booking: TBooking) => {
           <p><span class="label">Provider Name:</span> ${
             booking.service.service_provider_name
           }</p>
-          <p><span class="label">Fee per Session:</span> ₹${
-            booking.booking_amount.base_fee
-          }</p>
-          <p><span class="label">Total Amount:</span> ₹${
+         
+          <p><span class="label">Total Amount Range:</span> ${
             booking.booking_amount.total
           }</p>
         </div>

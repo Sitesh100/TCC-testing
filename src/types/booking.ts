@@ -26,7 +26,7 @@ export type TBooking = {
   number_of_session: number;
   booking_type: TBookingType;
   booking_date: Date;
-  booking_time: Date;
+  booking_time: string;
   user: TUser;
   mobile: string;
   district: string;
@@ -35,14 +35,14 @@ export type TBooking = {
   booking_status: TBookingStatus;
   payment_status: TPaymentStatus;
   booking_amount: {
-    base_fee: number;
+    base_fee: string;
     discount?: number;
     tax?: number;
-    total: number;
+    total: string;
   };
-  isDeleted: boolean;
-  createdAt: Date;
-  updatedAt: Date;
+  isDeleted?: boolean;
+  createdAt?: Date;
+  updatedAt?: Date;
 };
 
 export type TConfusionFormValues = {

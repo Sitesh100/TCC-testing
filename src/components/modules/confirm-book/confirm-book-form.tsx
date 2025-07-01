@@ -13,10 +13,11 @@ import { CalendarIcon } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 import { format } from "date-fns"
 import { useEffect, useState } from 'react';
+import { TBooking, TBookingType, TGender } from '@/types/booking';
 
 export const ConfirmBookForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  
+
   const form = useForm<ConfirmBookFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -39,40 +40,28 @@ export const ConfirmBookForm = () => {
     },
   });
 
-  
-  const extractBaseFee = (feeString: string): number => {
-  
-    const match = feeString.match(/(\d+)(?:-\d+)?/);
-    return match ? parseInt(match[1]) : 2300;
-  };
 
-  const parseTimeSlot = (timeSlot: string, date: Date): Date => {
-    const [startTime] = timeSlot.split('-');
-    const [hours, minutes] = startTime.split(':');
-    const bookingDate = new Date(date);
-    bookingDate.setHours(parseInt(hours), parseInt(minutes || '0'), 0, 0);
-    return bookingDate;
-  };
+
 
   const onSubmit = async (values: ConfirmBookFormValues) => {
     console.log('Form submitted:', values);
-    
-    setIsSubmitting(true);
-    
-    try {
-      const baseFee = extractBaseFee(values.feePerSession);
-      const numberOfSessions = parseInt(values.numberOfSessions);
-      const totalAmount = baseFee * numberOfSessions;
 
-      const booking = {
-        number_of_session: numberOfSessions,
-        booking_type: values.type?.toLowerCase(),
-        booking_date: values.date.toString(), 
-        booking_time: parseTimeSlot(values.timeSlot, values.date).toString(), 
+    setIsSubmitting(true);
+
+    try {
+
+      const numberOfSessions = parseInt(values.numberOfSessions);
+
+
+      const booking: TBooking = {
+        number_of_session: Number(numberOfSessions),
+        booking_type: values.type?.toLowerCase() as TBookingType,
+        booking_date: values.date,
+        booking_time: values.timeSlot,
         user: {
           name: values.yourName,
           age: parseInt(values.age),
-          gender: values.gender?.toLowerCase(),
+          gender: values.gender as TGender,
           profession: values.profession || "",
           institution: values.institution || ""
         },
@@ -86,14 +75,15 @@ export const ConfirmBookForm = () => {
         booking_status: "pending",
         payment_status: "pending",
         booking_amount: {
-          base_fee: baseFee,
-          discount: 0, 
+          base_fee: values.feePerSession,
+          discount: 0,
           tax: 0,
-          total: totalAmount
+          total: values.feePerSession
         },
-        isDeleted: false,
-        createdAt: new Date().toString(), 
-        updatedAt: new Date().toString()  
+
+
+
+
       };
 
       console.log("Booking payload:", booking);
@@ -101,14 +91,15 @@ export const ConfirmBookForm = () => {
       const res = await fetch("/api/mail", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(booking)
+        body: JSON.stringify({ ...booking, formType: "booking", })
       });
 
       const result = await res.json();
-      
+      console.log(result)
+
       if (res.ok) {
         alert("✅ Booking submitted successfully!");
-        form.reset(); 
+        form.reset();
       } else {
         console.error("API Error:", result);
         alert("❌ Failed to submit booking: " + (result.error || 'Unknown error'));
@@ -208,8 +199,8 @@ export const ConfirmBookForm = () => {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="ONLINE">ONLINE</SelectItem>
-                        <SelectItem value="OFFLINE">OFFLINE</SelectItem>
+                        <SelectItem value="online">ONLINE</SelectItem>
+                        <SelectItem value="offline">OFFLINE</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage className="text-red-500 text-left" />
@@ -413,9 +404,9 @@ export const ConfirmBookForm = () => {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="Male">Male</SelectItem>
-                        <SelectItem value="Female">Female</SelectItem>
-                        <SelectItem value="Other">Other</SelectItem>
+                        <SelectItem value="male">Male</SelectItem>
+                        <SelectItem value="female">Female</SelectItem>
+                        <SelectItem value="other">Other</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage className="text-red-500 text-left" />
