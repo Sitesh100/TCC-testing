@@ -6,12 +6,11 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { confusionFormSchema, ConfusionFormValues } from './confusion.validation';
+import { useState } from 'react';
 
-interface ConfusionFormProps {
-  onSubmit: (values: ConfusionFormValues) => void;
-}
+export const ConfusionForm = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-export const ConfusionForm = ({ onSubmit }: ConfusionFormProps) => {
   const form = useForm<ConfusionFormValues>({
     resolver: zodResolver(confusionFormSchema),
     defaultValues: {
@@ -20,6 +19,36 @@ export const ConfusionForm = ({ onSubmit }: ConfusionFormProps) => {
       problem: ''
     },
   });
+
+  const onSubmit = async (values: ConfusionFormValues) => {
+    console.log('Form submitted:', values);
+    
+    setIsSubmitting(true);
+
+    try {
+      const res = await fetch("/api/mail", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, formType: "confusion" })
+      });
+
+      const result = await res.json();
+      console.log(result);
+
+      if (res.ok) {
+        alert("✅ Query submitted successfully!");
+        form.reset();
+      } else {
+        console.error("API Error:", result);
+        alert("❌ Failed to submit query: " + (result.error || 'Unknown error'));
+      }
+    } catch (error) {
+      console.error("Error submitting query:", error);
+      alert("❌ An error occurred while submitting your query. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <Form {...form}>
@@ -91,9 +120,10 @@ export const ConfusionForm = ({ onSubmit }: ConfusionFormProps) => {
         {/* Submit Button */}
         <Button
           type="submit"
-          className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-6 rounded-[8px] uppercase"
+          disabled={isSubmitting}
+          className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-6 rounded-[8px] uppercase disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          SUBMIT QUERY
+          {isSubmitting ? "SUBMITTING..." : "SUBMIT QUERY"}
         </Button>
       </form>
     </Form>
