@@ -2,15 +2,17 @@ import nodemailer from "nodemailer";
 
 export const sendMail = async (to: string, subject: string, html: string) => {
   const transporter = nodemailer.createTransport({
-    service: "gmail", 
+    host: "smtp-relay.brevo.com",
+    port: 587,
+    secure: false, 
     auth: {
-      user: process.env.NEXT_PRIVATE_SMTP_USER!,
-      pass: process.env.NEXT_PRIVATE_SMTP_PASS!,
+      user: 'tccbd.it@gmail.com',
+      pass: 'BabkH1EGqzS9fxOY',
     },
   });
 
   await transporter.sendMail({
-    from: `"Your Brand Name" <${process.env.EMAIL_USER}>`,
+    from: `"Your Brand Name" <${process.env.NEXT_PRIVATE_SMTP_USER}>`,
     to,
     subject,
     html,
