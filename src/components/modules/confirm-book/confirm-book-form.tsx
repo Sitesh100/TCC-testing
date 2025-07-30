@@ -14,6 +14,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { format } from "date-fns"
 import { useEffect, useState } from 'react';
 import { TBooking, TBookingType, TGender } from '@/types/booking';
+import therapistData from '../../../../public/data/therapist.json';
 
 export const ConfirmBookForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -40,18 +41,13 @@ export const ConfirmBookForm = () => {
     },
   });
 
-
-
-
   const onSubmit = async (values: ConfirmBookFormValues) => {
     console.log('Form submitted:', values);
 
     setIsSubmitting(true);
 
     try {
-
       const numberOfSessions = parseInt(values.numberOfSessions);
-
 
       const booking: TBooking = {
         number_of_session: Number(numberOfSessions),
@@ -80,10 +76,6 @@ export const ConfirmBookForm = () => {
           tax: 0,
           total: values.feePerSession
         },
-
-
-
-
       };
 
       console.log("Booking payload:", booking);
@@ -141,7 +133,7 @@ export const ConfirmBookForm = () => {
     }
   ];
 
-  // Watch the service field to update feePerSession
+  
   const selectedService = form.watch("service");
 
   useEffect(() => {
@@ -150,8 +142,34 @@ export const ConfirmBookForm = () => {
       if (selectedOption) {
         form.setValue("feePerSession", selectedOption.fee);
       }
+      // Reset provider name when service changes
+      form.setValue("providerName", "");
     }
   }, [selectedService, form]);
+
+  // Filter therapists based on selected service
+  const getFilteredTherapists = () => {
+    if (!selectedService) return therapistData;
+
+    
+    const serviceMapping: { [key: string]: string[] } = {
+      "Psychological Assessment": ["psychological-assessment"],
+      "Individual Psychotherapy": ["individual-psychotherapy"],
+      "Couple & Family therapy": ["couple-&-family-therapy"],
+      "Single Session Therapy (SST)": ["individual-psychotherapy"], 
+      "Psychiatric Consultations": ["psychiatric-consultations"]
+    };
+
+    const serviceCategoriesForSelected = serviceMapping[selectedService] || [];
+    
+    return therapistData.filter(therapist => {
+      
+      const categories = therapist.serviceCategories || therapist.serviceCategory || [];
+      return serviceCategoriesForSelected.some(category => 
+        categories.includes(category)
+      );
+    });
+  };
 
   return (
     <Form {...form}>
@@ -518,7 +536,7 @@ export const ConfirmBookForm = () => {
               )}
             />
 
-            {/* Provider Name */}
+            {/* Provider Name - Now a dropdown with filtered therapist names */}
             <FormField
               control={form.control}
               name="providerName"
@@ -528,13 +546,32 @@ export const ConfirmBookForm = () => {
                     PROVIDER NAME
                   </FormLabel>
                   <div>
-                    <FormControl>
-                      <Input
-                        placeholder="PROVIDER NAME"
-                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
-                        {...field}
-                      />
-                    </FormControl>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
+                          <SelectValue placeholder={selectedService ? "SELECT THERAPIST" : "SELECT SERVICE FIRST"} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {selectedService ? (
+                          getFilteredTherapists().length > 0 ? (
+                            getFilteredTherapists().map((therapist) => (
+                              <SelectItem key={therapist.id} value={therapist.name}>
+                                {therapist.name}
+                              </SelectItem>
+                            ))
+                          ) : (
+                            <SelectItem value="" disabled>
+                              No therapists available for this service
+                            </SelectItem>
+                          )
+                        ) : (
+                          <SelectItem value="" disabled>
+                            Please select a service first
+                          </SelectItem>
+                        )}
+                      </SelectContent>
+                    </Select>
                     <FormMessage className="text-red-500 text-left" />
                   </div>
                 </FormItem>

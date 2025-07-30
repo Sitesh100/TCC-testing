@@ -26,28 +26,28 @@ import Image from "next/image";
 
 const menuItems = [
   {
-    title: "Dashboard",
-    url: "/admin",
+    title: "dashboard",
+    url: "/admin/dashboard",
     icon: LayoutDashboard,
   },
   {
-    title: "Bookings",
-    url: "/bookings",
+    title: "bookings",
+    url: "/admin/bookings",
     icon: Calendar,
   },
   {
     title: "Team management",
-    url: "#",
+    url: "/admin/team-management",
     icon: Users,
   },
   {
     title: "Therapist Management",
-    url: "#",
+    url: "/admin/therapist-management",
     icon: UserCheck,
   },
   {
     title: "Website Management",
-    url: "#",
+    url: "/admin/website-management",
     icon: Globe,
   },
   {
