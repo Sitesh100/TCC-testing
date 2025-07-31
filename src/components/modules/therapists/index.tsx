@@ -4,6 +4,7 @@ import { Therapist } from '@/types';
 import Image from 'next/image';
 import { useState } from 'react';
 import ImagePopup from '@/components/ui/core/image-popup';
+import Link from 'next/link';
 
 const TherapistsGrid = ({ filteredTherapists }: { filteredTherapists: Therapist[] }) => {
     const [popupImage, setPopupImage] = useState<{
@@ -41,7 +42,7 @@ const TherapistsGrid = ({ filteredTherapists }: { filteredTherapists: Therapist[
                                 alt={therapist.name}
                                 fill
                                 priority
-                                className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+                                className="object-top w-full h-full transition-transform duration-300 group-hover:scale-105"
                                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             />
                         </div>
@@ -77,12 +78,13 @@ const TherapistsGrid = ({ filteredTherapists }: { filteredTherapists: Therapist[
                             </div>
 
                          
+                           
                             <div className="flex flex-col items-end gap-4">
-                                <button
+                               <Link href="confirm-book" className='w-full'> <button
                                     className="w-full bg-yellow-400 hover:bg-yellow-500 text-[15px] font-bold text-black py-[6px] px-6 rounded-[8px] transition-all duration-200 hover:shadow-md hover:scale-105 active:scale-95"
                                 >
                                     Book a Session
-                                </button>
+                                </button></Link>
                             
                                 {therapist.serviceImage && (
                                     <button
