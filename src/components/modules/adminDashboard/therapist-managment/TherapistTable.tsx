@@ -5,7 +5,6 @@ import { Eye, Edit, X, Loader2 } from "lucide-react";
 import Image from "next/image";
 import SearchBar from "./SearchBar";
 import TherapistFormModal from "./TherapistFormModal";
-// import FilterPanel from "./FilterPanel";
 
 interface Therapist {
   id: number;
@@ -228,12 +227,6 @@ function TherapistsTable() {
           experience: formData.experience
         };
 
-        // API call for add (simulated since no API exists)
-        // const response = await fetch('/api/therapists', {
-        //   method: 'POST',
-        //   headers: { 'Content-Type': 'application/json' },
-        //   body: JSON.stringify(newTherapist)
-        // });
 
         // Since there's no API, we'll simulate adding to the local state
         const simulatedResponse = {
@@ -303,16 +296,9 @@ function TherapistsTable() {
         </div>
       </div>
 
-      {/* Search and Filters */}
+      {/* Search */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* <div className="lg:col-span-1">
-          <FilterPanel 
-            therapists={therapists}
-            onFilterChange={handleFilterChange}
-            onClearFilters={clearFilters}
-            currentFilters={filters}
-          />
-        </div> */}
+       
         
         <div className="lg:col-span-3 space-y-4 w-[76vw]">
           <SearchBar 

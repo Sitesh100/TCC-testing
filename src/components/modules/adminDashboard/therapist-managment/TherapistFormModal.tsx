@@ -462,7 +462,7 @@ const TherapistFormModal = ({
                       >
                         Upload Service Image
                       </button>
-                      <p className="text-xs text-gray-500 mt-2">Shown in "View" popup, max 5MB</p>
+                      <p className="text-xs text-gray-500 mt-2">Shown in View popup, max 5MB</p>
                     </div>
                   )}
                   <input
