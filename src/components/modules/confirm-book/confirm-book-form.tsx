@@ -105,7 +105,7 @@ export const ConfirmBookForm = () => {
   };
 
   // Service options for the dropdown
-  const serviceOptions = [
+  const serviceOptions: { value: string, label: string, fee: string }[] = [
     {
       value: "Psychological Assessment",
       label: "Psychological Assessment (10500-14000 Taka)",
@@ -133,7 +133,7 @@ export const ConfirmBookForm = () => {
     }
   ];
 
-  
+
   const selectedService = form.watch("service");
 
   useEffect(() => {
@@ -151,21 +151,21 @@ export const ConfirmBookForm = () => {
   const getFilteredTherapists = () => {
     if (!selectedService) return therapistData;
 
-    
+
     const serviceMapping: { [key: string]: string[] } = {
       "Psychological Assessment": ["psychological-assessment"],
       "Individual Psychotherapy": ["individual-psychotherapy"],
       "Couple & Family therapy": ["couple-&-family-therapy"],
-      "Single Session Therapy (SST)": ["individual-psychotherapy"], 
+      "Single Session Therapy (SST)": ["individual-psychotherapy"],
       "Psychiatric Consultations": ["psychiatric-consultations"]
     };
 
     const serviceCategoriesForSelected = serviceMapping[selectedService] || [];
-    
+
     return therapistData.filter(therapist => {
-      
+
       const categories = therapist.serviceCategories || therapist.serviceCategory || [];
-      return serviceCategoriesForSelected.some(category => 
+      return serviceCategoriesForSelected.some(category =>
         categories.includes(category)
       );
     });
@@ -561,12 +561,12 @@ export const ConfirmBookForm = () => {
                               </SelectItem>
                             ))
                           ) : (
-                            <SelectItem value="" disabled>
+                            <SelectItem value="no-therapist" disabled>
                               No therapists available for this service
                             </SelectItem>
                           )
                         ) : (
-                          <SelectItem value="" disabled>
+                          <SelectItem value="no-service" disabled>
                             Please select a service first
                           </SelectItem>
                         )}
