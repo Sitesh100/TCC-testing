@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
 import { useState, useEffect } from "react";
@@ -63,6 +64,13 @@ function TherapistsTable() {
     specialty: "",
     priceRange: { min: 0, max: 10000 }
   });
+
+  // Example handler to update filters (can be expanded or passed to child components)
+  const handleFilterChange = (newFilters: Partial<FilterOptions>) => {
+    setFilters(prev => ({ ...prev, ...newFilters }));
+  };
+
+
   const [popupImage, setPopupImage] = useState<PopupImage | null>(null);
   const [editingTherapist, setEditingTherapist] = useState<Therapist | null>(null);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -71,10 +79,6 @@ function TherapistsTable() {
   useEffect(() => {
     fetchTherapists();
   }, []);
-
-  useEffect(() => {
-    filterTherapists();
-  }, [therapists, searchQuery, filters]);
 
   const fetchTherapists = async () => {
     try {
@@ -134,11 +138,18 @@ function TherapistsTable() {
     setFilteredTherapists(filtered);
   };
 
+  useEffect(() => {
+    filterTherapists();
+  }, [therapists, searchQuery, filters]);
+
+
+
+
   const handleSearch = (query: string) => {
     setSearchQuery(query);
   };
 
-  
+
 
   const handleAddTherapist = () => {
     setEditingTherapist(null);
@@ -147,7 +158,7 @@ function TherapistsTable() {
 
   const handleViewMoreClick = (therapist: Therapist, e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    
+
     if (therapist.serviceImage) {
       setPopupImage({
         src: therapist.serviceImage,
@@ -198,8 +209,8 @@ function TherapistsTable() {
         if (response.ok) {
           const result = await response.json();
           if (result.success) {
-            setTherapists(prev => 
-              prev.map(t => 
+            setTherapists(prev =>
+              prev.map(t =>
                 t.id === therapist.id ? updatedTherapist : t
               )
             );
@@ -261,10 +272,10 @@ function TherapistsTable() {
 
   const getServiceCategoriesBadges = (therapist: Therapist) => {
     const categories = therapist.serviceCategories || therapist.serviceCategory || [];
-    
+
     return categories.map((category, index) => (
-      <span 
-        key={index} 
+      <span
+        key={index}
         className="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-1 mb-1 border border-blue-200"
       >
         {category.replace(/-/g, ' ').replace(/&/g, '&').replace(/\b\w/g, l => l.toUpperCase())}
@@ -298,15 +309,15 @@ function TherapistsTable() {
 
       {/* Search */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-       
-        
+
+
         <div className="lg:col-span-3 space-y-4 w-[76vw]">
-          <SearchBar 
-            onSearch={handleSearch} 
-            searchQuery={searchQuery} 
+          <SearchBar
+            onSearch={handleSearch}
+            searchQuery={searchQuery}
             onAddTherapist={handleAddTherapist}
           />
-          
+
           {/* Table Container */}
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
             <div className="overflow-x-auto">
@@ -340,8 +351,8 @@ function TherapistsTable() {
                   {filteredTherapists.map((therapist) => (
                     <tr key={therapist.id} className="hover:bg-gray-50 transition-colors duration-150">
                       <td className="px-4 py-4 whitespace-nowrap">
-                        <Image 
-                          src={therapist.avatar} 
+                        <Image
+                          src={therapist.avatar}
                           alt={therapist.name}
                           width={48}
                           height={48}
@@ -372,11 +383,10 @@ function TherapistsTable() {
                           <button
                             onClick={(e) => handleViewMoreClick(therapist, e)}
                             disabled={!therapist.serviceImage}
-                            className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium transition-all duration-200 ${
-                              therapist.serviceImage 
-                                ? 'bg-green-100 text-green-700 hover:bg-green-200 border border-green-300' 
-                                : 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-300'
-                            }`}
+                            className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium transition-all duration-200 ${therapist.serviceImage
+                              ? 'bg-green-100 text-green-700 hover:bg-green-200 border border-green-300'
+                              : 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-300'
+                              }`}
                           >
                             <Eye className="h-3 w-3 mr-1" />
                             View
@@ -395,7 +405,7 @@ function TherapistsTable() {
                 </tbody>
               </table>
             </div>
-            
+
             {filteredTherapists.length === 0 && (
               <div className="text-center py-12">
                 <div className="text-gray-500 text-lg">No therapists found</div>
@@ -416,6 +426,7 @@ function TherapistsTable() {
         <div className="fixed inset-0 backdrop-blur-xs bg-opacity-75 flex items-center justify-center z-50 p-4">
           <div className="relative max-w-4xl max-h-[90vh] bg-white rounded-lg overflow-hidden shadow-2xl">
             <button
+
               onClick={closePopup}
               className="absolute top-4 right-4 bg-white rounded-full p-2 shadow-lg hover:bg-gray-100 z-10 transition-colors duration-200"
             >
