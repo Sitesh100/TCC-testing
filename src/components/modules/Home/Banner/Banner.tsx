@@ -4,6 +4,7 @@ import Image from 'next/image';
 import bannerImage from "@/assets/Home/Banner/bannerImage.png";
 import bannerMessage from "@/assets/Home/Banner/Banner_Message.png";
 import bannerShadow from "@/assets/Home/Banner/bannerShadow.png";
+import Link from 'next/link';
 
 
 const Banner = () => {
@@ -21,11 +22,11 @@ const Banner = () => {
                     </p>
 
                     <div>
-                        <a href="tel:+8801601884887">
+                        <Link href="/confirm-book">
                             <Button className=" text-black  bg-[#FFD400] px-9 py-6 hover:bg-[#FFD400] rounded-[8px]  text-[20px] font-semibold">
                                 Book a Session
                             </Button>
-                        </a>
+                        </Link>
                     </div>
                     <p className="font-bold text-xl ">
                         Accessible, Person-centered, <br /> and Transformative
