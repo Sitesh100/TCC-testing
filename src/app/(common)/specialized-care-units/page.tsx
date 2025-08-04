@@ -20,17 +20,17 @@ const page = () => {
               </p>
               <div className="buttons grid grid-cols-2 gap-4 max-w-xl">
                 <div className="group cursor-pointer">
-                  <div className="border-2 border-gray-400 w-full sm:w-[270px]  py-4 h-[46px] md:h-[60px] flex items-center justify-center bbg-transparent text-accent px-0 xs:px-6 xs:py-4 text-[13px] leading-tight xs:text-md md:text-lg font-bold rounded-md ">
+                  <div className="border-2 border-gray-700 w-full sm:w-[270px]  py-4 h-[46px] md:h-[60px] flex items-center justify-center bbg-transparent text-accent px-0 xs:px-6 xs:py-4 text-[13px] leading-tight xs:text-md md:text-lg font-bold rounded-md ">
                     Dementia Care Unit
                   </div>
                 </div>
                 <div className="group cursor-pointer">
-                  <div className="border-2 border-gray-400 bg-transparent text-center font-bold md:h-[60px] text-accent flex items-center justify-center w-full sm:w-[270px] h-[46px] px-3 md:px-10 xs:py-4 text-[13px] leading-tight xs:text-lg md:text-lg rounded-md ">
+                  <div className="border-2 border-gray-700 bg-transparent text-center font-bold md:h-[60px] text-accent flex items-center justify-center w-full sm:w-[270px] h-[46px] px-3 md:px-10 xs:py-4 text-[13px] leading-tight xs:text-lg md:text-lg rounded-md ">
                     Systemic Family Therapy Unit
                   </div>
                 </div>
                 <div className="group cursor-pointer">
-                  <div className="border-2 border-gray-400 bg-transparent font-bold text-center md:h-[60px] text-accent text-base md:text-lg flex items-center justify-center w-full sm:w-[270px] h-[46px] md:px-6 py-0 rounded-md  px-0 xs:px-6 xs:py-4 text-[13px] leading-tight xs:text-md">
+                  <div className="border-2 border-gray-700 bg-transparent font-bold text-center md:h-[60px] text-accent text-base md:text-lg flex items-center justify-center w-full sm:w-[270px] h-[46px] md:px-6 py-0 rounded-md  px-0 xs:px-6 xs:py-4 text-[13px] leading-tight xs:text-md">
                     Psychosis Caregiver Support Program
                   </div>
                 </div>

@@ -1,15 +1,30 @@
 import { z } from "zod";
 
 export const formSchema = z.object({
-  first_name: z.string().min(2, {
-    message: "First name must be at least 2 characters.",
-  }),
-  last_name: z.string().min(2, {
-    message: "Last name must be at least 2 characters.",
-  }),
-  job_title: z.string().min(2, {
-    message: "Job title is required.",
-  }),
+  first_name: z
+    .string()
+    .min(2, {
+      message: "First name must be at least 2 characters.",
+    })
+    .regex(/^[a-zA-Z\s]+$/, {
+      message: "First name must contain only letters and spaces.",
+    }),
+  last_name: z
+    .string()
+    .min(2, {
+      message: "Last name must be at least 2 characters.",
+    })
+    .regex(/^[a-zA-Z\s]+$/, {
+      message: "Last name must contain only letters and spaces.",
+    }),
+  job_title: z
+    .string()
+    .min(2, {
+      message: "Job title is required.",
+    })
+    .regex(/^[a-zA-Z\s]+$/, {
+      message: "Job title must contain only letters and spaces.",
+    }),
   company_name: z.string().min(2, {
     message: "Company name is required.",
   }),

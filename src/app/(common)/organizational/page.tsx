@@ -47,7 +47,7 @@ const page = () => {
       </div>
 
       {/* Key Offerings */}
-      <div className="bg-gray-50 md:pt-44 pt-24 pb-11 md:pb-20">
+      <div className="bg-white md:pt-44 pt-24 pb-11 md:pb-20">
         <div className="text-center md:mb-16 md:px-[124px]">
           <h3 className="text-3xl md:text-[54px] font-bold text-secondary mb-6">
             Our Key Offerings
