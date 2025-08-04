@@ -47,12 +47,12 @@ const NavBar = () => {
       <nav className="absolute top-0 left-0 right-0 z-50 w-full md:px-0 px-4 mx-auto pt-[34px] pb-[30px] md:pt-[64px] lg:max-w-[1260px]">
         <div className="flex items-center justify-between">
           <Link href="/">
-          <Image
-            src={logoImage}
-            alt="Logo"
-            priority={true}
-            className="w-[90.48px] h-[30px] flex-shrink-0 aspect-[90.48/30] md:w-[170px] md:h-[51px]"
-          /></Link>
+            <Image
+              src={logoImage}
+              alt="Logo"
+              priority={true}
+              className="w-[90.48px] h-[30px] flex-shrink-0 aspect-[90.48/30] md:w-[170px] md:h-[51px]"
+            /></Link>
 
           <ul className="hidden lg:flex items-center uppercase gap-10 text-lg relative">
             <li className="relative"
@@ -92,11 +92,11 @@ const NavBar = () => {
 
           {/* Call to Action + Mobile Toggle */}
           <div className="flex items-center justify-center gap-4">
-            <a href="tel:+8801601884887">
+            <Link href="/confirm-book">
               <Button className=" text-black uppercase bg-[#FFD400] px-5  md:px-9 md:py-6 py-4 hover:bg-[#FFD400] rounded-[8px]  text-xs md:text-xl font-semibold">
                 Book a Session
               </Button>
-            </a>
+            </Link>
             <div className="lg:hidden">
               {isMobileMenuOpen ? (
                 <X size={30} onClick={handleManuClose} />

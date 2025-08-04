@@ -1,13 +1,8 @@
-'use client';
+
 import React from 'react';
 import { ConfusionForm } from '@/components/modules/confusion/confusion-form';
-import { ConfusionFormValues } from '@/components/modules/confusion/confusion.validation';
 
 const Confusion = () => {
-  const handleSubmit = (values: ConfusionFormValues) => {
-    console.log('Form submitted:', values);
-
-  };
 
   return (
     <div className='min-h-screen'>
@@ -31,7 +26,7 @@ const Confusion = () => {
         <h3 className="text-[34px] font-bold text-center mb-6 max-w-xs md:max-w-2xl leading-tight">
           Fill up the information
         </h3>
-        <ConfusionForm onSubmit={handleSubmit} />
+        <ConfusionForm />
       </div>
     </div>
   );

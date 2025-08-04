@@ -25,7 +25,7 @@ const MobileBanner = () => {
                 <div className="relative mt-[5px]">
                     <div className="flex justify-between  gap-[40px] ">
                         <div className=" gap-9 pt-4 pb-8 flex flex-col justify-between ">
-                            <Link href="tel:+8801601884887">
+                            <Link href="/confirm-book">
                                 <Button className=" text-black px-3 py-2 bg-[#FFD400] hover:bg-[#FFD400] text-sm font-semibold">
                                     Book a Session
                                 </Button>
