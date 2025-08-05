@@ -273,10 +273,11 @@ const PsychotherapyPage = () => {
             </h2>
 
             <div className="hidden md:block">
-              <Button variant="ghost" className=" text-black uppercase  px-5  md:px-9 md:py-6 py-4 border border-black rounded-[8px]  text-xs md:text-base font-semibold">
+              <Link href="/therapists">
+              <Button variant="ghost" className="cursor-pointer text-black uppercase  px-5  md:px-9 md:py-6 py-4 border border-black rounded-[8px]  text-xs md:text-base font-semibold">
                 Know More
 
-              </Button>
+              </Button></Link>
             </div>
           </div>
 

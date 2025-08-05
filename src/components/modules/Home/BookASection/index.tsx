@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import style from "./style.module.css";
+import Link from "next/link";
 
 const BookASection = () => {
     return (
@@ -14,11 +15,11 @@ const BookASection = () => {
 
 
 
-                            <a href="tel:+8801601884887">
-                                <Button className=" text-black  bg-[#FFD400] px-9 py-6 hover:bg-[#FFD400] rounded-[8px] mt-[34px] text-[20px] font-semibold">
+                            <Link href="/confirm-book">
+                                <Button className="cursor-pointer text-black  bg-[#FFD400] px-9 py-6 hover:bg-[#FFD400] rounded-[8px] mt-[34px] text-[20px] font-semibold">
                                     Book a Session
                                 </Button>
-                            </a>
+                            </Link>
                         </div>
                         <div className="absolute bottom-0 right-0 mr-[122px]">
                             <svg
