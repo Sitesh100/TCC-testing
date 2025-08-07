@@ -36,7 +36,7 @@ const TherapistsGrid = ({ filteredTherapists }: { filteredTherapists: Therapist[
                         key={therapist.id}
                         className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden cursor-pointer hover:shadow-xl transition-all duration-300 w-full max-w-[362px] mx-auto h-auto min-h-[495px] group px-2 py-2 sm:px-4 sm:py-[17px]"
                     >
-                        <div className="relative bg-gradient-to-br rounded-[8px] w-full h-0 pb-[65%] overflow-hidden">
+                        <div className="relative bg-gradient-to-br rounded-[8px] w-full h-0 pb-[80%] overflow-hidden">
                             <Image
                                 src={therapist.image}
                                 alt={therapist.name}
@@ -54,9 +54,9 @@ const TherapistsGrid = ({ filteredTherapists }: { filteredTherapists: Therapist[
                                     <h3 className="font-bold text-xl text-secondary text-center">
                                         {therapist.name}
                                     </h3>
-                                    <h3 className="font-bold text-xl text-secondary text-center mb-1">
+                                    {/* <h3 className="font-bold text-xl text-secondary text-center mb-1">
                                         {therapist.title}
-                                    </h3>
+                                    </h3> */}
                                     <p className="text-gray-600 text-sm mb-5 text-center">
                                         {therapist.specialty}
                                     </p>
