@@ -121,7 +121,7 @@ export const therapistCategory: { name: string; slug: string }[] = [
   },
   {
     name: "⁠Couple & Family Therapy",
-    slug: "couple-family-therapy",
+    slug: "couple-&-family-therapy",
   },
   {
     name: "⁠Psychiatric Consultations",
