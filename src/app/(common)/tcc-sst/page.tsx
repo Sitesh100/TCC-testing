@@ -7,7 +7,27 @@ import { HowToContact } from "@/components/shareds/HowToContact";
 import { sstBenefits, sstfeatures } from "@/constants/tccsst";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Single Session Therapy (SST) - The Compassion Collaborative",
+  description:
+    "First in Bangladesh! Single Session Therapy provides immediate support in one focused session. Online and walk-in options available.",
+  keywords:
+    "single session therapy, SST, immediate therapy support, one-time therapy, crisis support, online therapy, walk-in therapy",
+  openGraph: {
+    title: "Single Session Therapy (SST) - The Compassion Collaborative",
+    description:
+      "First in Bangladesh! Single Session Therapy provides immediate support in one focused session. Online and walk-in options available.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Single Session Therapy (SST) - The Compassion Collaborative",
+    description:
+      "First in Bangladesh! Single Session Therapy provides immediate support in one focused session. Online and walk-in options available.",
+  },
+};
 const TccSSTPage = () => {
   return (
     <>
@@ -184,7 +204,8 @@ const TccSSTPage = () => {
                 Walk-in Single Session Therapy
               </h3>
               <p className="text-[18px] text-gray-600">
-                No appointment? No problem! Simply walk in or schedule a session at your convenience
+                No appointment? No problem! Simply walk in or schedule a session
+                at your convenience
               </p>
             </div>
 

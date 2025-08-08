@@ -1,13 +1,30 @@
-import React from 'react';
-import { ConfirmBookForm } from '@/components/modules/confirm-book/confirm-book-form';
+import React from "react";
+import { ConfirmBookForm } from "@/components/modules/confirm-book/confirm-book-form";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Confirm Your Booking - The Compassion Collaborative",
+  description:
+    "Confirm your therapy session booking by providing accurate information. Complete your appointment scheduling with The Compassion Collaborative.",
+  keywords:
+    "confirm booking, therapy appointment confirmation, mental health booking, session confirmation",
+  openGraph: {
+    title: "Confirm Your Booking - The Compassion Collaborative",
+    description:
+      "Confirm your therapy session booking by providing accurate information. Complete your appointment scheduling with The Compassion Collaborative.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Confirm Your Booking - The Compassion Collaborative",
+    description:
+      "Confirm your therapy session booking by providing accurate information. Complete your appointment scheduling with The Compassion Collaborative.",
+  },
+};
 
 const ConfirmBook = () => {
-
-
   return (
     <>
-
-
       <div className="support-groups w-full bg-[#F1E0FF] pt-24 md:pt-[200px] pb-11 md:pb-[84px] flex flex-col items-center gap-8 relative overflow-hidden">
         <div className="relative z-10 text-center">
           <h2 className="md:text-[54px] md:mb-4 mb-1 text-3xl  font-bold  text-secondary animate-fade-in-up">

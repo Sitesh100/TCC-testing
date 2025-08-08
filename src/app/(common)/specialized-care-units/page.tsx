@@ -1,6 +1,27 @@
 import care from "../../../../public/assets/care-unit.png";
 import Image from "next/image";
 import { HowToContact } from "@/components/shareds/HowToContact";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Specialized Care Units - The Compassion Collaborative",
+  description:
+    "Personalized programs for unique healing paths. Dementia Care Unit, Systemic Family Therapy Unit, and Psychosis Caregiver Support Program.",
+  keywords:
+    "specialized care, dementia care, family therapy, psychosis support, caregiver support, neuropsychological assessment",
+  openGraph: {
+    title: "Specialized Care Units - The Compassion Collaborative",
+    description:
+      "Personalized programs for unique healing paths. Dementia Care Unit, Systemic Family Therapy Unit, and Psychosis Caregiver Support Program.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Specialized Care Units - The Compassion Collaborative",
+    description:
+      "Personalized programs for unique healing paths. Dementia Care Unit, Systemic Family Therapy Unit, and Psychosis Caregiver Support Program.",
+  },
+};
 
 const page = () => {
   return (
@@ -167,7 +188,8 @@ const page = () => {
                   Caregiver Support & Education
                 </h3>
                 <p className="text-accent text-center text-sm md:text-xl leading-relaxed">
-                  Equipping families with practical skills to manage challenges effectively.
+                  Equipping families with practical skills to manage challenges
+                  effectively.
                 </p>
               </div>
             </div>
@@ -191,7 +213,8 @@ const page = () => {
                   Case Management Approach
                 </h3>
                 <p className="text-accent text-center text-sm md:text-xl leading-relaxed">
-                  Providing ongoing coordination and linking families to vital resources.
+                  Providing ongoing coordination and linking families to vital
+                  resources.
                 </p>
               </div>
             </div>
