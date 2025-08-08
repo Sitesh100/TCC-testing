@@ -10,6 +10,23 @@ import { HowToContact } from "@/components/shareds/HowToContact";
 import { chooseTherapists, offers } from "@/constants/psychotherapy";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Therapy Services - The Compassion Collaborative',
+  description: 'Quality therapy services tailored to individual needs. Individual psychotherapy, emerging young therapists, experienced therapists, couple and family therapy.',
+  keywords: 'psychotherapy, individual therapy, couple therapy, family therapy, CBT, DBT, EMDR, mental health therapy',
+  openGraph: {
+    title: 'Therapy Services - The Compassion Collaborative',
+    description: 'Quality therapy services tailored to individual needs. Individual psychotherapy, emerging young therapists, experienced therapists, couple and family therapy.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Therapy Services - The Compassion Collaborative',
+    description: 'Quality therapy services tailored to individual needs. Individual psychotherapy, emerging young therapists, experienced therapists, couple and family therapy.',
+  },
+};
 
 const PsychotherapyPage = () => {
   return (

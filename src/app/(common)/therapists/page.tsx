@@ -3,6 +3,27 @@ import TherapistsGrid from "@/components/modules/therapists";
 import FilterAction from "@/components/modules/therapists/therapists-filter/filter-action";
 import { getTherapists } from "@/lib/getTherapists";
 import { ArrowDownUp } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Choose a Therapist - The Compassion Collaborative",
+  description:
+    "Find and book sessions with qualified therapists at The Compassion Collaborative. Virtual and in-person therapy sessions available with experienced mental health professionals.",
+  keywords:
+    "find therapist, book therapist, mental health professionals, therapy booking, qualified therapists, virtual therapy, in-person therapy",
+  openGraph: {
+    title: "Choose a Therapist - The Compassion Collaborative",
+    description:
+      "Find and book sessions with qualified therapists at The Compassion Collaborative. Virtual and in-person therapy sessions available with experienced mental health professionals.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Choose a Therapist - The Compassion Collaborative",
+    description:
+      "Find and book sessions with qualified therapists at The Compassion Collaborative. Virtual and in-person therapy sessions available with experienced mental health professionals.",
+  },
+};
 
 type ITherapistPageProps = {
   searchParams: Promise<{
@@ -10,7 +31,6 @@ type ITherapistPageProps = {
     category?: string;
   }>;
 };
-
 
 const TherapistsLoading = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-8 mb-20">
@@ -38,7 +58,7 @@ const TherapistsLoading = () => (
 // Therapists content component
 const TherapistsContent = async ({ category }: { category?: string }) => {
   const therapists = await getTherapists(category);
-  
+
   if (therapists.length === 0) {
     return (
       <div className="text-center py-12">
