@@ -5,12 +5,31 @@ import { benefits } from "@/constants/organizational";
 import { Check } from "lucide-react";
 import Image from "next/image";
 import React from "react";
-import orgImage from "../../../../public/assets/organizational/orgservice.png"
-import partner from "../../../../public/assets/organizational/partner.svg"
+import orgImage from "../../../../public/assets/organizational/orgservice.png";
+import partner from "../../../../public/assets/organizational/partner.svg";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Organizational Wellbeing Services - The Compassion Collaborative",
+  description:
+    "Foster a healthier, more resilient workplace with TCC's organizational wellbeing services. From crisis intervention to capacity-building workshops.",
+  keywords:
+    "organizational wellbeing, workplace mental health, employee counseling, crisis intervention, capacity building workshops, team building",
+  openGraph: {
+    title: "Organizational Wellbeing Services - The Compassion Collaborative",
+    description:
+      "Foster a healthier, more resilient workplace with TCC's organizational wellbeing services. From crisis intervention to capacity-building workshops.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Organizational Wellbeing Services - The Compassion Collaborative",
+    description:
+      "Foster a healthier, more resilient workplace with TCC's organizational wellbeing services. From crisis intervention to capacity-building workshops.",
+  },
+};
 
 const page = () => {
-
-
   return (
     <div>
       {/* Hero section */}
@@ -39,7 +58,7 @@ const page = () => {
               width={616}
               height={350}
               alt="You're never alone with us"
-              className='rounded-[8px] '
+              className="rounded-[8px] "
             />
           </div>
           {/* </div> */}
@@ -70,11 +89,13 @@ const page = () => {
 
             {/* Psychotherapy/Counselling Services */}
             <div className="group bg-white  py-4 md:py-[22px] md:px-[54px]  rounded-[8px]  px-4 border border-[#231F20] hover:bg-[#DAF5FF] transition-all duration-300  flex items-center justify-center flex-col">
-              <h4 className="font-bold text-[19px] xs:text-[20px] md:text-[22px] mb-2 md:mb-4 text-secondary leading-tight transition-colors text-center" >
+              <h4 className="font-bold text-[19px] xs:text-[20px] md:text-[22px] mb-2 md:mb-4 text-secondary leading-tight transition-colors text-center">
                 Psychotherapy/ Counseling Services
               </h4>
               <p className="md:text-[20px] text-sm text-accent leading-tight text-center">
-                Private, confidential in-person therapy sessions to support employees in navigating both professional and personal challenges.
+                Private, confidential in-person therapy sessions to support
+                employees in navigating both professional and personal
+                challenges.
               </p>
             </div>
 
@@ -84,7 +105,8 @@ const page = () => {
                 Mental Health Awareness Campaigns
               </h4>
               <p className="md:text-[20px] text-sm text-accent leading-tight text-center">
-                Interactive programs and initiatives designed to break mental health stigma and foster a supportive workplace culture
+                Interactive programs and initiatives designed to break mental
+                health stigma and foster a supportive workplace culture
               </p>
             </div>
 
@@ -94,7 +116,8 @@ const page = () => {
                 Crisis Intervention Programs
               </h4>
               <p className="md:text-[20px] text-[15px] text-accent leading-tight text-center">
-                Immediate support services during critical incidents to help employees manage acute stress, grief, or trauma.
+                Immediate support services during critical incidents to help
+                employees manage acute stress, grief, or trauma.
               </p>
             </div>
 
@@ -104,7 +127,9 @@ const page = () => {
                 Leadership Coaching
               </h4>
               <p className="md:text-[20px] text-sm text-accent leading-tight text-center">
-                Personalized mental health coaching for managers and team leaders to foster resilience, improve interpersonal relationships, and lead with empathy.
+                Personalized mental health coaching for managers and team
+                leaders to foster resilience, improve interpersonal
+                relationships, and lead with empathy.
               </p>
             </div>
 
@@ -114,7 +139,9 @@ const page = () => {
                 Consultation & Support
               </h4>
               <p className="md:text-[20px] text-sm text-accent leading-tight text-center">
-                Expert guidance for HR and management in designing mental health policies and creating supportive practices tailored to organizational needs.
+                Expert guidance for HR and management in designing mental health
+                policies and creating supportive practices tailored to
+                organizational needs.
               </p>
             </div>
           </div>
@@ -125,7 +152,8 @@ const page = () => {
               On-Site Mental Health Clinics
             </h4>
             <p className="md:text-[20px] text-sm text-accent leading-tight text-center">
-              Regular or periodic on-site therapy services, bringing mental health care directly to your workplace for better accessibility.
+              Regular or periodic on-site therapy services, bringing mental
+              health care directly to your workplace for better accessibility.
             </p>
           </div>
         </div>
@@ -149,14 +177,11 @@ const page = () => {
             </div>
 
             <div className="lg:w-1/2">
-
               <h2 className="text-4xl  md:text-[44px] font-bold text-secondary mb-5 md:mb-14  md:leading-14">
                 Benefits of
-
-
-                <br />  <span className=" md:text-[64px] text-3xl">
+                <br />{" "}
+                <span className=" md:text-[64px] text-3xl">
                   Partnering with us
-
                 </span>
               </h2>
               <div className="space-y-3 md:space-y-6">

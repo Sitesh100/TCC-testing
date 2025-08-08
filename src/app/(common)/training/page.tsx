@@ -1,26 +1,50 @@
 import Image from "next/image";
 import { HowToContact } from "@/components/shareds/HowToContact";
 import { Check } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Mental Health Training Programs - The Compassion Collaborative",
+  description:
+    "Professional training and capacity building programs for mental health professionals, students, volunteers, and allied professionals. Clinical supervision and CPD available.",
+  keywords:
+    "mental health training, professional development, clinical supervision, CPD, capacity building, mental health education, therapist training",
+  openGraph: {
+    title: "Mental Health Training Programs - The Compassion Collaborative",
+    description:
+      "Professional training and capacity building programs for mental health professionals, students, volunteers, and allied professionals. Clinical supervision and CPD available.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mental Health Training Programs - The Compassion Collaborative",
+    description:
+      "Professional training and capacity building programs for mental health professionals, students, volunteers, and allied professionals. Clinical supervision and CPD available.",
+  },
+};
+
 
 const page = () => {
   return (
     <div>
       {/* Hero section */}
       <div className="hero w-full bg-[#FEE9FF] px-4 md:px-[8vw] relative">
-        <div className='flex justify-between pt-28 md:pt-[220px] md:flex-row flex-col md:pb-20 pb-6 max-w-full w-[1260px] mx-auto'>
+        <div className="flex justify-between pt-28 md:pt-[220px] md:flex-row flex-col md:pb-20 pb-6 max-w-full w-[1260px] mx-auto">
           <div className="left w-full lg:w-[45vw] animate-fade-in-up">
-            <h2 className='text-3xl lg:text-[54px] font-bold leading-tight max-w-xl lg:leading-16 text-secondary animate-slide-in-left'>
+            <h2 className="text-3xl lg:text-[54px] font-bold leading-tight max-w-xl lg:leading-16 text-secondary animate-slide-in-left">
               Training Programs at The Compassion Collaborative
             </h2>
-            <h3 className="text-[19px] font-bold mt-5 md:mt-[44px] leading-tight">Mental Health Training and Capacity Building:</h3>
-            <p className='text-sm md:text-xl lg:text-[21px] md:mt-[20px] mt-[16px] text-accent leading-tight animate-fade-in-up delay-300 max-w-2xl'>
+            <h3 className="text-[19px] font-bold mt-5 md:mt-[44px] leading-tight">
+              Mental Health Training and Capacity Building:
+            </h3>
+            <p className="text-sm md:text-xl lg:text-[21px] md:mt-[20px] mt-[16px] text-accent leading-tight animate-fade-in-up delay-300 max-w-2xl">
               At The Compassion Collaborative, we believe that everyone deserves
               access to quality mental health care tailored to their individual
               needs. To provide clients with the right level of care, we offer a
               range of therapy services designed to match expertise and
               experience with an individual&apos;s mental health goals. Whether
-              you&apos;re seeking foundational support, specialized care, or expert
-              guidance, TCC has the right therapist for you.
+              you&apos;re seeking foundational support, specialized care, or
+              expert guidance, TCC has the right therapist for you.
             </p>
           </div>
           <div className="flex-1 flex justify-center lg:justify-end">
@@ -94,17 +118,19 @@ const page = () => {
                   Mental Health Professionals
                 </h4>
                 <p className="md:text-[20px] text-sm text-accent leading-tight text-center">
-                  Learn advanced techniques and build capacity to deliver more effective and empathetic services.
+                  Learn advanced techniques and build capacity to deliver more
+                  effective and empathetic services.
                 </p>
               </div>
 
               {/* Psychotherapy/Counselling Services */}
               <div className="group bg-[#FFFADF]  md:px-8 md:py-6 px-4 py-3 rounded-[8px]  transition-all duration-300 hover:-translate-y-2 flex items-center justify-center flex-col">
-                <h4 className="font-bold text-[20px] md:text-[22px] mb-4 text-accent transition-colors text-center" >
+                <h4 className="font-bold text-[20px] md:text-[22px] mb-4 text-accent transition-colors text-center">
                   Individuals Facing Mental Health Challenges
                 </h4>
                 <p className="md:text-[20px] text-sm text-accent leading-tight text-center">
-                  Gain practical tools to better manage your mental health and navigate life’s challenges.
+                  Gain practical tools to better manage your mental health and
+                  navigate life’s challenges.
                 </p>
               </div>
 
@@ -114,7 +140,8 @@ const page = () => {
                   Supporting Friends & Family Members
                 </h4>
                 <p className="md:text-[20px] text-sm text-accent leading-tight text-center">
-                  Discover ways to provide meaningful emotional support to loved ones in need.
+                  Discover ways to provide meaningful emotional support to loved
+                  ones in need.
                 </p>
               </div>
 
@@ -124,13 +151,10 @@ const page = () => {
                   Mental Health Champions/Volunteers
                 </h4>
                 <p className="md:text-[20px] text-sm text-accent leading-tight text-center">
-                  Advocate for mental well-being, support communities, and promote awareness through meaningful action.
+                  Advocate for mental well-being, support communities, and
+                  promote awareness through meaningful action.
                 </p>
               </div>
-
-
-
-
             </div>
 
             {/* On-Site Mental Health Clinics - Featured */}
@@ -139,7 +163,8 @@ const page = () => {
                 Anyone Interested in Mental Well-Being
               </h4>
               <p className="md:text-[20px] text-sm text-accent leading-tight text-center">
-                Learn evidence-based practices to maintain good mental health and build resilience.
+                Learn evidence-based practices to maintain good mental health
+                and build resilience.
               </p>
             </div>
           </div>
@@ -160,7 +185,8 @@ const page = () => {
                     <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
                   </div>
                   <p className="text-xl md:text-[24px] text-left text-secondary font-bold md:leading-7 md:max-w-md">
-                    Capacity-building trainings and workshops for therapists and counselors
+                    Capacity-building trainings and workshops for therapists and
+                    counselors
                   </p>
                 </div>
               </div>
@@ -183,7 +209,8 @@ const page = () => {
                     <Check className="md:w-7 w-5 h-5 md:h-7 text-white" />
                   </div>
                   <p className="text-xl md:text-[24px] text-left text-secondary font-bold md:leading-7 md:max-w-md">
-                    Emotional support training for friends, family, caregivers and volunteers
+                    Emotional support training for friends, family, caregivers
+                    and volunteers
                   </p>
                 </div>
               </div>

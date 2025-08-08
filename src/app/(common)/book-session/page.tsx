@@ -1,12 +1,29 @@
-
 import { Button } from "@/components/ui/button";
 import { bookServices } from "@/constants/book-service";
 import Link from "next/link";
+import { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Book a Session - The Compassion Collaborative",
+  description:
+    "Book a virtual or in-person therapy session with qualified therapists. Choose from various mental health services tailored to your needs at The Compassion Collaborative.",
+  keywords:
+    "book therapy session, mental health appointment, online therapy, in-person therapy, psychological services, counseling booking",
+  openGraph: {
+    title: "Book a Session - The Compassion Collaborative",
+    description:
+      "Book a virtual or in-person therapy session with qualified therapists. Choose from various mental health services tailored to your needs.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Book a Session - The Compassion Collaborative",
+    description:
+      "Book a virtual or in-person therapy session with qualified therapists. Choose from various mental health services tailored to your needs.",
+  },
+};
 
 const BookSession = () => {
-
-
   return (
     <div className="">
       {/* Hero Section */}
@@ -57,12 +74,18 @@ const BookSession = () => {
               {(service.price || service.duration) && (
                 <div className="flex md:flex-wrap flex-row md:justify-start justify-center gap-1.5 md:gap-3 mt-auto">
                   {service.price && (
-                    <Button variant="ghost" className="text-[16px] items-center px-[12px] md:px-[22px] py-[4px] rounded-[8px] text-xs md:text-base text-accent hover:text-accent border-1 border-black hover:bg-opacity-100 transition-all duration-300 transform hover:scale-105">
+                    <Button
+                      variant="ghost"
+                      className="text-[16px] items-center px-[12px] md:px-[22px] py-[4px] rounded-[8px] text-xs md:text-base text-accent hover:text-accent border-1 border-black hover:bg-opacity-100 transition-all duration-300 transform hover:scale-105"
+                    >
                       {service.price}
                     </Button>
                   )}
                   {service.duration && (
-                    <Button variant="ghost" className="text-[16px] items-center px-[18px] md:px-[22px] py-[4px] rounded-[8px] text-xs md:text-base  text-accent hover:text-accent border-1 border-black hover:bg-opacity-100 transition-all duration-300 transform hover:scale-105">
+                    <Button
+                      variant="ghost"
+                      className="text-[16px] items-center px-[18px] md:px-[22px] py-[4px] rounded-[8px] text-xs md:text-base  text-accent hover:text-accent border-1 border-black hover:bg-opacity-100 transition-all duration-300 transform hover:scale-105"
+                    >
                       {service.duration}
                     </Button>
                   )}
@@ -71,7 +94,6 @@ const BookSession = () => {
             </Link>
           ))}
         </div>
-
       </div>
 
       {/* Consultation CTA */}
@@ -87,10 +109,7 @@ const BookSession = () => {
 
             <Button className=" text-black uppercase bg-[#FFD400] px-5  md:px-9 md:py-6 py-4 hover:bg-[#FFD400] rounded-[8px]  text-xs md:text-xl font-semibold">
               Let&apos;s Talk
-
             </Button>
-
-
           </div>
         </div>
       </div>
