@@ -8,7 +8,18 @@ export const formSchema = z.object({
   }),
   timeSlot: z.string().min(1, "Time slot is required"),
   yourName: z.string().min(1, "Name is required"),
-  mobile: z.string().min(1, "Mobile number is required"),
+  mobile: z.string().refine(
+    (val) => {
+      if (val.startsWith("+88")) {
+        return /^\+88\d{11}$/.test(val); // +88 plus exactly 11 digits
+      }
+      return /^\d{11}$/.test(val); // exactly 11 digits without +88
+    },
+    {
+      message:
+        "Mobile must be either +88 followed by 11 digits, or exactly 11 digits without +88.",
+    }
+  ),
   district: z.string().min(1, "District is required"),
   age: z.string().min(1, "Age is required"),
   gender: z.string().min(1, "Gender is required"),
@@ -16,7 +27,7 @@ export const formSchema = z.object({
   institution: z.string().optional(),
   email: z.string().email("Invalid email").or(z.literal("")).optional(),
   service: z.string().min(1, "Service is required"),
-  providerName: z.string().min(1, "Provider name is required"),
+  providerName: z.string().optional(),
   feePerSession: z.string(),
   promoCode: z.string().optional(),
 });

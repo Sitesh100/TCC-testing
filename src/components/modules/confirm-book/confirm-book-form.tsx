@@ -26,6 +26,7 @@ export const ConfirmBookForm = () => {
 
   const form = useForm<ConfirmBookFormValues>({
     resolver: zodResolver(formSchema),
+    mode: 'onChange',
     defaultValues: {
       numberOfSessions: "",
       type: undefined,
@@ -71,7 +72,7 @@ export const ConfirmBookForm = () => {
         email: values.email || "",
         service: {
           service_name: values.service,
-          service_provider_name: values.providerName
+          service_provider_name: values?.providerName || "",
         },
         booking_status: "pending",
         payment_status: "pending",
@@ -342,6 +343,7 @@ export const ConfirmBookForm = () => {
                   <div className='md:w-auto w-full'>
                     <FormControl>
                       <PhoneInput
+
                         className=" rounded-[8px] border w-full md:w-[348px] bg-white  border-black"
                         defaultCountry="BD"
                         {...field}

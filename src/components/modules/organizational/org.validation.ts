@@ -32,12 +32,16 @@ export const formSchema = z.object({
     .string()
     .regex(/^\d+$/, { message: "Number of employees must be a number." }),
   work_email: z.string().email({ message: "Invalid email address." }),
-  mobile_number: z
-    .string()
-    .min(10, { message: "Mobile number must be at least 10 digits." })
-    .max(15, { message: "Mobile number can't be longer than 15 digits." })
-    .regex(/^\+?\d+$/, {
+  mobile_number: z.string().refine(
+    (val) => {
+      if (val.startsWith("+88")) {
+        return /^\+88\d{11}$/.test(val); // +88 plus exactly 11 digits
+      }
+      return /^\d{11}$/.test(val); // exactly 11 digits without +88
+    },
+    {
       message:
-        "Mobile number must contain only digits, optionally starting with '+'.",
-    }),
+        "Mobile must be either +88 followed by 11 digits, or exactly 11 digits without +88.",
+    }
+  ),
 });
