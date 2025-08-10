@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Providers from "@/components/Providers";
 
 
 
@@ -24,7 +25,10 @@ export default function RootLayout({
         className={`antialiased`}
 
       >
-        {children}
+        <Providers >
+          {children}
+
+        </Providers>
       </body>
     </html>
   );

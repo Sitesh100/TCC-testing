@@ -14,7 +14,7 @@ const TherapistsGrid = ({ filteredTherapists }: { filteredTherapists: Therapist[
 
     const handleViewMoreClick = (therapist: Therapist, e: React.MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
-        
+
         // Only show popup if serviceImage exists
         if (therapist.serviceImage) {
             setPopupImage({
@@ -77,15 +77,22 @@ const TherapistsGrid = ({ filteredTherapists }: { filteredTherapists: Therapist[
                                 </div>
                             </div>
 
-                         
-                           
+
+
                             <div className="flex flex-col items-end gap-4">
-                               <Link href="confirm-book" className='w-full'> <button
-                                    className="w-full bg-yellow-400 hover:bg-yellow-500 text-[15px] font-bold text-black py-[6px] px-6 rounded-[8px] transition-all duration-200 hover:shadow-md hover:scale-105 active:scale-95"
+                                <Link
+                                    href={{
+                                        pathname: "/confirm-book",
+
+                                    }}
+                                    className="w-full"
                                 >
-                                    Book a Session
-                                </button></Link>
-                            
+                                    <button
+                                        className="w-full bg-yellow-400 hover:bg-yellow-500 text-[15px] font-bold text-black py-[6px] px-6 rounded-[8px] transition-all duration-200 hover:shadow-md hover:scale-105 active:scale-95"
+                                    >
+                                        Book a Session
+                                    </button>
+                                </Link>
                                 {therapist.serviceImage && (
                                     <button
                                         className="text-gray-800 font-semibold underline transition-all text-[14px] duration-200 hover:text-gray-600"
