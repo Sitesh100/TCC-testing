@@ -18,16 +18,9 @@ import { useEffect, useState } from 'react';
 import { TBooking, TBookingType, TGender } from '@/types/booking';
 import therapistData from '../../../../public/data/therapist.json';
 import { toast } from 'sonner';
-import { useSearchParams } from 'next/navigation';
 
 export const ConfirmBookForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-
-  const searchParams = useSearchParams();
-
-  const providerNameFromURL = searchParams.get("providerName") || "";
-  const serviceFromURL = searchParams.get("service") || "";
 
 
 
@@ -46,8 +39,8 @@ export const ConfirmBookForm = () => {
       profession: "",
       institution: "",
       email: "",
-      providerName: providerNameFromURL,
-      service: serviceFromURL,
+      providerName: "",
+      service: "",
       feePerSession: "",
       promoCode: "",
     },
