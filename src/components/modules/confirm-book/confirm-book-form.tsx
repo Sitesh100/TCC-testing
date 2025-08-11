@@ -175,21 +175,31 @@ export const ConfirmBookForm = () => {
     }
   }, [selectedService, form]);
 
-  // Filter therapists based on selected service
+
+
   const getFilteredTherapists = () => {
     if (!selectedService) return therapistData;
 
-    const serviceCodes = serviceMapping[selectedService];
-    if (!serviceCodes) return therapistData;
 
-    // Filter therapists who provide the selected service
-    return therapistData.filter((therapist: any) => {
-      // Assuming therapist has a services array with service codes
-      return therapist.services?.some((therapistService: string) =>
-        serviceCodes.includes(therapistService)
+    const serviceMapping: { [key: string]: string[] } = {
+      "Psychological Assessment": ["psychotherapy-assessment"],
+      "Individual Psychotherapy": ["individual-psychotherapy"],
+      "Couple & Family therapy": ["couple-&-family-therapy"],
+      "Single Session Therapy (SST)": ["individual-psychotherapy"],
+      "Psychiatric Consultations": ["psychiatric-consultations"]
+    };
+
+    const serviceCategoriesForSelected = serviceMapping[selectedService] || [];
+
+    return therapistData.filter(therapist => {
+
+      const categories = therapist.serviceCategories || therapist.serviceCategory || [];
+      return serviceCategoriesForSelected.some(category =>
+        categories.includes(category)
       );
     });
   };
+
 
   return (
     <Form {...form}>
@@ -569,12 +579,41 @@ export const ConfirmBookForm = () => {
                   </FormLabel>
                   <div className='md:w-auto w-full'>
                     <FormControl>
-                      <Input
+                      {providerName ? <Input
                         placeholder="PROVIDER NAME"
                         className="text-sm md:text-base md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black"
                         {...field}
                         readOnly
                       />
+
+                        :
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="px-4 py-5 text-sm md:text-base rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black">
+                              <SelectValue placeholder={selectedService ? "SELECT THERAPIST" : "SELECT SERVICE FIRST"} />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {selectedService ? (
+                              getFilteredTherapists().length > 0 ? (
+                                getFilteredTherapists().map((therapist) => (
+                                  <SelectItem key={therapist.id} value={therapist.name}>
+                                    {therapist.name}
+                                  </SelectItem>
+                                ))
+                              ) : (
+                                <SelectItem value="no-therapist" disabled>
+                                  No therapists available for this service
+                                </SelectItem>
+                              )
+                            ) : (
+                              <SelectItem value="no-service" disabled>
+                                Please select a service first
+                              </SelectItem>
+                            )}
+                          </SelectContent>
+                        </Select>
+                      }
                     </FormControl>
                     <FormMessage className="text-red-500 text-left" />
                   </div>
