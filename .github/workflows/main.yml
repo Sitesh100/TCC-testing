@@ -16,7 +16,7 @@ jobs:
     - name: Set up SSH
       run: |
         mkdir -p ~/.ssh
-        echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+        echo "${{ secrets.SSH_PRIVATE_KEY }}" | base64 -d > ~/.ssh/id_rsa
         chmod 600 ~/.ssh/id_rsa
         ssh-keyscan -H ${{ secrets.SERVER_IP }} >> ~/.ssh/known_hosts
 
@@ -28,8 +28,8 @@ jobs:
           
           TIMESTAMP=$(date +%s)
           RELEASE_DIR=/var/www/releases/release-$TIMESTAMP
-          CURRENT_DIR=/var/www/client
-          BACKUP_DIR=/var/www/client-backup
+          CURRENT_DIR=/var/www/tcc-web-client
+          BACKUP_DIR=/var/www/tcc-web-client-backup
           ENV_PATH=$RELEASE_DIR/.env
           REPO=${{ secrets.REPO_SSH_URL }}
 
@@ -59,7 +59,7 @@ jobs:
           mv "$RELEASE_DIR" "$CURRENT_DIR"
 
           # Restart PM2 without downtime
-          pm2 reload client-app || pm2 start npm --name "client-app" -- start
+          pm2 reload tcc-web-client-app || pm2 start npm --name "tcc-web-client-app" -- start
 
           # Keep only last 3 releases to save space
           cd /var/www/releases
