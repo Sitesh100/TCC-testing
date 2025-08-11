@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client"
 import { zodResolver } from '@hookform/resolvers/zod';
 import React, { useState } from 'react';
@@ -8,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { z } from 'zod';
 import { formSchema } from './org.validation';
 import { PhoneInput } from '@/components/ui/phone-input';
+import { toast } from 'sonner';
 
 const OrgForm = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -26,8 +28,7 @@ const OrgForm = () => {
     });
 
     const onSubmit = async (values: z.infer<typeof formSchema>) => {
-        console.log('Form submitted:', values);
-        
+
         setIsSubmitting(true);
 
         try {
@@ -38,18 +39,16 @@ const OrgForm = () => {
             });
 
             const result = await res.json();
-            console.log(result);
 
             if (res.ok) {
-                alert("✅ Organization inquiry submitted successfully!");
+                toast.success("✅ Organization inquiry submitted successfully!");
                 form.reset();
             } else {
-                console.error("API Error:", result);
-                alert("❌ Failed to submit inquiry: " + (result.error || 'Unknown error'));
+                toast.error("❌ Failed to submit inquiry: " + (result.error || 'Unknown error'))
+
             }
         } catch (error) {
-            console.error("Error submitting inquiry:", error);
-            alert("❌ An error occurred while submitting your inquiry. Please try again.");
+            toast.error("❌ An error occurred while submitting your inquiry. Please try again.");
         } finally {
             setIsSubmitting(false);
         }
@@ -156,9 +155,9 @@ const OrgForm = () => {
                     />
                 </div>
                 <div>
-                    <Button 
-                        size="lg" 
-                        className='text-black w-full mt-3 font-semibold disabled:opacity-50 disabled:cursor-not-allowed' 
+                    <Button
+                        size="lg"
+                        className='text-black w-full mt-3 font-semibold disabled:opacity-50 disabled:cursor-not-allowed'
                         type="submit"
                         disabled={isSubmitting}
                     >

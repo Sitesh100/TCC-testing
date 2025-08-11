@@ -18,10 +18,11 @@ import { useEffect, useState } from 'react';
 import { TBooking, TBookingType, TGender } from '@/types/booking';
 import therapistData from '../../../../public/data/therapist.json';
 import { toast } from 'sonner';
+import { useServiceProvider } from '@/context/ServiceProviderContext';
 
 export const ConfirmBookForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-
+  const { service, providerName } = useServiceProvider();
 
 
   const form = useForm<ConfirmBookFormValues>({
@@ -30,7 +31,7 @@ export const ConfirmBookForm = () => {
     defaultValues: {
       numberOfSessions: "",
       type: undefined,
-      date: new Date(),
+      date: undefined,
       timeSlot: "",
       yourName: "",
       mobile: "",
@@ -40,7 +41,7 @@ export const ConfirmBookForm = () => {
       profession: "",
       institution: "",
       email: "",
-      providerName: "",
+      providerName: providerName || '',
       service: "",
       feePerSession: "",
       promoCode: "",
@@ -48,7 +49,6 @@ export const ConfirmBookForm = () => {
   });
 
   const onSubmit = async (values: ConfirmBookFormValues) => {
-    console.log('Form submitted:', values);
 
     setIsSubmitting(true);
 
@@ -84,7 +84,6 @@ export const ConfirmBookForm = () => {
         },
       };
 
-      console.log("Booking payload:", booking);
 
       const res = await fetch("/api/mail", {
         method: "POST",
@@ -93,21 +92,27 @@ export const ConfirmBookForm = () => {
       });
 
       const result = await res.json();
-      console.log(result)
 
       if (res.ok) {
         toast.success("✅ Booking submitted successfully!")
         form.reset();
       } else {
         toast.error("❌ Failed to submit booking: " + (result.error || 'Unknown error'))
-
       }
     } catch (err: any) {
       toast.error("❌ An error occurred while submitting the booking. Please try again.")
-
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  // Service mapping
+  const serviceMapping: { [key: string]: string[] } = {
+    "Psychological Assessment": ["psychotherapy-assessment"],
+    "Individual Psychotherapy": ["individual-psychotherapy"],
+    "Couple & Family therapy": ["couple-&-family-therapy"],
+    "Single Session Therapy (SST)": ["individual-psychotherapy"],
+    "Psychiatric Consultations": ["psychiatric-consultations"]
   };
 
   // Service options for the dropdown
@@ -139,7 +144,25 @@ export const ConfirmBookForm = () => {
     }
   ];
 
+  // Function to get available services based on context service codes
+  const getAvailableServices = () => {
+    // If no service context or empty array, return all services
+    if (!service || !Array.isArray(service) || service.length === 0) {
+      return serviceOptions;
+    }
 
+    // Find services that match the service codes from context
+    const availableServices = serviceOptions.filter(option => {
+      const serviceCodes = serviceMapping[option.value];
+      if (!serviceCodes) return false;
+
+      // Check if any of the service codes match with the context service array
+      return serviceCodes.some(code => service.includes(code));
+    });
+
+    // If no matching services found, return all services as fallback
+    return availableServices.length > 0 ? availableServices : serviceOptions;
+  };
   const selectedService = form.watch("service");
 
   useEffect(() => {
@@ -149,7 +172,6 @@ export const ConfirmBookForm = () => {
         form.setValue("feePerSession", selectedOption.fee);
       }
       // Reset provider name when service changes
-      form.setValue("providerName", "");
     }
   }, [selectedService, form]);
 
@@ -157,22 +179,14 @@ export const ConfirmBookForm = () => {
   const getFilteredTherapists = () => {
     if (!selectedService) return therapistData;
 
+    const serviceCodes = serviceMapping[selectedService];
+    if (!serviceCodes) return therapistData;
 
-    const serviceMapping: { [key: string]: string[] } = {
-      "Psychological Assessment": ["psychotherapy-assessment"],
-      "Individual Psychotherapy": ["individual-psychotherapy"],
-      "Couple & Family therapy": ["couple-&-family-therapy"],
-      "Single Session Therapy (SST)": ["individual-psychotherapy"],
-      "Psychiatric Consultations": ["psychiatric-consultations"]
-    };
-
-    const serviceCategoriesForSelected = serviceMapping[selectedService] || [];
-
-    return therapistData.filter(therapist => {
-
-      const categories = therapist.serviceCategories || therapist.serviceCategory || [];
-      return serviceCategoriesForSelected.some(category =>
-        categories.includes(category)
+    // Filter therapists who provide the selected service
+    return therapistData.filter((therapist: any) => {
+      // Assuming therapist has a services array with service codes
+      return therapist.services?.some((therapistService: string) =>
+        serviceCodes.includes(therapistService)
       );
     });
   };
@@ -345,7 +359,6 @@ export const ConfirmBookForm = () => {
                   <div className='md:w-auto w-full'>
                     <FormControl>
                       <PhoneInput
-
                         className=" rounded-[8px] border w-full md:w-[348px] bg-white  border-black"
                         defaultCountry="BD"
                         {...field}
@@ -515,7 +528,7 @@ export const ConfirmBookForm = () => {
 
           {/* Right Column */}
           <div className="space-y-3 md:space-y-6 h-fit bg-[#F9F3FF] md:mt-0  rounded-md md:px-6 px-3 py-5 md:py-10">
-            {/* Service Dropdown */}
+            {/* Service Dropdown - Now filtered based on context */}
             <FormField
               control={form.control}
               name="service"
@@ -532,7 +545,7 @@ export const ConfirmBookForm = () => {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {serviceOptions.map((option) => (
+                        {getAvailableServices()?.map((option) => (
                           <SelectItem key={option.value} value={option.value}>
                             {option.value}
                           </SelectItem>
@@ -545,7 +558,7 @@ export const ConfirmBookForm = () => {
               )}
             />
 
-            {/* Provider Name - Now a dropdown with filtered therapist names */}
+            {/* Provider Name */}
             <FormField
               control={form.control}
               name="providerName"
@@ -555,32 +568,14 @@ export const ConfirmBookForm = () => {
                     PROVIDER NAME
                   </FormLabel>
                   <div className='md:w-auto w-full'>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger className="px-4 py-5 text-sm md:text-base rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black">
-                          <SelectValue placeholder={selectedService ? "SELECT THERAPIST" : "SELECT SERVICE FIRST"} />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {selectedService ? (
-                          getFilteredTherapists().length > 0 ? (
-                            getFilteredTherapists().map((therapist) => (
-                              <SelectItem key={therapist.id} value={therapist.name}>
-                                {therapist.name}
-                              </SelectItem>
-                            ))
-                          ) : (
-                            <SelectItem value="no-therapist" disabled>
-                              No therapists available for this service
-                            </SelectItem>
-                          )
-                        ) : (
-                          <SelectItem value="no-service" disabled>
-                            Please select a service first
-                          </SelectItem>
-                        )}
-                      </SelectContent>
-                    </Select>
+                    <FormControl>
+                      <Input
+                        placeholder="PROVIDER NAME"
+                        className="text-sm md:text-base md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black"
+                        {...field}
+                        readOnly
+                      />
+                    </FormControl>
                     <FormMessage className="text-red-500 text-left" />
                   </div>
                 </FormItem>

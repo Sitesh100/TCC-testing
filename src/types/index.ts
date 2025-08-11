@@ -35,7 +35,7 @@ export interface Therapist {
   title: string;
   specialty: string;
   image: string;
-  serviceImage?: string; 
+  serviceImage?: string;
   price: string;
   rating: string;
   category: ICategory;
@@ -44,8 +44,8 @@ export interface Therapist {
   reviews?: number;
   totalReviews?: number;
   time?: string;
+  serviceCategories: string[];
 }
-
 
 export interface TherapistApiResponse {
   id: number;
@@ -64,4 +64,3 @@ export interface TherapistApiResponse {
   time: string;
   experience: string;
 }
-

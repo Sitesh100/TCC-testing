@@ -6,7 +6,6 @@ import { Assessment } from "@/types/assessment";
 
 const BehavioralAssessments = () => {
     const assessments = useAssessments()
-    console.log(assessments, "data")
 
     return (
         <>

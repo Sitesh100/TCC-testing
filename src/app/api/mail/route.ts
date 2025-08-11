@@ -8,7 +8,6 @@ import { NextResponse } from "next/server";
 export async function POST(req: Request) {
   try {
     const formData = await req.json();
-    console.log("Received Form Data:", formData);
 
     const formType = formData.formType;
     const adminEmail = process.env.NEXT_PRIVATE_ADMIN_EMAIL!;
@@ -32,19 +31,29 @@ export async function POST(req: Request) {
 
       case "organization": {
         const html = orgFormSubmissionEmail(formData);
-        await sendMail(formData.work_email, "Thank You for Your Interest", html);
+        await sendMail(
+          formData.work_email,
+          "Thank You for Your Interest",
+          html
+        );
         await sendMail(adminEmail, "🏢 New Organization Inquiry", html);
         break;
       }
 
       default:
-        return NextResponse.json({ error: "Invalid form type" }, { status: 400 });
+        return NextResponse.json(
+          { error: "Invalid form type" },
+          { status: 400 }
+        );
     }
 
     return NextResponse.json({ message: "Email sent successfully" });
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (error: any) {
-    console.error("POST error:", error);
-    return NextResponse.json({ error: "Failed to process request" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to process request" },
+      { status: 500 }
+    );
   }
 }

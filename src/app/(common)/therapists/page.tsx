@@ -55,11 +55,10 @@ const TherapistsLoading = () => (
   </div>
 );
 
-// Therapists content component
 const TherapistsContent = async ({ category }: { category?: string }) => {
   const therapists = await getTherapists(category);
 
-  if (therapists.length === 0) {
+  if (therapists?.length === 0) {
     return (
       <div className="text-center py-12">
         <p className="text-gray-500 text-lg">No therapists found.</p>

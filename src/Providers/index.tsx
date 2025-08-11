@@ -1,3 +1,4 @@
+import { ServiceProviderProvider } from '@/context/ServiceProviderContext';
 import React from 'react';
 import { Toaster } from 'sonner'
 
@@ -9,7 +10,10 @@ const Providers: React.FC<ProvidersProps> = ({ children }) => {
     return (
         <>
             <Toaster />
-            {children}
+            <ServiceProviderProvider >
+
+                {children}
+            </ServiceProviderProvider>
         </>
     );
 };

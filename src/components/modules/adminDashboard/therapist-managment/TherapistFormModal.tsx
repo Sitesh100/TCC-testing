@@ -43,12 +43,12 @@ interface TherapistFormModalProps {
   isEdit?: boolean;
 }
 
-const TherapistFormModal = ({ 
-  isOpen, 
-  onClose, 
-  onSubmit, 
-  therapist = null, 
-  isEdit = false 
+const TherapistFormModal = ({
+  isOpen,
+  onClose,
+  onSubmit,
+  therapist = null,
+  isEdit = false
 }: TherapistFormModalProps) => {
   const [formData, setFormData] = useState<FormData>({
     name: "",
@@ -103,7 +103,7 @@ const TherapistFormModal = ({
       ...prev,
       [field]: value
     }));
-    
+
     // Clear error when user starts typing
     if (errors[field]) {
       setErrors(prev => ({
@@ -141,7 +141,7 @@ const TherapistFormModal = ({
           ...prev,
           [field]: result
         }));
-        
+
         // Clear error
         if (errors[field]) {
           setErrors(prev => ({
@@ -233,7 +233,7 @@ const TherapistFormModal = ({
             </button>
           </div>
         </div>
-        
+
         {/* Scrollable Content */}
         <div className="flex-1 px-4 py-3 space-y-8 overflow-y-auto">
           {/* Basic Information Section */}
@@ -251,9 +251,8 @@ const TherapistFormModal = ({
                   type="text"
                   value={formData.name}
                   onChange={(e) => handleInputChange('name', e.target.value)}
-                  className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:border-transparent transition-all ${
-                    errors.name ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                  }`}
+                  className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:border-transparent transition-all ${errors.name ? 'border-red-300 bg-red-50' : 'border-gray-300'
+                    }`}
                   placeholder="Dr. John Smith"
                 />
                 {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
@@ -266,9 +265,8 @@ const TherapistFormModal = ({
                   type="text"
                   value={formData.specialty}
                   onChange={(e) => handleInputChange('specialty', e.target.value)}
-                  className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:border-transparent transition-all ${
-                    errors.specialty ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                  }`}
+                  className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:border-transparent transition-all ${errors.specialty ? 'border-red-300 bg-red-50' : 'border-gray-300'
+                    }`}
                   placeholder="Clinical Psychology"
                 />
                 {errors.specialty && <p className="text-red-500 text-xs mt-1">{errors.specialty}</p>}
@@ -282,9 +280,8 @@ const TherapistFormModal = ({
                   value={formData.experience}
                   onChange={(e) => handleInputChange('experience', e.target.value)}
                   placeholder="5+ Years"
-                  className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:border-transparent transition-all ${
-                    errors.experience ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                  }`}
+                  className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:border-transparent transition-all ${errors.experience ? 'border-red-300 bg-red-50' : 'border-gray-300'
+                    }`}
                 />
                 {errors.experience && <p className="text-red-500 text-xs mt-1">{errors.experience}</p>}
               </div>
@@ -316,9 +313,8 @@ const TherapistFormModal = ({
                 onChange={(e) => handleInputChange('serviceCategories', e.target.value)}
                 placeholder="individual-psychotherapy, couple-&-family-therapy, psychological-assessment"
                 rows={3}
-                className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:border-transparent transition-all resize-none ${
-                  errors.serviceCategories ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                }`}
+                className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:border-transparent transition-all resize-none ${errors.serviceCategories ? 'border-red-300 bg-red-50' : 'border-gray-300'
+                  }`}
               />
               {errors.serviceCategories && <p className="text-red-500 text-xs mt-1">{errors.serviceCategories}</p>}
               <p className="text-xs text-gray-500 mt-2 flex items-center">
@@ -343,9 +339,8 @@ const TherapistFormModal = ({
                   type="number"
                   value={formData.priceMin}
                   onChange={(e) => handleInputChange('priceMin', parseInt(e.target.value) || 0)}
-                  className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:border-transparent transition-all ${
-                    errors.priceMin ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                  }`}
+                  className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:border-transparent transition-all ${errors.priceMin ? 'border-red-300 bg-red-50' : 'border-gray-300'
+                    }`}
                   placeholder="1000"
                   min="0"
                 />
@@ -357,9 +352,8 @@ const TherapistFormModal = ({
                   type="number"
                   value={formData.priceMax || ''}
                   onChange={(e) => handleInputChange('priceMax', e.target.value ? parseInt(e.target.value) : null)}
-                  className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:border-transparent transition-all ${
-                    errors.priceMax ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                  }`}
+                  className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:border-transparent transition-all ${errors.priceMax ? 'border-red-300 bg-red-50' : 'border-gray-300'
+                    }`}
                   placeholder="Optional"
                   min="0"
                 />
@@ -378,21 +372,20 @@ const TherapistFormModal = ({
               <div className="w-2 h-6 bg-purple-500 rounded-full mr-3"></div>
               Profile Images
             </h4>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* Avatar Upload */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-3">
                   Avatar Image <span className="text-red-500">*</span>
                 </label>
-                <div className={`flex flex-col items-center p-6 border-2 border-dashed rounded-lg hover:border-[#00ADEE] transition-colors ${
-                  errors.avatar ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                }`}>
+                <div className={`flex flex-col items-center p-6 border-2 border-dashed rounded-lg hover:border-[#00ADEE] transition-colors ${errors.avatar ? 'border-red-300 bg-red-50' : 'border-gray-300'
+                  }`}>
                   {formData.avatar ? (
                     <div className="flex flex-col items-center">
-                      <Image 
-                        src={formData.avatar} 
-                        alt="Avatar preview" 
+                      <Image
+                        src={formData.avatar}
+                        alt="Avatar preview"
                         width={100}
                         height={100}
                         className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg mb-4"
@@ -432,14 +425,13 @@ const TherapistFormModal = ({
               {/* Service Image Upload */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-3">Service Image</label>
-                <div className={`flex flex-col items-center p-6 border-2 border-dashed rounded-lg hover:border-[#00ADEE] transition-colors ${
-                  errors.serviceImage ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                }`}>
+                <div className={`flex flex-col items-center p-6 border-2 border-dashed rounded-lg hover:border-[#00ADEE] transition-colors ${errors.serviceImage ? 'border-red-300 bg-red-50' : 'border-gray-300'
+                  }`}>
                   {formData.serviceImage ? (
                     <div className="flex flex-col items-center">
                       <Image
-                        src={formData.serviceImage} 
-                        alt="Service preview" 
+                        src={formData.serviceImage}
+                        alt="Service preview"
                         width={120}
                         height={80}
                         className="w-28 h-18 object-cover rounded border-4 border-white shadow-lg mb-4"
@@ -488,7 +480,7 @@ const TherapistFormModal = ({
           >
             Cancel
           </button>
-          <button 
+          <button
             onClick={handleSubmit}
             disabled={isSaving}
             className="inline-flex items-center px-6 py-3 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-[#00ADEE] hover:bg-[#0094CC] focus:outline-none focus:ring-2 focus:ring-[#00ADEE] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all"

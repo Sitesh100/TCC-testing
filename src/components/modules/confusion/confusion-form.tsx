@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { confusionFormSchema, ConfusionFormValues } from './confusion.validation';
 import { useState } from 'react';
+import { toast } from 'sonner';
 
 export const ConfusionForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -21,8 +22,7 @@ export const ConfusionForm = () => {
   });
 
   const onSubmit = async (values: ConfusionFormValues) => {
-    console.log('Form submitted:', values);
-    
+
     setIsSubmitting(true);
 
     try {
@@ -33,18 +33,17 @@ export const ConfusionForm = () => {
       });
 
       const result = await res.json();
-      console.log(result);
 
       if (res.ok) {
-        alert("✅ Query submitted successfully!");
+        toast.success("✅ Query submitted successfully!");
         form.reset();
       } else {
-        console.error("API Error:", result);
-        alert("❌ Failed to submit query: " + (result.error || 'Unknown error'));
+
+        toast.error("❌ Failed to submit query: " + (result.error || 'Unknown error'));
       }
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      console.error("Error submitting query:", error);
-      alert("❌ An error occurred while submitting your query. Please try again.");
+      toast.error("❌ An error occurred while submitting your query. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

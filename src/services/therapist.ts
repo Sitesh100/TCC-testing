@@ -1,5 +1,4 @@
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
 
 export interface TherapistApiResponse {
   id: number;
@@ -26,11 +25,11 @@ export interface ApiResponse {
 export const fetchTherapists = async (): Promise<TherapistApiResponse[]> => {
   try {
     const response = await fetch(`${API_BASE_URL}/api/therapists`, {
-      method: 'GET',
+      method: "GET",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
-      cache: 'no-store', // Ensure fresh data
+      cache: "no-store", // Ensure fresh data
     });
 
     if (!response.ok) {
@@ -40,29 +39,31 @@ export const fetchTherapists = async (): Promise<TherapistApiResponse[]> => {
     const result: ApiResponse = await response.json();
     return result.data;
   } catch (error) {
-    console.error('Error fetching therapists:', error);
     throw error;
   }
 };
 
-export const fetchTherapistsByCategory = async (category: string): Promise<TherapistApiResponse[]> => {
+export const fetchTherapistsByCategory = async (
+  category: string
+): Promise<TherapistApiResponse[]> => {
   try {
     const response = await fetch(`${API_BASE_URL}/api/therapists/${category}`, {
-      method: 'GET',
+      method: "GET",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
-      cache: 'no-store',
+      cache: "no-store",
     });
 
     if (!response.ok) {
-      throw new Error(`Failed to fetch therapists by category: ${response.status}`);
+      throw new Error(
+        `Failed to fetch therapists by category: ${response.status}`
+      );
     }
 
     const result: ApiResponse = await response.json();
     return result.data;
   } catch (error) {
-    console.error('Error fetching therapists by category:', error);
     throw error;
   }
 };
