@@ -35,13 +35,12 @@ export const formSchema = z.object({
   mobile_number: z.string().refine(
     (val) => {
       if (val.startsWith("+88")) {
-        return /^\+88\d{11}$/.test(val); // +88 plus exactly 11 digits
+        return /^\+8801\d{9}$/.test(val); // +88 followed by 01 and 9 digits
       }
-      return /^\d{11}$/.test(val); // exactly 11 digits without +88
+      return /^01\d{9}$/.test(val); // starts with 01 and total 11 digits
     },
     {
-      message:
-        "Mobile must be either +88 followed by 11 digits, or exactly 11 digits without +88.",
+      message: "Mobile must be a valid Bangladeshi number",
     }
   ),
 });

@@ -3,21 +3,31 @@ import { z } from "zod";
 export const formSchema = z.object({
   numberOfSessions: z.string().min(1, "Number of sessions is required"),
   type: z.enum(["online", "offline"]),
-  date: z.date({
-    required_error: "Date is required",
-  }),
+  date: z
+    .date({
+      required_error: "Date is required",
+    })
+    .refine(
+      (val) => {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0); // remove time part
+        return val > today; // must be strictly greater than today
+      },
+      {
+        message: "Date must be in the future (tomorrow or later)",
+      }
+    ),
   timeSlot: z.string().min(1, "Time slot is required"),
   yourName: z.string().min(1, "Name is required"),
   mobile: z.string().refine(
     (val) => {
       if (val.startsWith("+88")) {
-        return /^\+88\d{11}$/.test(val); // +88 plus exactly 11 digits
+        return /^\+8801\d{9}$/.test(val); // +88 followed by 01 and 9 digits
       }
-      return /^\d{11}$/.test(val); // exactly 11 digits without +88
+      return /^01\d{9}$/.test(val); // starts with 01 and total 11 digits
     },
     {
-      message:
-        "Mobile must be either +88 followed by 11 digits, or exactly 11 digits without +88.",
+      message: "Mobile must be a valid Bangladeshi number",
     }
   ),
   district: z.string().min(1, "District is required"),
@@ -25,7 +35,11 @@ export const formSchema = z.object({
   gender: z.string().min(1, "Gender is required"),
   profession: z.string().optional(),
   institution: z.string().optional(),
-  email: z.string().email("Invalid email").or(z.literal("")).optional(),
+  email: z
+    .string({
+      required_error: "Email is required",
+    })
+    .email("Invalid email"),
   service: z.string().min(1, "Service is required"),
   providerName: z.string().optional(),
   feePerSession: z.string(),

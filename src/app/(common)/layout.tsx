@@ -7,7 +7,7 @@ const CommonLayout = ({ children }: { children: React.ReactNode }) => {
         < >
             <NavBar />
 
-            <main>
+            <main >
                 {children}
             </main>
             <Footer />

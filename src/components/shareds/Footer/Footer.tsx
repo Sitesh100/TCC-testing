@@ -21,10 +21,10 @@ const Footer = () => {
                         <h1 className="text-[20px] font-bold ">Contact</h1>
                         <div className="mt-[17px] text-base font-normal space-y-2 text-[16px]">
                             <p >
-                                <span className="font-semibold">Phone</span> : +8801601884887
+                                <span className="font-semibold">Phone</span> : <Link href="tel:+8801601884887">+8801601884887</Link>
                             </p>
                             <p>
-                                <span className="font-semibold">Email</span> : info@tccbd.org
+                                <span className="font-semibold">Email</span> : <Link href="mailto:info@tccbd.org">info@tccbd.org</Link>
                             </p>
                             <p>House B/162, Road 23, Mohakhali DOHS, Dhaka</p>
                         </div>
@@ -99,10 +99,10 @@ const Footer = () => {
                         <div className="w-full flex flex-col items-center ">
                             <h1 className="text-[18px] font-bold text-center">Contact</h1>
                             <p className=" mt-2 text-sm">
-                                <span className="font-bold">Phone:</span>  +8801601884887
+                                <span className="font-bold">Phone:</span>  <Link href="tel:+8801601884887">+8801601884887</Link>
                             </p>
                             <p className="text-sm mt-[3px]">
-                                <span className="font-bold ">Email:</span>  info@tccbd.org
+                                <span className="font-bold ">Email:</span>  <Link href="mailto:info@tccbd.org">info@tccbd.org</Link>
                             </p>
                             <p className="text-sm  mt-[3px]">House B/162, Road 23, <br />
                                 Mohakhali DOHS, Dhaka</p>

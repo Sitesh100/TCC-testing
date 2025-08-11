@@ -219,7 +219,7 @@ export const ConfirmBookForm = () => {
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black">
-                          <SelectValue placeholder="Select type" />
+                          <SelectValue placeholder="SELECT TYPE" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -290,13 +290,15 @@ export const ConfirmBookForm = () => {
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger className="px-4 py-5 text-sm md:text-base rounded-[8px] border w-full md:w-[348px] bg-white h-[50px] border-black">
-                          <SelectValue placeholder="Select time slot" />
+                          <SelectValue placeholder="SELECT TIME SLOT" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="9:00-10:00">9:00 AM - 10:00 AM</SelectItem>
                         <SelectItem value="10:00-11:00">10:00 AM - 11:00 AM</SelectItem>
                         <SelectItem value="11:00-12:00">11:00 AM - 12:00 PM</SelectItem>
+                        <SelectItem value="12:00-01:00">12:00 PM - 01:00 PM</SelectItem>
+                        <SelectItem value="01:00-02:00">01:00 PM - 02:00 PM</SelectItem>
                         <SelectItem value="2:00-3:00">2:00 PM - 3:00 PM</SelectItem>
                         <SelectItem value="3:00-4:00">3:00 PM - 4:00 PM</SelectItem>
                         <SelectItem value="4:00-5:00">4:00 PM - 5:00 PM</SelectItem>
@@ -493,7 +495,7 @@ export const ConfirmBookForm = () => {
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
                   <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
-                    EMAIL
+                    EMAIL *
                   </FormLabel>
                   <div className='md:w-auto w-full'>
                     <FormControl>
