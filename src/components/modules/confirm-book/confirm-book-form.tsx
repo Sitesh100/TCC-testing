@@ -19,8 +19,9 @@ import { TBooking, TBookingType, TGender } from '@/types/booking';
 import therapistData from '../../../../public/data/therapist.json';
 import { toast } from 'sonner';
 import { useServiceProvider } from '@/context/ServiceProviderContext';
+import { useSearchParams } from 'next/navigation';
 
-export const ConfirmBookForm = () => {
+export const ConfirmBookForm = ({ therapistId }: { therapistId?: string | null }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { service, providerName } = useServiceProvider();
 
@@ -41,7 +42,7 @@ export const ConfirmBookForm = () => {
       profession: "",
       institution: "",
       email: "",
-      providerName: providerName || '',
+      providerName: therapistId ? providerName || '' : '',
       service: "",
       feePerSession: "",
       promoCode: "",
@@ -147,7 +148,7 @@ export const ConfirmBookForm = () => {
   // Function to get available services based on context service codes
   const getAvailableServices = () => {
     // If no service context or empty array, return all services
-    if (!service || !Array.isArray(service) || service.length === 0) {
+    if (!service || !Array.isArray(service) || service.length === 0 || !therapistId) {
       return serviceOptions;
     }
 
@@ -579,7 +580,7 @@ export const ConfirmBookForm = () => {
                   </FormLabel>
                   <div className='md:w-auto w-full'>
                     <FormControl>
-                      {providerName ? <Input
+                      {(providerName && therapistId) ? <Input
                         placeholder="PROVIDER NAME"
                         className="text-sm md:text-base md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black"
                         {...field}

@@ -38,6 +38,9 @@ const TherapistAction = ({ therapist }: { therapist: Therapist }) => {
                 <Link
                     href={{
                         pathname: "/confirm-book",
+                        query: {
+                            therapistId: therapist.id,
+                        }
 
                     }}
                     className="w-full"
