@@ -59,11 +59,17 @@ jobs:
           mv "$RELEASE_DIR" "$CURRENT_DIR"
 
           # Restart PM2 without downtime
-          pm2 reload tcc-web-client-app || pm2 start npm --name "tcc-web-client-app" -- start
+          #pm2 reload tcc-web-client-app || pm2 start npm --name "tcc-web-client-app" -- start
+
+          # Restart pm2
+          cd $CURRENT_DIR
+          pm2 restart tcc-web-client-app || pm2 start npm --name "tcc-web-client-app" --watch --max-memory-restart 500M -- start
+          # pm2 startup
+          pm2 save --force
 
           # Keep only last 3 releases to save space
           cd /var/www/releases
-          ls -1t | tail -n +4 | xargs -I {} rm -rf {}
+          ls -1t | tail -n +2 | xargs -I {} rm -rf {}
 
           echo "Deployment successful: $(date)"
         EOF
