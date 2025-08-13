@@ -34,7 +34,7 @@ jobs:
           REPO=${{ secrets.REPO_SSH_URL }}
 
           # Rollback trap
-          trap 'echo "Deployment failed! Restoring previous release..." && rm -rf "$CURRENT_DIR" && mv "$BACKUP_DIR" "$CURRENT_DIR" && pm2 reload client-app' ERR
+          trap 'echo "Deployment failed! Restoring previous release..." && rm -rf "$CURRENT_DIR" && cp -a "$BACKUP_DIR" "$CURRENT_DIR" && pm2 reload client-app' ERR
 
           # Clone repo into release dir
           git clone --depth 1 $REPO $RELEASE_DIR
