@@ -52,7 +52,7 @@ jobs:
             rm -rf "$BACKUP_DIR"
           fi
           if [ -d "$CURRENT_DIR" ]; then
-            mv "$CURRENT_DIR" "$BACKUP_DIR"
+            cp -a "$CURRENT_DIR" "$BACKUP_DIR"
           fi
 
           # Promote new release
