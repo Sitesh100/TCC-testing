@@ -38,7 +38,6 @@ const ConfirmBook = async ({ searchParams }: IConfirmBookProps) => {
           </h2>
           <p
             className="md:text-[24px] text-sm text-accent font-semibold text-center max-w-2xl mx-auto leading-tight animate-fade-in-up"
-            style={{ animationDelay: "0.6s" }}
           >
             Book a virtual session with any therapist from anywhere, or visit us
             in person.
