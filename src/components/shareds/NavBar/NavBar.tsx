@@ -2,29 +2,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import logoImage from "@/assets/logo/tcclogo.svg";
-import { AlignJustify, X, ChevronDown, ChevronLeft } from "lucide-react";
+// import { AlignJustify, X, ChevronDown, ChevronLeft } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { menulist } from "@/constants/manu";
+// import { menulist } from "@/constants/manu";
 
 const NavBar = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
+  // const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
   const [isDesktopDropdownOpen, setIsDesktopDropdownOpen] = useState(false)
 
-  const handleMobileMenuClose = () => {
-    setIsMobileMenuOpen(false)
-    setIsMobileDropdownOpen(false)
-  }
+  // const handleMobileMenuClose = () => {
+  //   setIsMobileMenuOpen(false)
+  //   setIsMobileDropdownOpen(false)
+  // }
 
   const handleDesktopDropdownClose = () => {
     setIsDesktopDropdownOpen(false)
   }
   
-  const handleManuClose = () => {
-    setIsMobileMenuOpen(false);
-    setIsMobileDropdownOpen(false);
-  }
+  // const handleManuClose = () => {
+  //   setIsMobileMenuOpen(false);
+  //   setIsMobileDropdownOpen(false);
+  // }
 
   // New function to handle desktop dropdown item clicks
   // const handleDesktopDropdownItemClick = () => {
@@ -40,9 +40,9 @@ const NavBar = () => {
         />
       )}
 
-      {isMobileMenuOpen && (
+      {/* {isMobileMenuOpen && (
         <div className="fixed inset-0 backdrop-blur z-40 md:hidden" onClick={handleMobileMenuClose} />
-      )}
+      )} */}
 
       <nav className="absolute top-0 left-0 right-0 z-50 w-full md:px-0 px-4 mx-auto pt-[34px] pb-[30px] md:pt-[64px] lg:max-w-[1260px]">
         <div className="flex items-center justify-between">
@@ -97,18 +97,18 @@ const NavBar = () => {
                 Book a Session
               </Button>
             </Link>
-            <div className="lg:hidden">
+            {/* <div className="lg:hidden">
               {isMobileMenuOpen ? (
                 <X size={30} onClick={handleManuClose} />
               ) : (
                 <AlignJustify size={30} onClick={() => setIsMobileMenuOpen(true)} />
               )}
-            </div>
+            </div> */}
           </div>
         </div>
 
         {/* Mobile Menu */}
-        {isMobileMenuOpen && (
+        {/* {isMobileMenuOpen && (
           <ul className="md:hidden text-right max-w-full w-[150px] mt-4 ml-auto bg-white border border-black rounded-[8px] ">
             <li className="border-b border-black ">
               <button
@@ -142,7 +142,7 @@ const NavBar = () => {
               </Link>
             </li>
           </ul>
-        )}
+        )} */}
       </nav>
     </>
   );
