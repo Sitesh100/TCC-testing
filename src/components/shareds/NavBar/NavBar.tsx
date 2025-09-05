@@ -27,9 +27,9 @@ const NavBar = () => {
   }
 
   // New function to handle desktop dropdown item clicks
-  const handleDesktopDropdownItemClick = () => {
-    setIsDesktopDropdownOpen(false);
-  }
+  // const handleDesktopDropdownItemClick = () => {
+  //   setIsDesktopDropdownOpen(false);
+  // }
 
   return (
     <>
@@ -54,7 +54,7 @@ const NavBar = () => {
               className="w-[90.48px] h-[30px] flex-shrink-0 aspect-[90.48/30] md:w-[170px] md:h-[51px]"
             /></Link>
 
-          <ul className="hidden lg:flex items-center uppercase gap-10 text-lg relative">
+          {/* <ul className="hidden lg:flex items-center uppercase gap-10 text-lg relative">
             <li className="relative"
               onMouseEnter={() => setIsDesktopDropdownOpen(true)}
               onMouseLeave={() => setIsDesktopDropdownOpen(false)}
@@ -88,7 +88,7 @@ const NavBar = () => {
                 Therapists
               </Link>
             </li>
-          </ul>
+          </ul> */}
 
           {/* Call to Action + Mobile Toggle */}
           <div className="flex items-center justify-center gap-4">
