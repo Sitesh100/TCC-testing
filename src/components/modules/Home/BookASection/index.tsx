@@ -115,7 +115,7 @@ const BookASection = () => {
                             Let’s build a <br /> compassionate world together.
                         </h1>
 
-                        <a href="tel:+8801601884887">
+                        <a href="/confirm-book">
                             <Button className=" text-black px-3 py-2 bg-[#FFD400] hover:bg-[#FFD400] text-sm font-semibold">
                                 Book a Session
                             </Button>

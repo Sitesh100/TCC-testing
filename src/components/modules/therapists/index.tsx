@@ -1,37 +1,14 @@
-"use client";
 
 import { Therapist } from '@/types';
 import Image from 'next/image';
-import { useState } from 'react';
-import ImagePopup from '@/components/ui/core/image-popup';
-import Link from 'next/link';
+import TherapistAction from './therapist-action';
 
 const TherapistsGrid = ({ filteredTherapists }: { filteredTherapists: Therapist[] }) => {
-    const [popupImage, setPopupImage] = useState<{
-        src: string;
-        alt: string;
-    } | null>(null);
-
-    const handleViewMoreClick = (therapist: Therapist, e: React.MouseEvent<HTMLButtonElement>) => {
-        e.stopPropagation();
-        
-        // Only show popup if serviceImage exists
-        if (therapist.serviceImage) {
-            setPopupImage({
-                src: therapist.serviceImage,
-                alt: `${therapist.name} - Service Details`
-            });
-        }
-    };
-
-    const closePopup = () => {
-        setPopupImage(null);
-    };
 
     return (
         <>
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-8 mb-20">
-                {filteredTherapists.map((therapist) => (
+                {filteredTherapists.map((therapist: Therapist) => (
                     <div
                         key={therapist.id}
                         className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden cursor-pointer hover:shadow-xl transition-all duration-300 w-full max-w-[362px] mx-auto h-auto min-h-[495px] group px-2 py-2 sm:px-4 sm:py-[17px]"
@@ -77,38 +54,14 @@ const TherapistsGrid = ({ filteredTherapists }: { filteredTherapists: Therapist[
                                 </div>
                             </div>
 
-                         
-                           
-                            <div className="flex flex-col items-end gap-4">
-                               <Link href="confirm-book" className='w-full'> <button
-                                    className="w-full bg-yellow-400 hover:bg-yellow-500 text-[15px] font-bold text-black py-[6px] px-6 rounded-[8px] transition-all duration-200 hover:shadow-md hover:scale-105 active:scale-95"
-                                >
-                                    Book a Session
-                                </button></Link>
-                            
-                                {therapist.serviceImage && (
-                                    <button
-                                        className="text-gray-800 font-semibold underline transition-all text-[14px] duration-200 hover:text-gray-600"
-                                        onClick={(e) => handleViewMoreClick(therapist, e)}
-                                    >
-                                        View More
-                                    </button>
-                                )}
-                            </div>
+                            <TherapistAction therapist={therapist} />
+
                         </div>
                     </div>
                 ))}
             </div>
 
-            {/* Image Popup */}
-            {popupImage && (
-                <ImagePopup
-                    src={popupImage.src}
-                    alt={popupImage.alt}
-                    isOpen={!!popupImage}
-                    onClose={closePopup}
-                />
-            )}
+
         </>
     );
 };

@@ -1,6 +1,6 @@
-import React from "react";
 import { ConfirmBookForm } from "@/components/modules/confirm-book/confirm-book-form";
 import { Metadata } from "next";
+// import { useSearchParams } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Confirm Your Booking - The Compassion Collaborative",
@@ -21,8 +21,14 @@ export const metadata: Metadata = {
       "Confirm your therapy session booking by providing accurate information. Complete your appointment scheduling with The Compassion Collaborative.",
   },
 };
-
-const ConfirmBook = () => {
+type IConfirmBookProps = {
+  searchParams: Promise<{
+    therapistId?: string;
+  }>;
+};
+const ConfirmBook = async ({ searchParams }: IConfirmBookProps) => {
+  const params = await searchParams;
+  const therapistId = params.therapistId;
   return (
     <>
       <div className="support-groups w-full bg-[#F1E0FF] pt-24 md:pt-[200px] pb-11 md:pb-[84px] flex flex-col items-center gap-8 relative overflow-hidden">
@@ -32,7 +38,6 @@ const ConfirmBook = () => {
           </h2>
           <p
             className="md:text-[24px] text-sm text-accent font-semibold text-center max-w-2xl mx-auto leading-tight animate-fade-in-up"
-            style={{ animationDelay: "0.6s" }}
           >
             Book a virtual session with any therapist from anywhere, or visit us
             in person.
@@ -46,7 +51,7 @@ const ConfirmBook = () => {
           <h3 className="md:text-[30px] text-[18px] font-semibold mb-8 text-center">
             Fill the form with correct information to confirm booking
           </h3>
-          <ConfirmBookForm />
+          <ConfirmBookForm therapistId={therapistId} />
         </div>
       </div>
     </>

@@ -9,7 +9,6 @@ const FilterAction = () => {
     const router = useRouter();
 
     const handleCategoryChange = (value: string) => {
-        console.log("Selected category:", value);
         const searchParams = new URLSearchParams(window.location.search);
         searchParams.set("category", value);
         router.push(`/therapists?${searchParams.toString()}`);

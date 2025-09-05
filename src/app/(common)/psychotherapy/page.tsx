@@ -35,8 +35,8 @@ const PsychotherapyPage = () => {
       <div className="hero w-full bg-[#D1F2FF] px-4 md:px-[8vw] relative">
         <div className='flex flex-col-reverse lg:flex-row justify-between gap-6 md:gap-0  pt-24 md:pt-[220px] pb-8 md:pb-[100px] max-w-full w-[1260px] mx-auto'>
           <div className="left w-full lg:w-[550px] animate-fade-in-up order-2 lg:order-1 ">
-            <h2 className='text-3xl  md:text-[54px] font-bold leading-tight lg:leading-16 text-gray-900 animate-slide-in-left'>
-              Therapy Services at The Compassion Collaborative
+            <h2 className='text-3xl  md:text-[54px] font-bold leading-tight lg:leading-16 text-accent animate-slide-in-left'>
+              Therapy Services at The Compassion <br className="md:hidden block" /> Collaborative
             </h2>
             <p className='text-sm  md:text-lg lg:text-[21px] mt-4 lg:mt-16 text-gray-700 leading-tight animate-fade-in-up delay-300 max-w-2xl'>
               At The Compassion Collaborative, we believe that everyone deserves
@@ -136,7 +136,7 @@ const PsychotherapyPage = () => {
               height={300}
               alt="emerging therapists"
               layout="responsive"
-              className="!w-[500px] !h-[300px]"
+              className="!w-[250px] md:!w-[500px]  !h-[300px]"
 
             />
           </div>
@@ -290,11 +290,11 @@ const PsychotherapyPage = () => {
             </h2>
 
             <div className="hidden md:block">
-              <Link href="/therapists">
-              <Button variant="ghost" className="cursor-pointer text-black uppercase  px-5  md:px-9 md:py-6 py-4 border border-black rounded-[8px]  text-xs md:text-base font-semibold">
-                Know More
+              <Link href="/tcc-sst">
+                <Button variant="ghost" className="cursor-pointer text-black uppercase  px-5  md:px-9 md:py-6 py-4 border border-black rounded-[8px]  text-xs md:text-base font-semibold">
+                  Know More
 
-              </Button></Link>
+                </Button></Link>
             </div>
           </div>
 
@@ -311,10 +311,12 @@ const PsychotherapyPage = () => {
 
           </div>
           <div className="text-center md:hidden block md:text-left w-full md:w-auto">
-            <Button variant="ghost" className=" text-black uppercase  px-5  md:px-9 md:py-6 py-4 border border-black rounded-[8px]  text-xs md:text-base font-semibold">
-              Know More
+            <Link href="/tcc-sst">
+              <Button variant="ghost" className=" text-black uppercase  px-5  md:px-9 md:py-6 py-4 border border-black rounded-[8px]  text-xs md:text-base font-semibold">
+                Know More
 
-            </Button>
+              </Button>
+            </Link>
           </div>
 
         </div>

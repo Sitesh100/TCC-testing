@@ -88,7 +88,6 @@ function TherapistsTable() {
         setTherapists(result.data);
       }
     } catch (error) {
-      console.error('Error fetching therapists:', error);
     } finally {
       setLoading(false);
     }
@@ -214,10 +213,8 @@ function TherapistsTable() {
                 t.id === therapist.id ? updatedTherapist : t
               )
             );
-            console.log('Therapist updated successfully');
           }
         } else {
-          console.error('Failed to update therapist');
         }
       } else {
         // Add mode
@@ -246,10 +243,8 @@ function TherapistsTable() {
         };
 
         setTherapists(prev => [...prev, simulatedResponse]);
-        console.log('New therapist added successfully');
       }
     } catch (error) {
-      console.error('Error submitting form:', error);
       throw error; // Re-throw to let the form component handle it
     }
   };

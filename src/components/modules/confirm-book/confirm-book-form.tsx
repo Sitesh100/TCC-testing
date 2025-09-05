@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -15,16 +17,22 @@ import { format } from "date-fns"
 import { useEffect, useState } from 'react';
 import { TBooking, TBookingType, TGender } from '@/types/booking';
 import therapistData from '../../../../public/data/therapist.json';
+import { toast } from 'sonner';
+import { useServiceProvider } from '@/context/ServiceProviderContext';
+import { useSearchParams } from 'next/navigation';
 
-export const ConfirmBookForm = () => {
+export const ConfirmBookForm = ({ therapistId }: { therapistId?: string | null }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { service, providerName } = useServiceProvider();
+
 
   const form = useForm<ConfirmBookFormValues>({
     resolver: zodResolver(formSchema),
+    mode: 'onChange',
     defaultValues: {
       numberOfSessions: "",
       type: undefined,
-      date: new Date(),
+      date: undefined,
       timeSlot: "",
       yourName: "",
       mobile: "",
@@ -34,15 +42,14 @@ export const ConfirmBookForm = () => {
       profession: "",
       institution: "",
       email: "",
+      providerName: therapistId ? providerName || '' : '',
       service: "",
-      providerName: "",
       feePerSession: "",
       promoCode: "",
     },
   });
 
   const onSubmit = async (values: ConfirmBookFormValues) => {
-    console.log('Form submitted:', values);
 
     setIsSubmitting(true);
 
@@ -66,7 +73,7 @@ export const ConfirmBookForm = () => {
         email: values.email || "",
         service: {
           service_name: values.service,
-          service_provider_name: values.providerName
+          service_provider_name: values?.providerName || "",
         },
         booking_status: "pending",
         payment_status: "pending",
@@ -78,7 +85,6 @@ export const ConfirmBookForm = () => {
         },
       };
 
-      console.log("Booking payload:", booking);
 
       const res = await fetch("/api/mail", {
         method: "POST",
@@ -87,21 +93,27 @@ export const ConfirmBookForm = () => {
       });
 
       const result = await res.json();
-      console.log(result)
 
       if (res.ok) {
-        alert("✅ Booking submitted successfully!");
+        toast.success("✅ Booking submitted successfully!")
         form.reset();
       } else {
-        console.error("API Error:", result);
-        alert("❌ Failed to submit booking: " + (result.error || 'Unknown error'));
+        toast.error("❌ Failed to submit booking: " + (result.error || 'Unknown error'))
       }
-    } catch (error) {
-      console.error("Error submitting booking:", error);
-      alert("❌ An error occurred while submitting the booking. Please try again.");
+    } catch (err: any) {
+      toast.error("❌ An error occurred while submitting the booking. Please try again.")
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  // Service mapping
+  const serviceMapping: { [key: string]: string[] } = {
+    "Psychological Assessment": ["psychotherapy-assessment"],
+    "Individual Psychotherapy": ["individual-psychotherapy"],
+    "Couple & Family therapy": ["couple-&-family-therapy"],
+    "Single Session Therapy (SST)": ["individual-psychotherapy"],
+    "Psychiatric Consultations": ["psychiatric-consultations"]
   };
 
   // Service options for the dropdown
@@ -133,7 +145,25 @@ export const ConfirmBookForm = () => {
     }
   ];
 
+  // Function to get available services based on context service codes
+  const getAvailableServices = () => {
+    // If no service context or empty array, return all services
+    if (!service || !Array.isArray(service) || service.length === 0 || !therapistId) {
+      return serviceOptions;
+    }
 
+    // Find services that match the service codes from context
+    const availableServices = serviceOptions.filter(option => {
+      const serviceCodes = serviceMapping[option.value];
+      if (!serviceCodes) return false;
+
+      // Check if any of the service codes match with the context service array
+      return serviceCodes.some(code => service.includes(code));
+    });
+
+    // If no matching services found, return all services as fallback
+    return availableServices.length > 0 ? availableServices : serviceOptions;
+  };
   const selectedService = form.watch("service");
 
   useEffect(() => {
@@ -143,17 +173,17 @@ export const ConfirmBookForm = () => {
         form.setValue("feePerSession", selectedOption.fee);
       }
       // Reset provider name when service changes
-      form.setValue("providerName", "");
     }
   }, [selectedService, form]);
 
-  // Filter therapists based on selected service
+
+
   const getFilteredTherapists = () => {
     if (!selectedService) return therapistData;
 
 
     const serviceMapping: { [key: string]: string[] } = {
-      "Psychological Assessment": ["psychological-assessment"],
+      "Psychological Assessment": ["psychotherapy-assessment"],
       "Individual Psychotherapy": ["individual-psychotherapy"],
       "Couple & Family therapy": ["couple-&-family-therapy"],
       "Single Session Therapy (SST)": ["individual-psychotherapy"],
@@ -171,10 +201,11 @@ export const ConfirmBookForm = () => {
     });
   };
 
+
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 md:space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} className=" md:space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3  md:gap-6">
           {/* Left Column */}
           <div className="space-y-3 md:space-y-6 bg-[#F9F3FF] rounded-md md:px-6 px-3 py-5 md:py-10">
             {/* Number of Sessions */}
@@ -183,14 +214,14 @@ export const ConfirmBookForm = () => {
               name="numberOfSessions"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     NUMBER OF SESSION
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <FormControl>
                       <Input
                         placeholder="WRITE NUMBER OF SESSIONS"
-                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        className="text-sm md:text-base md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black"
                         {...field}
                       />
                     </FormControl>
@@ -206,14 +237,14 @@ export const ConfirmBookForm = () => {
               name="type"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase">
                     TYPE
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
-                          <SelectValue placeholder="Select type" />
+                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black">
+                          <SelectValue placeholder="SELECT TYPE" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -233,17 +264,17 @@ export const ConfirmBookForm = () => {
               name="date"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase">
                     CHOOSE A DATE
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
                           <Button
                             variant={"outline"}
                             className={cn(
-                              "px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black",
+                              "px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black",
                               !field.value && "text-muted-foreground"
                             )}
                           >
@@ -277,20 +308,22 @@ export const ConfirmBookForm = () => {
               name="timeSlot"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     CHOOSE A TIME SLOT
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[50px] border-black">
-                          <SelectValue placeholder="Select time slot" />
+                        <SelectTrigger className="px-4 py-5 text-sm md:text-base rounded-[8px] border w-full md:w-[348px] bg-white h-[50px] border-black">
+                          <SelectValue placeholder="SELECT TIME SLOT" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="9:00-10:00">9:00 AM - 10:00 AM</SelectItem>
                         <SelectItem value="10:00-11:00">10:00 AM - 11:00 AM</SelectItem>
                         <SelectItem value="11:00-12:00">11:00 AM - 12:00 PM</SelectItem>
+                        <SelectItem value="12:00-01:00">12:00 PM - 01:00 PM</SelectItem>
+                        <SelectItem value="01:00-02:00">01:00 PM - 02:00 PM</SelectItem>
                         <SelectItem value="2:00-3:00">2:00 PM - 3:00 PM</SelectItem>
                         <SelectItem value="3:00-4:00">3:00 PM - 4:00 PM</SelectItem>
                         <SelectItem value="4:00-5:00">4:00 PM - 5:00 PM</SelectItem>
@@ -308,14 +341,14 @@ export const ConfirmBookForm = () => {
               name="yourName"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[120px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base md:w-[120px] font-semibold text-gray-700 uppercase leading-tight">
                     YOUR NAME *
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <FormControl>
                       <Input
                         placeholder="WRITE YOUR NAME"
-                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        className="text-sm md:text-base md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black"
                         {...field}
                       />
                     </FormControl>
@@ -331,10 +364,10 @@ export const ConfirmBookForm = () => {
               name="mobile"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     MOBILE *
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <FormControl>
                       <PhoneInput
                         className=" rounded-[8px] border w-full md:w-[348px] bg-white  border-black"
@@ -354,13 +387,13 @@ export const ConfirmBookForm = () => {
               name="district"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     DISTRICT *
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
+                        <SelectTrigger className="px-4 text-sm md:text-base py-5 rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black">
                           <SelectValue placeholder="SELECT DISTRICT" />
                         </SelectTrigger>
                       </FormControl>
@@ -387,15 +420,15 @@ export const ConfirmBookForm = () => {
               name="age"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     AGE *
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <FormControl>
                       <Input
                         type="text"
                         placeholder="YOUR AGE"
-                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        className="text-sm md:text-base md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black"
                         {...field}
                       />
                     </FormControl>
@@ -411,13 +444,13 @@ export const ConfirmBookForm = () => {
               name="gender"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     GENDER *
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
+                        <SelectTrigger className="px-4 py-5 text-sm md:text-base rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black">
                           <SelectValue placeholder="SELECT GENDER" />
                         </SelectTrigger>
                       </FormControl>
@@ -439,14 +472,14 @@ export const ConfirmBookForm = () => {
               name="profession"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     PROFESSION (OPTIONAL)
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <FormControl>
                       <Input
                         placeholder="ENTER YOUR PROFESSION"
-                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        className="text-sm md:text-base md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black"
                         {...field}
                       />
                     </FormControl>
@@ -462,14 +495,14 @@ export const ConfirmBookForm = () => {
               name="institution"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     INSTITUTION (OPTIONAL)
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <FormControl>
                       <Input
                         placeholder="ENTER YOUR INSTITUTION NAME"
-                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        className="text-sm md:text-base md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black"
                         {...field}
                       />
                     </FormControl>
@@ -485,15 +518,15 @@ export const ConfirmBookForm = () => {
               name="email"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
-                    EMAIL
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                    EMAIL *
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <FormControl>
                       <Input
                         type="email"
                         placeholder="ENTER EMAIL ADDRESS"
-                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        className="text-sm md:text-base md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black"
                         {...field}
                       />
                     </FormControl>
@@ -505,25 +538,25 @@ export const ConfirmBookForm = () => {
           </div>
 
           {/* Right Column */}
-          <div className="space-y-3 md:space-y-6 h-fit bg-[#F9F3FF] md:mt-0 mt-13 rounded-md md:px-6 px-3 py-5 md:py-10">
-            {/* Service Dropdown */}
+          <div className="space-y-3 md:space-y-6 h-fit bg-[#F9F3FF] md:mt-0  rounded-md md:px-6 px-3 py-5 md:py-10">
+            {/* Service Dropdown - Now filtered based on context */}
             <FormField
               control={form.control}
               name="service"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     SERVICE
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
+                        <SelectTrigger className="px-4 py-5 text-sm md:text-base rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black">
                           <SelectValue placeholder="SELECT SERVICE" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {serviceOptions.map((option) => (
+                        {getAvailableServices()?.map((option) => (
                           <SelectItem key={option.value} value={option.value}>
                             {option.value}
                           </SelectItem>
@@ -536,42 +569,53 @@ export const ConfirmBookForm = () => {
               )}
             />
 
-            {/* Provider Name - Now a dropdown with filtered therapist names */}
+            {/* Provider Name */}
             <FormField
               control={form.control}
               name="providerName"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     PROVIDER NAME
                   </FormLabel>
-                  <div>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger className="px-4 py-5 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black">
-                          <SelectValue placeholder={selectedService ? "SELECT THERAPIST" : "SELECT SERVICE FIRST"} />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {selectedService ? (
-                          getFilteredTherapists().length > 0 ? (
-                            getFilteredTherapists().map((therapist) => (
-                              <SelectItem key={therapist.id} value={therapist.name}>
-                                {therapist.name}
+                  <div className='md:w-auto w-full'>
+                    <FormControl>
+                      {(providerName && therapistId) ? <Input
+                        placeholder="PROVIDER NAME"
+                        className="text-sm md:text-base md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black"
+                        {...field}
+                        readOnly
+                      />
+
+                        :
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="px-4 py-5 text-sm md:text-base rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black">
+                              <SelectValue placeholder={selectedService ? "SELECT THERAPIST" : "SELECT SERVICE FIRST"} />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {selectedService ? (
+                              getFilteredTherapists().length > 0 ? (
+                                getFilteredTherapists().map((therapist) => (
+                                  <SelectItem key={therapist.id} value={therapist.name}>
+                                    {therapist.name}
+                                  </SelectItem>
+                                ))
+                              ) : (
+                                <SelectItem value="no-therapist" disabled>
+                                  No therapists available for this service
+                                </SelectItem>
+                              )
+                            ) : (
+                              <SelectItem value="no-service" disabled>
+                                Please select a service first
                               </SelectItem>
-                            ))
-                          ) : (
-                            <SelectItem value="no-therapist" disabled>
-                              No therapists available for this service
-                            </SelectItem>
-                          )
-                        ) : (
-                          <SelectItem value="no-service" disabled>
-                            Please select a service first
-                          </SelectItem>
-                        )}
-                      </SelectContent>
-                    </Select>
+                            )}
+                          </SelectContent>
+                        </Select>
+                      }
+                    </FormControl>
                     <FormMessage className="text-red-500 text-left" />
                   </div>
                 </FormItem>
@@ -584,13 +628,13 @@ export const ConfirmBookForm = () => {
               name="feePerSession"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     FEE PER SESSION
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <FormControl>
                       <Input
-                        className="md:px-4 md:py-2 rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        className="text-sm md:text-base md:px-4 md:py-2 rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black"
                         {...field}
                         readOnly
                       />
@@ -607,13 +651,13 @@ export const ConfirmBookForm = () => {
               name="promoCode"
               render={({ field }) => (
                 <FormItem className='flex items-start md:items-center justify-between md:flex-row flex-col'>
-                  <FormLabel className="text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
+                  <FormLabel className="text-sm md:text-base md:w-[110px] font-semibold text-gray-700 uppercase leading-tight">
                     PROMO CODE
                   </FormLabel>
-                  <div>
+                  <div className='md:w-auto w-full'>
                     <FormControl>
                       <Input
-                        className="md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white h-[45px] border-black"
+                        className="text-sm md:text-base md:px-4 md:py-2  rounded-[8px] border w-full md:w-[348px] bg-white md:h-[45px] border-black"
                         {...field}
                       />
                     </FormControl>

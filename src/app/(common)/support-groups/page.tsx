@@ -140,8 +140,8 @@ const SupportGroupsPage = () => {
             </div>
           </div>
           <div className="criteria border inline-block border-black rounded-[8px] px-11 py-6 ">
-            <p className="text-xl md:text-[24px] text-black font-semibold">
-              Participant Criteria: Above 18 years old
+            <p className="text-xl md:text-[24px] text-black font-bold">
+              Participant Criteria: <br className="md:hidden block" /> Above 18 years old
             </p>
           </div>
         </div>
