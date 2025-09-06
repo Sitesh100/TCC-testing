@@ -2,15 +2,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import logoImage from "@/assets/logo/tcclogo.svg";
-// import { AlignJustify, X, ChevronDown, ChevronLeft } from "lucide-react";
+import { AlignJustify, X, ChevronDown, ChevronLeft } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-// import { menulist } from "@/constants/manu";
+import { menulist } from "@/constants/manu";
 
 const NavBar = () => {
-  // const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  // const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
-  // const [isDesktopDropdownOpen, setIsDesktopDropdownOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
+  const [isDesktopDropdownOpen, setIsDesktopDropdownOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   // Detect scroll for backdrop
@@ -22,39 +22,39 @@ const NavBar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // const handleMobileMenuClose = () => {
-  //   setIsMobileMenuOpen(false);
-  //   setIsMobileDropdownOpen(false);
-  // };
+  const handleMobileMenuClose = () => {
+    setIsMobileMenuOpen(false);
+    setIsMobileDropdownOpen(false);
+  };
 
-  // const handleDesktopDropdownClose = () => {
-  //   setIsDesktopDropdownOpen(false);
-  // };
+  const handleDesktopDropdownClose = () => {
+    setIsDesktopDropdownOpen(false);
+  };
 
-  // const handleManuClose = () => {
-  //   setIsMobileMenuOpen(false);
-  //   setIsMobileDropdownOpen(false);
-  // };
+  const handleManuClose = () => {
+    setIsMobileMenuOpen(false);
+    setIsMobileDropdownOpen(false);
+  };
 
-  // const handleDesktopDropdownItemClick = () => {
-  //   setIsDesktopDropdownOpen(false);
-  // };
+  const handleDesktopDropdownItemClick = () => {
+    setIsDesktopDropdownOpen(false);
+  };
 
   return (
     <>
-      {/* {isDesktopDropdownOpen && (
+       {isDesktopDropdownOpen && (
         <div
           className="fixed inset-0 backdrop-blur z-40 hidden md:block"
           onClick={handleDesktopDropdownClose}
         />
-      )} */}
+      )} 
 
-      {/* {isMobileMenuOpen && (
+       {isMobileMenuOpen && (
         <div
           className="fixed inset-0 backdrop-blur z-40 md:hidden"
           onClick={handleMobileMenuClose}
         />
-      )} */}
+      )} 
 
       <nav
         className={`fixed top-0 left-0 right-0 z-50 w-full md:px-0 px-4 mx-auto
@@ -74,7 +74,7 @@ const NavBar = () => {
           </Link>
 
           {/* Desktop menu */}
-          {/* <ul className="hidden lg:flex items-center uppercase gap-10 text-lg relative">
+           <ul className="hidden lg:flex items-center uppercase gap-10 text-lg relative">
             <li
               className="relative"
               onMouseEnter={() => setIsDesktopDropdownOpen(true)}
@@ -121,7 +121,7 @@ const NavBar = () => {
                 Therapists
               </Link>
             </li>
-          </ul>  */}
+          </ul>  
 
           {/* Call to Action + Mobile Toggle */}
           <div className="flex items-center justify-center gap-4">
@@ -130,7 +130,7 @@ const NavBar = () => {
                 Book a Session
               </Button>
             </Link>
-            {/* <div className="lg:hidden">
+            <div className="lg:hidden">
               {isMobileMenuOpen ? (
                 <X size={30} onClick={handleManuClose} />
               ) : (
@@ -139,12 +139,12 @@ const NavBar = () => {
                   onClick={() => setIsMobileMenuOpen(true)}
                 />
               )}
-            </div> */}
+            </div> 
           </div>
         </div>
 
         {/* Mobile Menu */}
-        {/* {isMobileMenuOpen && (
+         {isMobileMenuOpen && (
           <ul className="md:hidden fixed top-[70px] right-4 text-right max-w-full w-[150px] bg-white border border-black rounded-[8px] shadow-lg animate-fadeIn">
             <li className="border-b border-black ">
               <button
@@ -179,7 +179,7 @@ const NavBar = () => {
               </Link>
             </li>
           </ul>
-        )}  */}
+        )}  
       </nav>
     </>
   );
